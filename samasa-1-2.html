@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>१.२. विग्रहः | Vigrahaḥ — Samāsa-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Vigraha Palette */
+      --samasta: #6a1b9a;    --samasta-bg: #f3e5f5;
+      --svapada: #1565c0;    --svapada-bg: #e3f2fd;
+      --asvapada: #d84315;   --asvapada-bg: #fbe9e7;
+      --alaukika: #00695c;   --alaukika-bg: #e0f2f1;
+      --uttara: #2e7d32;     --uttara-bg: #e8f5e9;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .skt, svg text.skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-link { color: #fde68a; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .topbar-title { font-family: 'Inknut Antiqua', serif; font-size: 1.15rem; font-weight: 700; }
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+    .legend-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .c-samasta  { background: var(--samasta-bg); color: var(--samasta); border-color: #e1bee7; }
+    .c-svapada  { background: var(--svapada-bg); color: var(--svapada); border-color: #bbdefb; }
+    .c-asvapada { background: var(--asvapada-bg); color: var(--asvapada); border-color: #ffccbc; }
+    .c-alaukika { background: var(--alaukika-bg); color: var(--alaukika); border-color: #b2dfdb; }
+    .c-uttara   { background: var(--uttara-bg); color: var(--uttara); border-color: #c8e6c9; }
+
+    .w {
+      display: inline-block;
+      padding: 0.05rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.05rem;
+    }
+
+    /* Highlight badge for Outside Word (पदान्तरम्) */
+    .w-outside {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.05rem 0.46rem;
+      border-radius: 7px;
+      background: var(--asvapada-bg);
+      color: var(--asvapada);
+      border: 1.5px dashed #e67e5e;
+      font-weight: 700;
+      margin: 0 0.06rem;
+    }
+    .w-outside .out-tag {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--asvapada);
+      color: #fff;
+      padding: 0.04rem 0.34rem;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+    .hero-box { text-align: center; margin-bottom: 2rem; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+    .hero-box p { color: var(--text-muted); font-size: 0.97rem; max-width: 740px; margin: 0 auto; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    /* Sutra & Definition Boxes */
+    .sutra-box {
+      background: var(--sutra-bg);
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.8rem 0 1.15rem;
+    }
+    .sutra-line {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.36rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 0.3rem;
+    }
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    .simple-en { font-size: 0.91rem; color: var(--text-muted); }
+
+    /* Grids & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 0.85rem;
+    }
+    .type-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--svapada);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+    }
+    .type-card.t-asva { border-top-color: var(--asvapada); }
+    .type-card.t-alau { border-top-color: var(--alaukika); margin-top: 1.1rem; }
+
+    .type-badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.16rem 0.62rem;
+      border-radius: 999px;
+      margin-bottom: 0.45rem;
+    }
+    .type-card h3 {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.26rem;
+      color: var(--maroon-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .ex-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      margin-top: 0.65rem;
+    }
+    .ex-big {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    /* Comparison Table */
+    .table-wrap { overflow-x: auto; margin-top: 1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.68rem 0.85rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--maroon); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: var(--bg-cream); }
+
+    /* Collapsible Scholarly Note */
+    .btn-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      margin-top: 0.75rem;
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      border: 1.4px solid var(--gold);
+      padding: 0.38rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-note:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .note-drawer {
+      display: none;
+      margin-top: 0.7rem;
+      background: #fff;
+      border: 1px dashed var(--alaukika);
+      border-left: 5px solid var(--alaukika);
+      border-radius: 10px;
+      padding: 0.9rem 1.1rem;
+    }
+    .note-drawer.show { display: block; }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Vertical SVG Flowchart Stage */
+    .svg-stage {
+      background: #fffdf9;
+      border: 1.5px solid #ede2cf;
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .stage-sent-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.68rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .stage-sent-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.28rem, 2.7vw, 1.65rem);
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .stage-sent-en { font-size: 0.89rem; color: var(--text-muted); }
+    .diagram-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    svg#vigraha-svg {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      min-width: 560px;
+      height: auto;
+      user-select: none;
+    }
+    .step-el { transition: opacity 0.4s ease; }
+    .step-ghost { opacity: 0.13; }
+    .step-visible { opacity: 1; }
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 300; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .animate-draw {
+      stroke-dasharray: 300;
+      animation: dashDraw 0.6s ease-out forwards;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); color: var(--maroon); }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .ctrl-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .ctrl-btn.primary:hover:not(:disabled) { background: var(--maroon-dark); color: #fff; }
+    .ctrl-btn.gold-btn { background: var(--gold-soft); border-color: var(--gold); color: var(--maroon-dark); }
+
+    .ex-caption {
+      margin-top: 0.8rem;
+      background: #fff8e7;
+      border-left: 4px solid var(--maroon);
+      border-radius: 9px;
+      padding: 0.85rem 1.05rem;
+    }
+    .kb-hint { text-align: right; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; }
+
+    /* Live Class Games */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.72rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .q-prompt { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.38rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .fb { margin-top: 0.45rem; font-size: 0.86rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework Card */
+    .hw-card {
+      background: #fffcf5;
+      border: 2px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+    }
+    .hw-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .hw-group h3 { font-size: 1.02rem; color: var(--maroon); margin-bottom: 0.5rem; }
+    .hw-list {
+      padding-left: 1.35rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+    .next-teaser {
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.89rem;
+    }
+
+    /* Level Recap / Takeaways Box */
+    .recap-card {
+      background: linear-gradient(135deg, #fffdf7 0%, #faf3dc 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 18px rgba(128, 0, 0, 0.06);
+    }
+    .recap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
+    }
+    .recap-list li {
+      background: #ffffff;
+      border: 1px solid #eadcc2;
+      border-radius: 10px;
+      padding: 0.62rem 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+    }
+    .recap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .recap-line { flex: 1; line-height: 1.55; }
+    .recap-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+    }
+    .recap-en { color: var(--text-muted); font-size: 0.88rem; }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-note, .ctrl-bar, .tab-row, .kb-hint { display: none !important; }
+      .tab-panel, .note-drawer { display: block !important; }
+      body { background: #fff; }
+      .section-card, .hw-card, .recap-card { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section-card, .hw-card, .recap-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a href="index.html" class="back-link">&larr; Samāsa-Setuḥ</a>
+        <a href="samasa-1-1.html" class="back-link">&larr; १.१. समासः</a>
+      </div>
+      <div class="topbar-title"><span class="skt">१.२. विग्रहः</span> • उपक्रमः</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-samasta"><span class="skt">समस्तपदम्</span> Compound</span>
+      <span class="pill c-svapada"><span class="skt">स्वपदविग्रहः</span> Own Words</span>
+      <span class="pill c-asvapada"><span class="skt">अस्वपदविग्रहः</span> Outside Word</span>
+      <span class="pill c-alaukika"><span class="skt">अलौकिकविग्रहः</span> Process Split</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Chapter 1 • Section 1.2 — Unpacking Sanskrit Compounds</span>
+      <h1><span class="skt">१.२. विग्रहः</span> (What is Vigraha?)</h1>
+      <p>How to Expand &amp; Explain Any Compound: <em>Svapada-Vigraha</em> vs <em>Asvapada-Vigraha</em>, plus the Technical <em>Alaukika-Vigraha</em></p>
+    </div>
+
+    <!-- SECTION 1: DEFINITION OF VIGRAHA -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">कः नाम विग्रहः?</span> — Definition of Vigraha</h2>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">वृत्त्यर्थावबोधकं वाक्यं विग्रहः।</div>
+        <p class="simple-skt">
+          <strong>अर्थः:</strong> अत्र <strong>वृत्तिः = समासादिः</strong> (समासः, तद्धितः इत्यादयः)। समासस्य अर्थं स्पष्टं बोधयितुं यत् व्याख्यानवाक्यम् उच्यते, तदेव <strong>‘विग्रहः’</strong> (विग्रहवाक्यम्) इति व्यवह्रियते।
+        </p>
+        <p class="simple-en">
+          <strong>English:</strong> A <strong>Vigraha</strong> is the explanatory phrase that unpacks a compound (<em>vṛtti / samāsa</em>) to reveal the exact grammatical relationship hidden inside it.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="ex-box" style="border-top:3px solid var(--samasta);">
+          <div class="simple-en">Example 1 (Recalling Lesson 1.1!)</div>
+          <div class="ex-big"><span class="w c-samasta">गङ्गाजलम्</span> (समासः) &rarr; <span class="w c-svapada">गङ्गायाः जलम्</span> (विग्रहः)</div>
+          <div class="simple-en">“Gaṅgā-water” unpacks into “water <em>of</em> the Gaṅgā.”</div>
+        </div>
+        <div class="ex-box" style="border-top:3px solid var(--samasta);">
+          <div class="simple-en">Example 2 (Everyday Compound)</div>
+          <div class="ex-big"><span class="w c-samasta">सूर्योदयः</span> (समासः) &rarr; <span class="w c-svapada">सूर्यस्य उदयः</span> (विग्रहः)</div>
+          <div class="simple-en">“Sunrise” unpacks into “rising <em>of</em> the sun.”</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: TWO KINDS OF VIGRAHA + ALAUKIKA -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">विग्रहः द्विधा — स्वपदविग्रहः तथा अस्वपदविग्रहः</span></h2>
+      </div>
+      <p class="simple-en">
+        When we unpack a compound in everyday Sanskrit (<strong>लौकिकविग्रहः</strong>), we look at one simple test: <em>Does the explanatory phrase use the exact same words that sit inside the compound, or does it bring in a helper word from outside?</em>
+      </p>
+
+      <div class="grid-2">
+        <!-- 1. SVAPADA -->
+        <article class="type-card">
+          <span class="type-badge c-svapada">Type 1 • Own Constituent Words</span>
+          <h3>१. स्वपदविग्रहः (स्व = समास-पदैः विग्रहः)</h3>
+          <p class="simple-skt">
+            समासस्य अर्थः यदि <strong>समासघटकैः पदैः एव</strong> वर्ण्यते, तदा सः <strong>स्वपदविग्रहः</strong> (समासघटकपदसहितं वाक्यम्) इति उच्यते।
+          </p>
+          <p class="simple-en">
+            <strong>English:</strong> When the meaning of a compound is explained using its <strong>own constituent words</strong> (just restoring their dropped case-endings), it is called <em>Svapada-vigraha</em>.
+          </p>
+          <div class="ex-box">
+            <div class="ex-big">
+              १. <span class="w c-samasta">वनगतः</span> &rarr; <span class="w c-svapada">वनं</span> <span class="w c-svapada">गतः</span><br>
+              २. <span class="w c-samasta">कार्यदक्षः</span> &rarr; <span class="w c-svapada">कार्ये</span> <span class="w c-svapada">दक्षः</span><br>
+              ३. <span class="w c-samasta">व्याघ्रभयम्</span> &rarr; <span class="w c-svapada">व्याघ्रात्</span> <span class="w c-svapada">भयम्</span>
+            </div>
+            <p class="simple-en" style="margin-top:0.35rem;">Notice: Both <em>वन</em> &amp; <em>गत</em> are already inside <strong>वनगतः</strong> — zero outside words needed!</p>
+          </div>
+        </article>
+
+        <!-- 2. ASVAPADA -->
+        <article class="type-card t-asva">
+          <span class="type-badge c-asvapada">Type 2 • Outside Explanatory Word</span>
+          <h3>२. अस्वपदविग्रहः (नित्यसमासे प्रयुज्यते)</h3>
+          <p class="simple-skt">
+            समासस्य अर्थः यदि समासघटकपदानि विहाय <strong>पदान्तरैः (बहिः-पदैः)</strong> वर्ण्यते, तदा सः <strong>अस्वपदविग्रहः</strong> इति उच्यते। (अत्र प्रायः एकं पदं समासघटकम् एव भवति।) <strong>नित्यसमासे</strong> अस्वपदविग्रहः क्रियते।
+          </p>
+          <p class="simple-en">
+            <strong>English:</strong> When at least one member of the compound cannot stand alone with that meaning (as in obligatory <em>Nitya-samāsas</em>), we explain it using an <strong>outside helper word</strong> (<em>padāntara</em>)!
+          </p>
+          <div class="ex-box">
+            <div class="ex-big">
+              १. <span class="w c-samasta">उपनगरम्</span> &rarr; <span class="w c-svapada">नगरस्य</span> <span class="w-outside">समीपम् <span class="out-tag">पदान्तरम्</span></span><br>
+              २. <span class="w c-samasta">निर्मक्षिकम्</span> &rarr; <span class="w c-svapada">मक्षिकाणाम्</span> <span class="w-outside">अभावः <span class="out-tag">पदान्तरम्</span></span><br>
+              ३. <span class="w c-samasta">यथाशक्ति</span> &rarr; <span class="w c-svapada">शक्तिम्</span> <span class="w-outside">अनतिक्रम्य <span class="out-tag">पदान्तरम्</span></span>
+            </div>
+            <p class="simple-en" style="margin-top:0.35rem;">Notice: <em>समीपम्, अभावः, अनतिक्रम्य</em> are NOT inside the compounds — they translate the prefixes <em>उप, निर्, यथा</em>!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- ALAUKIKA VIGRAHA (FOOTNOTE *) -->
+      <article class="type-card t-alau">
+        <span class="type-badge c-alaukika">★ Pāṇinian Process Stage (लौकिक vs अलौकिक)</span>
+        <h3>अलौकिकविग्रहः — The Technical Derivation Split</h3>
+        <p class="simple-skt">
+          व्यवहारे प्रयुज्यमानः विग्रहः <strong>लौकिकविग्रहः</strong> (स्वपदः / अस्वपदः)। किन्तु व्याकरणस्य <strong>प्रक्रियादशायाम्</strong> (सूत्रप्रवृत्तौ) <strong>अलौकिकविग्रहः</strong> आश्रियते — यत्र प्रातिपदिकं तथा पाणिनीय-सुप्-प्रत्ययः पृथक् लिख्येते।
+        </p>
+        <p class="simple-en">
+          <strong>English:</strong> Everyday explanatory phrases are called <em>Laukika-vigraha</em>. Inside Pāṇini’s grammar engine (process stage), we write the <strong>Alaukika-vigraha</strong>, exposing the raw stem + Pāṇinian case suffix code (like <em>ङस्, अम्, सु</em>) before deletion!
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>समस्तपदम् (Compound)</th>
+                <th>लौकिकविग्रहः (Everyday Meaning)</th>
+                <th>अलौकिकविग्रहः (Process Split)</th>
+                <th>प्रकारः</th>
+              </tr>
+            </thead>
+            <tbody class="skt" style="font-size:1.06rem;">
+              <tr>
+                <td><span class="w c-samasta">गङ्गाजलम्</span></td>
+                <td><span class="w c-svapada">गङ्गायाः जलम्</span></td>
+                <td><span class="w c-alaukika">गङ्गा + ङस् + जल + सु</span></td>
+                <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">स्वपदविग्रहः</td>
+              </tr>
+              <tr>
+                <td><span class="w c-samasta">वनगतः</span></td>
+                <td><span class="w c-svapada">वनं गतः</span></td>
+                <td><span class="w c-alaukika">वन + अम् + गत + सु</span></td>
+                <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">स्वपदविग्रहः</td>
+              </tr>
+              <tr>
+                <td><span class="w c-samasta">उपनगरम्</span></td>
+                <td><span class="w c-svapada">नगरस्य</span> <span class="w-outside">समीपम् <span class="out-tag">पदान्तरम्</span></span></td>
+                <td><span class="w c-alaukika">नगर + ङस् + उप</span></td>
+                <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">अस्वपदविग्रहः (नित्यसमासः)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <button class="btn-note" onclick="toggleNote('alaukika-tip', this)">💡 Why do Grammarians need Alaukika-Vigraha?</button>
+        <div class="note-drawer" id="alaukika-tip">
+          <p class="simple-skt"><strong>सरल-संस्कृतम्:</strong> ‘गङ्गायाः’ इत्यत्र ‘याः’ इति लौकिकं रूपम् अस्ति; किन्तु पाणिनीयसूत्राणि (यथा <em>षष्ठी 2.2.8</em>, <em>सुपो धातुप्रातिपदिकयोः 2.4.71</em>) मूल-सुप्-प्रत्ययान् (<strong>अम्, टा, ङे, ङसि, ङस्, ङि</strong>) दृष्ट्वा एव प्रवर्तन्ते। अतः प्रक्रियायाम् अलौकिकविग्रहः आवश्यकः!</p>
+          <p class="simple-en"><strong>English:</strong> In everyday Sanskrit, Ṣaṣṭhī looks different on every stem (<em>रामस्य, गङ्गायाः, गुरोः</em>). The Alaukika-vigraha writes the single uniform Pāṇinian suffix code (<strong>ङस्</strong>) for all of them so the sūtras can apply cleanly!</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 3: VERTICAL STEP-BY-STEP VIGRAHA FLOWCHART -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">विग्रह-निर्णय-चित्रम्</span> — Unpacking a Compound Step-by-Step (Vertical PPT Chart)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.5rem;">
+        Compare how <strong>Svapada</strong> and <strong>Asvapada</strong> compounds unpack from top to bottom. Click <strong>▶ Step-by-Step</strong> in class!
+      </p>
+
+      <div class="tab-row" id="ex-tabs">
+        <button class="tab-btn active skt" onclick="selectEx('vana', this)">१. वनगतः (स्वपद)</button>
+        <button class="tab-btn skt" onclick="selectEx('karya', this)">२. कार्यदक्षः (स्वपद)</button>
+        <button class="tab-btn skt" onclick="selectEx('upa', this)">३. उपनगरम् (अस्वपद)</button>
+        <button class="tab-btn skt" onclick="selectEx('yatha', this)">४. यथाशक्ति (अस्वपद)</button>
+      </div>
+
+      <div class="svg-stage">
+        <div class="stage-sent-bar">
+          <span class="stage-sent-skt" id="st-skt"></span>
+          <span class="stage-sent-en" id="st-en"></span>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg id="vigraha-svg" viewBox="0 0 780 545" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn gold-btn" onclick="startSteps()">▶ Step-by-Step (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="setStep(3)">◉ Full Diagram</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--maroon);" id="step-counter">Step 3 / 3</span>
+        </div>
+
+        <div class="ex-caption" id="ex-caption"></div>
+        <div class="kb-hint">Tip: Use keyboard <strong>&larr;</strong> and <strong>&rarr;</strong> arrows in class!</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE-CLASS GAMES -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
+        <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Practice (12 Questions)</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">12</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">⚡ क्रीडा १: स्वपदः वा अस्वपदः? (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">🔍 क्रीडा २: पदान्तरं / अलौकिकम् (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '3', this)">🧩 क्रीडा ३: विग्रह-चयनम् (4 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Look at each compound and its Vigraha: does it use only its own words (<strong>स्वपद</strong>) or bring in an outside word (<strong>अस्वपद</strong>)?</p>
+        <div id="dr1-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-2">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Spot the outside word (<em>पदान्तरम्</em>) in Asvapada-vigrahas and recognize <em>Alaukika-vigraha</em>!</p>
+        <div id="dr2-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-3">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Choose the exact Vigraha phrase that accurately unpacks each compound:</p>
+        <div id="dr3-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOMEWORK & NEXT LESSON PREVIEW -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Self-Study Assignment (Section 1.2)</h2>
+      </div>
+
+      <div class="hw-group">
+        <h3>एतेषां विग्रहवाक्यं लिखत, स्वपदविग्रहः वा अस्वपदविग्रहः इति च निर्दिशत (Write Vigraha &amp; Identify Type):</h3>
+        <ol class="hw-list">
+          <li>हिमालयः &rarr; ______________________ (प्रकारः: ______________)</li>
+          <li>शरणं गतः → शरणागतः — अस्य विग्रहः कः, प्रकारश्च कः?</li>
+          <li>उपनदी (नदी-समीपम्) &rarr; ______________________ (अत्र किं पदं पदान्तरम्? __________)</li>
+          <li>निर्विघ्नम् (विघ्नानाम् अभावः) &rarr; अत्र स्वपदविग्रहः वा अस्वपदविग्रहः? किमर्थम्?</li>
+          <li><strong>अलौकिक-अभ्यासः:</strong> “सूर्योदयः” (सूर्यस्य उदयः) इत्यस्य अलौकिकविग्रहं लिखत (<em>Hint:</em> सूर्य + ___ + उदय + ___).</li>
+        </ol>
+        <div class="next-teaser">
+          <strong>🔜 Next Lesson — <span class="skt" style="font-size:1.05rem;">१.३. समासभेदाः</span> (Kinds of Samāsa):</strong> Next, we will map out the classical classification of Sanskrit compounds!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LEVEL RECAP / TAKEAWAYS BOX -->
+    <section class="recap-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--maroon); color:#fde68a;">📌</span>
+        <h2><span class="skt">१.२. पाठस्य सार-सङ्ग्रहः</span> — Key Takeaways from This Level</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.65rem;">
+        Quick one-line revision checklist — ideal for notebook writing or saving via <strong>🖨️ Print / Save PDF</strong>:
+      </p>
+      <ul class="recap-list">
+        <li>
+          <span class="recap-num">1</span>
+          <div class="recap-line"><span class="recap-skt">वृत्त्यर्थावबोधकं वाक्यं विग्रहः</span> — <span class="recap-en">A <em>Vigraha</em> is the phrase that unpacks and explains the meaning of a compound (e.g., <strong class="skt">गङ्गाजलम् → गङ्गायाः जलम्</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">2</span>
+          <div class="recap-line"><span class="recap-skt">स्वपदविग्रहः (Own Words)</span> — <span class="recap-en">Uses only the compound’s own constituent words with restored case endings (<strong class="skt">वनगतः → वनं गतः</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">3</span>
+          <div class="recap-line"><span class="recap-skt">अस्वपदविग्रहः (Outside Word)</span> — <span class="recap-en">Brings in an outside explanatory word (<strong class="skt">उपनगरम् → नगरस्य समीपम्</strong>; <strong class="skt">यथाशक्ति → शक्तिम् अनतिक्रम्य</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">4</span>
+          <div class="recap-line"><span class="recap-skt">नित्यसमासे अस्वपदविग्रहः</span> — <span class="recap-en">Obligatory compounds (<em>Nitya-samāsas</em>) always take <em>Asvapada-vigraha</em>, usually keeping one original word + one outside word.</span></div>
+        </li>
+        <li>
+          <span class="recap-num">5</span>
+          <div class="recap-line"><span class="recap-skt">अलौकिकविग्रहः (प्रक्रियादशायाम्)</span> — <span class="recap-en">Technical stem + Pāṇinian suffix split used during rule application (<strong class="skt">गङ्गा + ङस् + जल + सु</strong>).</span></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // =========================================
+    // 1. UI HELPERS
+    // =========================================
+    function toggleNote(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('show');
+      if (open) {
+        btn.dataset.orig = btn.dataset.orig || btn.textContent;
+        btn.textContent = '➖ टिप्पणीं गोपयतु (Hide Note)';
+      } else {
+        btn.textContent = btn.dataset.orig;
+      }
+    }
+
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    // =========================================
+    // 2. VERTICAL TOP-TO-BOTTOM VIGRAHA CHART
+    // =========================================
+    const EX_DATA = {
+      vana: {
+        sentHtml: '<span class="w c-samasta">वनगतः</span> &rarr; <span class="w c-svapada">वनं गतः</span>',
+        en: '(Gone to the forest — Svapada-Vigraha)',
+        isSvapada: true,
+        compound: 'वनगतः',
+        p1: 'वन', p2: 'गत',
+        checkText: 'किं समासघटकपदाभ्याम् एव अर्थः लभ्यते? → आम्! (Yes, same 2 words!)',
+        vWord1: 'वनम्', vWord2: 'गतः',
+        vBadge2: 'स्वपदम् (In compound)',
+        vigTypeTitle: 'स्वपदविग्रहः (लौकिकः)',
+        alaukika: 'वन + अम् + गत + सु',
+        footerRule: 'समासघटकपदसहितं वाक्यं स्वपदविग्रहः। (Uses its own words)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम्): अस्माकं पुरतः ‘वनगतः’ इति समस्तपदम् अस्ति — घटकद्वयम्: ‘वन’ + ‘गत’।', en: 'Step 1 (Inspect Compound): Start with the compound वनगतः, built from two stems: वन and गत.' },
+          { skt: 'सोपानम् २ (घटक-परीक्षणम्): ‘वनं गतः’ इति वाक्ये उभे अपि पदे (वनम्, गतः) समासस्य एव घटकपदे स्तः — बहिः-पदं न आवश्यकम्!', en: 'Step 2 (Word Check): When we unpack it as “वनं गतः”, both words come directly from inside the compound — no outside helper word is needed!' },
+          { skt: 'सोपानम् ३ (विग्रह-निर्णयः): अतः ‘वनं गतः’ स्वपदविग्रहः! प्रक्रियादशायाम् अलौकिकविग्रहः: वन + अम् + गत + सु।', en: 'Step 3 (Final Classification): Therefore “वनं गतः” is a Svapada-vigraha, with Alaukika-vigraha “वन + अम् + गत + सु”.' }
+        ]
+      },
+      karya: {
+        sentHtml: '<span class="w c-samasta">कार्यदक्षः</span> &rarr; <span class="w c-svapada">कार्ये दक्षः</span>',
+        en: '(Skilled in work — Svapada-Vigraha)',
+        isSvapada: true,
+        compound: 'कार्यदक्षः',
+        p1: 'कार्य', p2: 'दक्ष',
+        checkText: 'किं समासघटकपदाभ्याम् एव अर्थः लभ्यते? → आम्! (Yes, same 2 words!)',
+        vWord1: 'कार्ये', vWord2: 'दक्षः',
+        vBadge2: 'स्वपदम् (In compound)',
+        vigTypeTitle: 'स्वपदविग्रहः (लौकिकः)',
+        alaukika: 'कार्य + ङि + दक्ष + सु',
+        footerRule: 'समासघटकपदसहितं वाक्यं स्वपदविग्रहः। (Uses its own words)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम्): ‘कार्यदक्षः’ (पाठ १.१ तः स्मृतम्!) — घटकद्वयम्: ‘कार्य’ + ‘दक्ष’।', en: 'Step 1 (Inspect Compound): Start with कार्यदक्षः (from Lesson 1.1!), containing stems कार्य and दक्ष.' },
+          { skt: 'सोपानम् २ (घटक-परीक्षणम्): सप्तमी-विभक्तिं योजयित्वा ‘कार्ये दक्षः’ इति स्पष्टः अर्थः लभ्यते — कोऽपि अन्यः शब्दः न आनीतः।', en: 'Step 2 (Word Check): Simply restoring Saptamī gives “कार्ये दक्षः” using the exact same two words!' },
+          { skt: 'सोपानम् ३ (विग्रह-निर्णयः): अतः ‘कार्ये दक्षः’ स्वपदविग्रहः; अलौकिकविग्रहः: कार्य + ङि + दक्ष + सु।', en: 'Step 3 (Final Classification): Svapada-vigraha “कार्ये दक्षः”, with process split “कार्य + ङि + दक्ष + सु”.' }
+        ]
+      },
+      upa: {
+        sentHtml: '<span class="w c-samasta">उपनगरम्</span> &rarr; <span class="w c-svapada">नगरस्य</span> <span class="w-outside">समीपम् <span class="out-tag">पदान्तरम्</span></span>',
+        en: '(Near the city — Asvapada-Vigraha in Nitya-Samāsa)',
+        isSvapada: false,
+        compound: 'उपनगरम्',
+        p1: 'उप', p2: 'नगर',
+        checkText: '‘उप’ इति पदं स्वतन्त्रतया न प्रयुज्यते → ‘समीपम्’ इति पदान्तरम् आनीतम्!',
+        vWord1: 'नगरस्य', vWord2: 'समीपम्',
+        vBadge2: 'पदान्तरम् (Outside word!)',
+        vigTypeTitle: 'अस्वपदविग्रहः (नित्यसमासः)',
+        alaukika: 'नगर + ङस् + उप',
+        footerRule: 'नित्यसमासे पदान्तरैः वर्णितः विग्रहः अस्वपदविग्रहः। (Uses outside word)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम्): ‘उपनगरम्’ (अव्ययीभाव-नित्यसमासः) — घटकद्वयम्: ‘उप’ (अव्ययम्) + ‘नगर’।', en: 'Step 1 (Inspect Compound): Start with उपनगरम्, formed from prefix उप (“near”) + stem नगर (“city”).' },
+          { skt: 'सोपानम् २ (घटक-परीक्षणम्): ‘नगरस्य उप’ इति वाक्यं लोके न प्रयुज्यते! अतः ‘उप’ इत्यस्य अर्थं बोधयितुं ‘समीपम्’ इति पदान्तरम् आनीयते।', en: 'Step 2 (Outside Word Check): You cannot say “नगरस्य उप” in everyday Sanskrit! So we bring in an outside word “समीपम्” to explain उप.' },
+          { skt: 'सोपानम् ३ (विग्रह-निर्णयः): अत्र ‘समीपम्’ समासघटकं न — अतः ‘नगरस्य समीपम्’ अस्वपदविग्रहः! अलौकिकः: नगर + ङस् + उप।', en: 'Step 3 (Final Classification): Because समीपम् is an outside word, “नगरस्य समीपम्” is Asvapada-vigraha (while Alaukika keeps the real prefix: नगर + ङस् + उप!).' }
+        ]
+      },
+      yatha: {
+        sentHtml: '<span class="w c-samasta">यथाशक्ति</span> &rarr; <span class="w c-svapada">शक्तिम्</span> <span class="w-outside">अनतिक्रम्य <span class="out-tag">पदान्तरम्</span></span>',
+        en: '(According to one’s capacity — Asvapada-Vigraha)',
+        isSvapada: false,
+        compound: 'यथाशक्ति',
+        p1: 'यथा', p2: 'शक्ति',
+        checkText: '‘यथा’ इत्यस्य अर्थं (न अतिक्रम्य) बोधयितुं ‘अनतिक्रम्य’ इति पदान्तरम् आनीतम्!',
+        vWord1: 'शक्तिम्', vWord2: 'अनतिक्रम्य',
+        vBadge2: 'पदान्तरम् (Outside word!)',
+        vigTypeTitle: 'अस्वपदविग्रहः (नित्यसमासः)',
+        alaukika: 'शक्ति + अम् + यथा',
+        footerRule: 'नित्यसमासे पदान्तरैः वर्णितः विग्रहः अस्वपदविग्रहः। (Uses outside word)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम्): ‘यथाशक्ति’ (अव्ययीभाव-नित्यसमासः) — घटकद्वयम्: ‘यथा’ + ‘शक्ति’।', en: 'Step 1 (Inspect Compound): Start with यथाशक्ति (“within one’s capacity”), formed from यथा + शक्ति.' },
+          { skt: 'सोपानम् २ (घटक-परीक्षणम्): अत्र ‘यथा’ इत्यस्य ‘अनतिक्रमः’ (not exceeding) अर्थः; तं बोधयितुं ‘अनतिक्रम्य’ इति बहिः-पदम् आनीयते।', en: 'Step 2 (Outside Word Check): To explain यथा’s meaning here (“not exceeding”), we replace it with the outside word अनतिक्रम्य.' },
+          { skt: 'सोपानम् ३ (विग्रह-निर्णयः): ‘शक्तिम् अनतिक्रम्य’ अस्वपदविग्रहः (एकं पदं ‘शक्तिम्’ समासघटकम्, द्वितीयम् ‘अनतिक्रम्य’ पदान्तरम्)!', en: 'Step 3 (Final Classification): Asvapada-vigraha: शक्तिम् (original stem) + अनतिक्रम्य (outside word); Alaukika: शक्ति + अम् + यथा.' }
+        ]
+      }
+    };
+
+    let currentEx = 'vana';
+    let currentStep = 3;
+
+    function selectEx(key, btn) {
+      currentEx = key;
+      document.querySelectorAll('#ex-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDiagram(3, false);
+    }
+    function startSteps() { renderDiagram(1, true); }
+    function setStep(n) { renderDiagram(n, n > currentStep); }
+    function moveStep(delta) {
+      const next = Math.max(1, Math.min(3, currentStep + delta));
+      renderDiagram(next, delta > 0);
+    }
+
+    function renderDiagram(step, animateNow) {
+      currentStep = step;
+      const d = EX_DATA[currentEx];
+      document.getElementById('st-skt').innerHTML = d.sentHtml;
+      document.getElementById('st-en').textContent = d.en;
+      document.getElementById('step-counter').textContent = `Step ${step} / 3`;
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 3);
+
+      const cap = d.steps[step - 1];
+      document.getElementById('ex-caption').innerHTML = `
+        <div class="simple-skt" style="font-weight:600; margin-bottom:0.18rem;">${cap.skt}</div>
+        <div class="simple-en">${cap.en}</div>
+      `;
+
+      const vis = (req) => currentStep >= req ? 'step-el step-visible' : 'step-el step-ghost';
+      const draw = (req) => (currentStep === req && animateNow) ? ' animate-draw' : '';
+
+      const C_MAIN = d.isSvapada ? '#1565c0' : '#d84315';
+      const C_BG   = d.isSvapada ? '#eef6fd' : '#fff6f2';
+      const C_W2   = d.isSvapada ? '#1565c0' : '#d84315';
+      const C_W2_B = d.isSvapada ? '#e3f2fd' : '#fbe9e7';
+      const W2_DASH = d.isSvapada ? '' : 'stroke-dasharray="5,4"';
+
+      const svg = document.getElementById('vigraha-svg');
+      svg.innerHTML = `
+        <defs>
+          <marker id="arr-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${C_MAIN}" />
+          </marker>
+          <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#6a1b9a" />
+          </marker>
+        </defs>
+
+        <!-- STEP 1 (TOP): SAMASTAPADA -->
+        <g class="${vis(1)}">
+          <rect x="40" y="10" width="700" height="114" rx="14" fill="#f7effa" stroke="#6a1b9a" stroke-width="2.4" />
+          <rect x="40" y="10" width="700" height="32" rx="12" fill="#6a1b9a" />
+          <text x="390" y="31" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">① समस्तपदम् (Step 1: Compound to Unpack)</text>
+
+          <rect x="74" y="54" width="236" height="56" rx="10" fill="#ffffff" stroke="#ce93d8" stroke-width="1.8" />
+          <text x="192" y="90" text-anchor="middle" class="skt" font-size="25" font-weight="700" fill="#4a148c">${d.compound}</text>
+
+          <text x="348" y="88" text-anchor="middle" font-size="20" font-weight="700" fill="#6a1b9a">&rarr;</text>
+
+          <rect x="384" y="54" width="322" height="56" rx="10" fill="#ffffff" stroke="#d7c7b2" stroke-width="1.6" />
+          <text x="545" y="79" text-anchor="middle" class="skt" font-size="18" font-weight="700" fill="#5a0000">घटकपदे :  ${d.p1}  +  ${d.p2}</text>
+          <text x="545" y="100" text-anchor="middle" font-size="11.5" fill="#5c4d45">Constituent stems inside the compound</text>
+        </g>
+
+        <!-- STEP 2 (MIDDLE): CHECK IF SAME WORDS OR OUTSIDE WORD -->
+        <g class="${vis(2)}">
+          <path class="${draw(2)}" d="M 390 126 L 390 164" fill="none" stroke="#6a1b9a" stroke-width="2.8" marker-end="url(#arr-p)" />
+          <rect x="406" y="132" width="166" height="24" rx="12" fill="#fff8e7" stroke="#d4af37" stroke-width="1.3" />
+          <text x="489" y="148" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#800000">घटकपद-परीक्षणम्</text>
+
+          <rect x="40" y="170" width="700" height="118" rx="14" fill="${C_BG}" stroke="${C_MAIN}" stroke-width="2.2" />
+          <rect x="40" y="170" width="700" height="32" rx="12" fill="${C_MAIN}" />
+          <text x="390" y="191" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">② विग्रहवाक्य-रचना (Step 2: Own Words or Outside Word?)</text>
+
+          <text x="390" y="222" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#2c1e18">${d.checkText}</text>
+
+          <rect x="92" y="232" width="248" height="44" rx="9" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8" />
+          <text x="216" y="253" text-anchor="middle" class="skt" font-size="19" font-weight="700" fill="#1565c0">${d.vWord1}</text>
+          <text x="216" y="270" text-anchor="middle" font-size="10.8" font-weight="600" fill="#2c4e78">स्वपदम् (From compound)</text>
+
+          <text x="390" y="261" text-anchor="middle" font-size="22" font-weight="700" fill="#5c4d45">+</text>
+
+          <rect x="440" y="232" width="248" height="44" rx="9" fill="${C_W2_B}" stroke="${C_W2}" stroke-width="1.8" ${W2_DASH} />
+          <text x="564" y="253" text-anchor="middle" class="skt" font-size="19" font-weight="700" fill="${C_W2}">${d.vWord2}</text>
+          <text x="564" y="270" text-anchor="middle" font-size="10.8" font-weight="700" fill="${C_W2}">${d.vBadge2}</text>
+        </g>
+
+        <!-- STEP 3 (BOTTOM): FINAL VERDICT + ALAUKIKA -->
+        <g class="${vis(3)}">
+          <path class="${draw(3)}" d="M 390 290 L 390 328" fill="none" stroke="${C_MAIN}" stroke-width="3" marker-end="url(#arr-v)" />
+          <rect x="406" y="296" width="150" height="24" rx="12" fill="${C_BG}" stroke="${C_MAIN}" stroke-width="1.3" />
+          <text x="481" y="312" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="${C_MAIN}">विग्रह-निर्णयः</text>
+
+          <rect x="40" y="334" width="700" height="142" rx="16" fill="#ffffff" stroke="${C_MAIN}" stroke-width="2.6" />
+          <rect x="40" y="334" width="700" height="34" rx="14" fill="#800000" />
+          <text x="390" y="356" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#fde68a">③ निष्कर्षः — ${d.vigTypeTitle} ✨</text>
+
+          <!-- Left: Laukika -->
+          <rect x="64" y="382" width="310" height="78" rx="11" fill="${C_BG}" stroke="${C_MAIN}" stroke-width="1.8" />
+          <text x="219" y="403" text-anchor="middle" font-size="11.5" font-weight="700" fill="${C_MAIN}">लौकिकविग्रहः (${d.isSvapada ? 'स्वपद' : 'अस्वपद'})</text>
+          <text x="219" y="438" text-anchor="middle" class="skt" font-size="22" font-weight="700" fill="#2c1e18">${d.vWord1} ${d.vWord2}</text>
+
+          <!-- Right: Alaukika -->
+          <rect x="406" y="382" width="310" height="78" rx="11" fill="#e0f2f1" stroke="#00695c" stroke-width="1.8" />
+          <text x="561" y="403" text-anchor="middle" font-size="11.5" font-weight="700" fill="#00695c">अलौकिकविग्रहः (प्रक्रियादशायाम्)</text>
+          <text x="561" y="438" text-anchor="middle" class="skt" font-size="20" font-weight="700" fill="#004d40">${d.alaukika}</text>
+
+          <!-- Footer Rule -->
+          <rect x="60" y="492" width="660" height="38" rx="10" fill="#fff8e7" stroke="#d4af37" stroke-width="1.6" />
+          <text x="390" y="516" text-anchor="middle" class="skt" font-size="14.8" font-weight="700" fill="#5a0000">${d.footerRule}</text>
+        </g>
+      `;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') moveStep(1);
+      if (e.key === 'ArrowLeft') moveStep(-1);
+    });
+
+    // =========================================
+    // 3. LIVE-CLASS DRILLS (12 Qs)
+    // =========================================
+    const drills = {
+      dr1: [
+        { p: '१. वनगतः → वनं गतः — अत्र कः विग्रहः?', opts: ['स्वपदविग्रहः', 'अस्वपदविग्रहः'], ans: 0, exp: '‘वनम्’ तथा ‘गतः’ उभे अपि समासघटकपदे एव स्तः → स्वपदविग्रहः!' },
+        { p: '२. उपनगरम् → नगरस्य समीपम् — अत्र कः विग्रहः?', opts: ['स्वपदविग्रहः', 'अस्वपदविग्रहः'], ans: 1, exp: '‘समीपम्’ समासघटकं न (पदान्तरम्) → नित्यसमासे अस्वपदविग्रहः!' },
+        { p: '३. निर्मक्षिकम् → मक्षिकाणाम् अभावः — अत्र कः विग्रहः?', opts: ['स्वपदविग्रहः', 'अस्वपदविग्रहः'], ans: 1, exp: '‘निर्’ इत्यस्य अर्थं बोधयितुम् ‘अभावः’ इति पदान्तरम् आनीतम् → अस्वपदविग्रहः!' },
+        { p: '४. गङ्गाजलम् → गङ्गायाः जलम् — अत्र कः विग्रहः?', opts: ['स्वपदविग्रहः', 'अस्वपदविग्रहः'], ans: 0, exp: '‘गङ्गा’ तथा ‘जल’ उभे अपि समासघटकपदे एव → स्वपदविग्रहः!' }
+      ],
+      dr2: [
+        { p: '१. “यथाशक्ति → शक्तिम् अनतिक्रम्य” — अत्र किं पदं पदान्तरम् (Outside Word)?', opts: ['शक्तिम्', 'अनतिक्रम्य'], ans: 1, exp: '‘शक्ति’ समासे अस्ति; ‘अनतिक्रम्य’ समासघटकं न (पदान्तरम्)!' },
+        { p: '२. “गङ्गा + ङस् + जल + सु” — एषः कीदृशः विग्रहः?', opts: ['लौकिकविग्रहः', 'अलौकिकविग्रहः (प्रक्रियादशायाम्)'], ans: 1, exp: 'प्रक्रियादशायां मूल-सुप्-प्रत्ययसहितः विग्रहः अलौकिकविग्रहः इति उच्यते!' },
+        { p: '३. अस्वपदविग्रहः मुख्यतया कस्मिन् समासे क्रियते?', opts: ['नित्यसमासे (Obligatory Compounds)', 'केवलं द्वन्द्वसमासे'], ans: 0, exp: 'नित्यसमासे स्वपदैः वाक्यप्रयोगः असम्भवः, अतः अस्वपदविग्रहः क्रियते!' },
+        { p: '४. “वृत्त्यर्थावबोधकं वाक्यं विग्रहः” — अत्र ‘वृत्तिः’ इत्यस्य कः अर्थः?', opts: ['केवलं सन्धिः', 'समासादिः (समासः, तद्धितः इत्यादयः)'], ans: 1, exp: 'वृत्तिः = परार्थाभिधानं वृत्तिः (समासादिः); तस्य अर्थं बोधयति विग्रहवाक्यम्!' }
+      ],
+      dr3: [
+        { p: '१. “सूर्योदयः” इत्यस्य शुद्धः लौकिकविग्रहः कः?', opts: ['सूर्येण उदयः', 'सूर्यस्य उदयः', 'सूर्यात् उदयः'], ans: 1, exp: 'सूर्यस्य उदयः (स्वपदविग्रहः) → सूर्योदयः!' },
+        { p: '२. “उपनगरम्” इत्यस्य शुद्धः अस्वपदविग्रहः कः?', opts: ['नगरस्य उप', 'नगरस्य समीपम्', 'नगरेण सह'], ans: 1, exp: '‘उप’ अव्ययं सामीप्यार्थे अस्ति → नगरस्य समीपम् (अस्वपदविग्रहः)!' },
+        { p: '३. “कार्यदक्षः” इत्यस्य अलौकिकविग्रहः कः?', opts: ['कार्ये दक्षः', 'कार्य + ङि + दक्ष + सु', 'कार्य + ङस् + दक्ष + सु'], ans: 1, exp: 'सप्तमी एकवचनस्य पाणिनीय-प्रत्ययः ‘ङि’ → कार्य + ङि + दक्ष + सु!' },
+        { p: '४. “व्याघ्रभयम्” इत्यस्य स्वपदविग्रहः कः?', opts: ['व्याघ्रात् भयम्', 'व्याघ्रस्य समीपम्', 'व्याघ्रे भयम्'], ans: 0, exp: 'अपादाने पञ्चमी → व्याघ्रात् भयम् (स्वपदविग्रहः)!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+      renderDrill('dr3', 'dr3-box');
+    }
+
+    // Init
+    renderDiagram(3, false);
+    resetDrills();
+  </script>
+</body>
+</html>
