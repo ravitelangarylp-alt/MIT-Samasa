@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>१.१. समासः | Samāsaḥ — Samāsa-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Samasa Palette */
+      --purva: #1565c0;      --purva-bg: #e3f2fd;
+      --uttara: #2e7d32;     --uttara-bg: #e8f5e9;
+      --lopa: #d84315;       --lopa-bg: #fbe9e7;
+      --samasta: #6a1b9a;    --samasta-bg: #f3e5f5;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .skt, svg text.skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .back-link { color: #fde68a; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .topbar-title { font-family: 'Inknut Antiqua', serif; font-size: 1.15rem; font-weight: 700; }
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+    .legend-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .c-purva   { background: var(--purva-bg); color: var(--purva); border-color: #bbdefb; }
+    .c-uttara  { background: var(--uttara-bg); color: var(--uttara); border-color: #c8e6c9; }
+    .c-lopa    { background: var(--lopa-bg); color: var(--lopa); border-color: #ffccbc; }
+    .c-samasta { background: var(--samasta-bg); color: var(--samasta); border-color: #e1bee7; }
+
+    .w {
+      display: inline-block;
+      padding: 0.05rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.05rem;
+    }
+
+    /* Crystal-clear Lopa Badge (NO strikethrough hiding Devanagari glyphs!) */
+    .w-lopa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.05rem 0.45rem;
+      border-radius: 7px;
+      background: var(--lopa-bg);
+      color: var(--lopa);
+      border: 1.5px dashed #e67e5e;
+      font-weight: 700;
+      margin: 0 0.08rem;
+      vertical-align: baseline;
+    }
+    .w-lopa .lopa-tag {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--lopa);
+      color: #fff;
+      padding: 0.04rem 0.34rem;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .w-invalid {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.04rem 0.48rem;
+      border-radius: 7px;
+      background: var(--err-bg);
+      color: var(--err);
+      border: 1.5px dashed #ef9a9a;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+    .hero-box { text-align: center; margin-bottom: 2rem; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+    .hero-box p { color: var(--text-muted); font-size: 0.97rem; max-width: 720px; margin: 0 auto; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    /* Rule Cards (6 Fundamental Laws) */
+    .rule-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--maroon);
+      border-radius: 12px;
+      padding: 1.15rem 1.3rem;
+      margin-bottom: 1.05rem;
+    }
+    .rule-card:last-child { margin-bottom: 0; }
+    .rule-card.r-blue   { border-left-color: var(--purva); }
+    .rule-card.r-green  { border-left-color: var(--uttara); }
+    .rule-card.r-orange { border-left-color: var(--lopa); }
+    .rule-card.r-purple { border-left-color: var(--samasta); }
+
+    .rule-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 0.4rem;
+    }
+    .rule-badge {
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.14rem 0.58rem;
+      border-radius: 999px;
+    }
+    .rule-title {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+    }
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    .simple-en { font-size: 0.91rem; color: var(--text-muted); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    .ex-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+    }
+    .ex-box.ok-box  { border-top: 3px solid var(--ok); }
+    .ex-box.err-box { border-top: 3px solid var(--err); }
+    .ex-big {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0.25rem 0;
+      line-height: 1.8;
+    }
+
+    /* Collapsible Scholarly Notes */
+    .btn-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      margin-top: 0.7rem;
+      background: var(--gold-soft);
+      color: var(--maroon-dark);
+      border: 1.4px solid var(--gold);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-note:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .note-drawer {
+      display: none;
+      margin-top: 0.65rem;
+      background: #fff;
+      border: 1px dashed var(--gold);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      font-size: 0.9rem;
+    }
+    .note-drawer.show { display: block; }
+
+    /* Interactive Declension Strip for Rule 6 */
+    .decl-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+    .decl-chip {
+      background: #fff;
+      border: 1px solid #d9b3ea;
+      color: var(--samasta);
+      padding: 0.26rem 0.7rem;
+      border-radius: 8px;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .decl-chip small {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-left: 0.25rem;
+    }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Vertical SVG Flowchart Stage */
+    .svg-stage {
+      background: #fffdf9;
+      border: 1.5px solid #ede2cf;
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .stage-sent-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.68rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .stage-sent-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.28rem, 2.7vw, 1.65rem);
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .stage-sent-en { font-size: 0.89rem; color: var(--text-muted); }
+    .diagram-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    svg#samasa-svg {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      min-width: 560px;
+      height: auto;
+      user-select: none;
+    }
+    .step-el { transition: opacity 0.4s ease; }
+    .step-ghost { opacity: 0.13; }
+    .step-visible { opacity: 1; }
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 300; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .animate-draw {
+      stroke-dasharray: 300;
+      animation: dashDraw 0.6s ease-out forwards;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); color: var(--maroon); }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .ctrl-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .ctrl-btn.primary:hover:not(:disabled) { background: var(--maroon-dark); color: #fff; }
+    .ctrl-btn.gold-btn { background: var(--gold-soft); border-color: var(--gold); color: var(--maroon-dark); }
+
+    .ex-caption {
+      margin-top: 0.8rem;
+      background: #fff8e7;
+      border-left: 4px solid var(--maroon);
+      border-radius: 9px;
+      padding: 0.85rem 1.05rem;
+    }
+    .kb-hint { text-align: right; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; }
+
+    /* Live Class Games */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.72rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .q-prompt { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.38rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .fb { margin-top: 0.45rem; font-size: 0.86rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework Card */
+    .hw-card {
+      background: #fffcf5;
+      border: 2px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+    }
+    .hw-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .hw-group h3 { font-size: 1.02rem; color: var(--maroon); margin-bottom: 0.5rem; }
+    .hw-list {
+      padding-left: 1.35rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+    .next-teaser {
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.89rem;
+    }
+
+    /* Final Level Recap / Takeaways Box */
+    .recap-card {
+      background: linear-gradient(135deg, #fffdf7 0%, #faf3dc 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 18px rgba(128, 0, 0, 0.06);
+    }
+    .recap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
+    }
+    .recap-list li {
+      background: #ffffff;
+      border: 1px solid #eadcc2;
+      border-radius: 10px;
+      padding: 0.62rem 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+    }
+    .recap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .recap-line {
+      flex: 1;
+      line-height: 1.55;
+    }
+    .recap-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+    }
+    .recap-en {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-note, .ctrl-bar, .tab-row, .kb-hint { display: none !important; }
+      .tab-panel, .note-drawer { display: block !important; }
+      body { background: #fff; }
+      .section-card, .hw-card, .recap-card { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 700px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section-card, .hw-card, .recap-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">&larr; Samāsa-Setuḥ</a>
+      <div class="topbar-title"><span class="skt">१.१. समासः</span> • उपक्रमः</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-purva"><span class="skt">पूर्वपदम्</span> First Word</span>
+      <span class="pill c-uttara"><span class="skt">उत्तरपदम्</span> Second Word</span>
+      <span class="pill c-lopa"><span class="skt">विभक्ति-लोपः</span> Case Dropped</span>
+      <span class="pill c-samasta"><span class="skt">समस्तपदम्</span> Compound</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Chapter 1 • Section 1.1 — Foundation of Sanskrit Compounds</span>
+      <h1><span class="skt">१.१. समासः</span> (What is Samāsa?)</h1>
+      <p>The Six Core Rules of Sanskrit Compounding: Word Unification, <em>Subantas</em>, Binary Pairing, Mutual Connection (<em>Sāmarthya</em>), Stem Order, and Case-Ending Deletion</p>
+    </div>
+
+    <!-- SECTION 1: SIX CORE RULES OF SAMASA -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">समासस्य षट् मूलनियमाः</span> — Six Essential Rules of Samāsa</h2>
+      </div>
+
+      <!-- RULE 1 -->
+      <article class="rule-card">
+        <div class="rule-top">
+          <span class="rule-badge">Rule 1</span>
+          <span class="rule-title">समसनं (संक्षेपीकरणं) समासः — Uniting Multiple Words into One</span>
+        </div>
+        <p class="simple-skt">अनेकेषां सुबन्तपदानाम् एकपदीभवनं (एकं पदं भूत्वा अवस्थानं) <strong>समासः</strong> इति उच्यते।</p>
+        <p class="simple-en"><strong>English:</strong> <em>Samāsa</em> literally means “compression” or “putting together” — combining two or more related words into a single compact compound word.</p>
+        <div class="grid-2">
+          <div class="ex-box ok-box">
+            <div class="simple-en">Example 1 (Remember for Ṣaṣṭhī Tatpuruṣa!)</div>
+            <div class="ex-big"><span class="w c-purva">गङ्गायाः</span> <span class="w c-uttara">जलम्</span> &rarr; <span class="w c-samasta">गङ्गाजलम्</span></div>
+            <div class="simple-en">Water of the Gaṅgā &rarr; Gaṅgā-water</div>
+          </div>
+          <div class="ex-box ok-box">
+            <div class="simple-en">Example 2 (Everyday Compound)</div>
+            <div class="ex-big"><span class="w c-purva">विद्यायाः</span> <span class="w c-uttara">आलयः</span> &rarr; <span class="w c-samasta">विद्यालयः</span></div>
+            <div class="simple-en">Abode of learning &rarr; School</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RULE 2 -->
+      <article class="rule-card r-blue">
+        <div class="rule-top">
+          <span class="rule-badge" style="background:var(--purva);">Rule 2</span>
+          <span class="rule-title">सुबन्तानाम् एव समासः, न तु तिङन्तानाम् — Only Nouns/Declinables, Not Verbs</span>
+        </div>
+        <p class="simple-skt">समासः सदैव <strong>सुबन्तपदानां</strong> (नाम-विशेषण-अव्ययानां) मध्ये भवति, न तु <strong>तिङन्तपदानां</strong> (क्रियापदानां) मध्ये।</p>
+        <p class="simple-en"><strong>English:</strong> Compounds are formed between <em>Subantas</em> (words ending in nominal case-endings, including indeclinables), <strong>never</strong> between finite conjugated verbs (<em>Tiṅantas</em>).</p>
+        <div class="grid-2">
+          <div class="ex-box ok-box">
+            <strong style="color:var(--ok);">✓ Valid (सुबन्त + सुबन्त)</strong>
+            <div class="ex-big"><span class="w c-purva">देवस्य</span> <span class="w c-uttara">मन्दिरम्</span> &rarr; <span class="w c-samasta">देवमन्दिरम्</span></div>
+            <div class="simple-en">Both words are <em>Subantas</em> &rarr; Compound allowed!</div>
+          </div>
+          <div class="ex-box err-box">
+            <strong style="color:var(--err);">✗ Invalid (तिङन्त + तिङन्त)</strong>
+            <div class="ex-big">पठति + लिखति &rarr; <span class="w-invalid">✗ पठतिलिखति</span></div>
+            <div class="simple-en">Finite verbs cannot freely compound with each other.</div>
+          </div>
+        </div>
+        <button class="btn-note" onclick="toggleNote('note-1', this)">💡 शास्त्रीय-टिप्पणी (Rare Traditional Exceptions)</button>
+        <div class="note-drawer" id="note-1">
+          <p class="simple-skt">क्वचित् लोकप्रयोगे परिगणितानि तिङन्त-समासपदानि दृश्यन्ते — यथा <strong>अश्नीतपिबता</strong> (“खादत पिबत” इति घोषः), <strong>पचतभृज्जता</strong>, <strong>एहीडम्</strong>। किन्तु एतानि <em>मयूरव्यंसकादि</em>-गणे परिगणितानि रूढपदानि; सर्वत्र नूतन-तिङन्तसमासः न कर्तव्यः।</p>
+          <p class="simple-en"><strong>English:</strong> A tiny, fixed list of idiomatic verbal compounds (like <em>aśnītapibatā</em>, “a bustling feast where people say eat and drink!”) exists in traditional grammar, but you cannot invent new verb compounds freely.</p>
+        </div>
+      </article>
+
+      <!-- RULE 3 -->
+      <article class="rule-card r-green">
+        <div class="rule-top">
+          <span class="rule-badge" style="background:var(--uttara);">Rule 3</span>
+          <span class="rule-title">द्वयोः द्वयोः समासः (द्वन्द्वे तु बहूनामपि) — Two at a Time, Except Dvandva</span>
+        </div>
+        <p class="simple-skt">सामान्यतः समासः एकस्मिन् काले <strong>द्वयोः द्वयोः पदयोः</strong> एव भवति। केवलं <strong>द्वन्द्वसमासे</strong> अनेकानि पदानि युगपत् (एकदा एव) समस्यन्ते।</p>
+        <p class="simple-en"><strong>English:</strong> Compounding is strictly <strong>binary</strong> (two words at a time — build pair 1, then join word 3!). Only in <strong>Dvandva</strong> (“and”-compounds) can three or more words fuse all at once.</p>
+        <div class="grid-2">
+          <div class="ex-box ok-box">
+            <strong style="color:var(--purva);">① क्रमशः द्वयोः द्वयोः (Step-by-Step Binary)</strong>
+            <div class="ex-big"><span class="w c-samasta">देवमन्दिरद्वारम्</span></div>
+            <p class="simple-skt" style="font-size:0.98rem;">
+              • चरणम् १: <span class="w c-purva">देवस्य</span> <span class="w c-uttara">मन्दिरम्</span> = <strong>देवमन्दिरम्</strong><br>
+              • चरणम् २: <span class="w c-purva">देवमन्दिरस्य</span> <span class="w c-uttara">द्वारम्</span> = <strong>देवमन्दिरद्वारम्</strong>
+            </p>
+            <div class="simple-en">Gate of the temple of God (built 2 words at a time).</div>
+          </div>
+          <div class="ex-box ok-box">
+            <strong style="color:var(--uttara);">② द्वन्द्वे युगपत् बहूनाम् (All at Once in Dvandva)</strong>
+            <div class="ex-big"><span class="w c-samasta">रामलक्ष्मणभरताः</span></div>
+            <p class="simple-skt" style="font-size:0.98rem;">
+              रामश्च लक्ष्मणश्च भरतश्च = <strong>रामलक्ष्मणभरताः</strong>
+            </p>
+            <div class="simple-en">Rāma, Lakṣmaṇa, and Bharata (all 3 unite simultaneously!).</div>
+          </div>
+        </div>
+        <button class="btn-note" onclick="toggleNote('note-2', this)">💡 शास्त्रीय-टिप्पणी (Rare 3-Word Bahuvrīhi / Tatpuruṣa)</button>
+        <div class="note-drawer" id="note-2">
+          <p class="simple-skt">कदाचित् विशेषसन्दर्भे बहुव्रीहौ तत्पुरुषे वा त्रयाणां पदानाम् अपि युगपत् समासः दृश्यते — यथा <strong>पञ्चगवधनः</strong> (पञ्च गावः धनं यस्य सः — “one whose wealth is five cows”).</p>
+          <p class="simple-en"><strong>English:</strong> In a few special Pāṇinian rules (like <em>pañcagavadhanaḥ</em>), three stems can occasionally fuse together in a Bahuvrīhi or Tatpuruṣa.</p>
+        </div>
+      </article>
+
+      <!-- RULE 4 -->
+      <article class="rule-card r-orange">
+        <div class="rule-top">
+          <span class="rule-badge" style="background:var(--lopa);">Rule 4</span>
+          <span class="rule-title">परस्परान्वितयोः एव समासः (सामर्थ्यम्) — Must Be Directly Connected in Meaning</span>
+        </div>
+        <p class="simple-skt">ययोः पदयोः मध्ये <strong>परस्परम् अन्वयः (अर्थसम्बन्धः)</strong> अस्ति, तयोः एव समासः भवति। केवलं समीपस्थयोः असम्बद्धयोः पदयोः समासः न भवति।</p>
+        <p class="simple-en"><strong>English:</strong> Standing side by side is not enough! Two words must have a <strong>direct mutual syntactic connection</strong> (<em>sāmarthya / parasparānvaya</em> — Pāṇini 2.1.1) to form a compound.</p>
+        <div class="grid-2">
+          <div class="ex-box ok-box">
+            <strong style="color:var(--ok);">✓ Connected (परस्परान्वयः अस्ति)</strong>
+            <div class="ex-big"><span class="w c-purva">मित्रस्य</span> <span class="w c-uttara">गृहम्</span> &rarr; <span class="w c-samasta">मित्रगृहम्</span></div>
+            <p class="simple-skt" style="font-size:0.96rem;">अत्र मित्रस्य गृहेण सह साक्षात् सम्बन्धः अस्ति।</p>
+            <div class="simple-en">“Friend’s house” &rarr; Direct link, so compounding is valid!</div>
+          </div>
+          <div class="ex-box err-box">
+            <strong style="color:var(--err);">✗ Unconnected (परस्परान्वयः नास्ति!)</strong>
+            <div class="ex-big" style="font-size:1.08rem;">पठति पुस्तकं <span class="w c-lopa">छात्रस्य</span>, <span class="w c-lopa">मित्रं</span> गुरोः हसति।</div>
+            <p class="simple-skt" style="font-size:0.95rem;">अत्र <em>छात्रस्य</em> पुस्तके अन्वेति, <em>मित्रं</em> गुरौ अन्वेति — तयोः परस्परान्वयाभावात् <strong>‘छात्रमित्रम्’ इति समासः न भवति!</strong></p>
+            <div class="simple-en">“(He) reads the <em>student’s</em> book; the teacher’s <em>friend</em> laughs.” Though adjacent, <em>student</em> and <em>friend</em> belong to different clauses &rarr; NO compound!</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- RULE 5 -->
+      <article class="rule-card r-blue">
+        <div class="rule-top">
+          <span class="rule-badge" style="background:var(--purva);">Rule 5</span>
+          <span class="rule-title">पूर्वपदम् तथा उत्तरपदम् — Technical Names of the Two Members</span>
+        </div>
+        <p class="simple-skt">समासे यत् पदं <strong>पूर्वत्र (आदौ)</strong> तिष्ठति तत् <span class="w c-purva">पूर्वपदम्</span>, यच्च <strong>उत्तरत्र (अन्ते)</strong> तिष्ठति तत् <span class="w c-uttara">उत्तरपदम्</span> इति उच्यते।</p>
+        <p class="simple-en"><strong>English:</strong> Throughout all Samāsa lessons, we call the first member <strong>Pūrvapada</strong> (blue) and the second member <strong>Uttarapada</strong> (green).</p>
+        <div class="ex-box ok-box" style="margin-top:0.7rem;">
+          <div class="ex-big"><span class="w c-purva">व्याघ्रात्</span> <span class="w c-uttara">भयम्</span> &rarr; <span class="w c-purva">व्याघ्र</span><span class="w c-uttara">भयम्</span> <span class="simple-en">(Fear of a tiger — recall Apādāna from Kāraka-Setuḥ!)</span></div>
+          <p class="simple-skt" style="font-size:1rem;">अत्र <span class="w c-purva">व्याघ्र</span> इति <strong>पूर्वपदम्</strong>, <span class="w c-uttara">भयम्</span> इति <strong>उत्तरपदम्</strong>।</p>
+        </div>
+      </article>
+
+      <!-- RULE 6 -->
+      <article class="rule-card r-purple">
+        <div class="rule-top">
+          <span class="rule-badge" style="background:var(--samasta);">Rule 6</span>
+          <span class="rule-title">प्रातिपदिकत्वम् तथा विभक्ति-योजनम् — Dropping Internal Cases &amp; Adding One Final Case</span>
+        </div>
+        <p class="simple-skt">समासे जाते पूर्वपदस्य उत्तरपदस्य च विभक्तेः <strong>लोपः</strong> भवति (सुपो धातुप्रातिपदिकयोः 2.4.71), उभयं च मिलित्वा एकं नूतनं <strong>प्रातिपदिकम्</strong> भवति। ततः समस्तात् पदात् वाक्यप्रयोगानुसारं नूतना विभक्तिः योजनीया।</p>
+        <p class="simple-en"><strong>English:</strong> When compounded, both internal case endings disappear, fusing the stems into one new base stem (<em>Prātipadika</em>). Then a single fresh case-ending is attached to the very end depending on its role in the sentence!</p>
+        <div class="ex-box ok-box" style="margin-top:0.7rem;">
+          <div class="ex-big">
+            <span class="w c-purva">कार्ये</span> <span class="w c-uttara">दक्षः</span> &rarr;
+            <span class="w c-purva">कार्य</span> + <span class="w-lopa">ङि <span class="lopa-tag">लोपः</span></span> + <span class="w c-uttara">दक्ष</span> + <span class="w-lopa">सु <span class="lopa-tag">लोपः</span></span> &rarr;
+            <span class="w c-samasta">कार्यदक्ष</span> (प्रातिपदिकम्) &rarr;
+            <span class="w c-samasta">कार्यदक्षः</span>
+          </div>
+          <p class="simple-en" style="margin-top:0.35rem;">Once <strong class="skt">कार्यदक्ष</strong> (“skilled in work”) is a single stem, you can decline the whole compound in any Vibhakti:</p>
+          <div class="decl-strip">
+            <span class="decl-chip">कार्यदक्षः <small>1st</small></span>
+            <span class="decl-chip">कार्यदक्षम् <small>2nd</small></span>
+            <span class="decl-chip">कार्यदक्षेण <small>3rd</small></span>
+            <span class="decl-chip">कार्यदक्षाय <small>4th</small></span>
+            <span class="decl-chip">कार्यदक्षस्य <small>6th</small></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION 2: VERTICAL INTERACTIVE STEP-BY-STEP SVG PROCESS -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">समास-प्रक्रिया-चित्रम्</span> — How a Compound is Born (Vertical PPT Chart)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.5rem;">
+        Just like writing a Sanskrit derivation step-by-step on the board from <strong>top to bottom</strong>, choose an example below and click <strong>▶ Step-by-Step</strong>!
+      </p>
+
+      <div class="tab-row" id="ex-tabs">
+        <button class="tab-btn active skt" onclick="selectEx('karya', this)">१. कार्ये दक्षः &rarr; कार्यदक्षः</button>
+        <button class="tab-btn skt" onclick="selectEx('vyaghra', this)">२. व्याघ्रात् भयम् &rarr; व्याघ्रभयम्</button>
+        <button class="tab-btn skt" onclick="selectEx('ganga', this)">३. गङ्गायाः जलम् &rarr; गङ्गाजलम्</button>
+        <button class="tab-btn skt" onclick="selectEx('deva', this)">४. देवमन्दिरद्वारम् (Binary 2-by-2)</button>
+      </div>
+
+      <div class="svg-stage">
+        <div class="stage-sent-bar">
+          <span class="stage-sent-skt" id="st-skt"></span>
+          <span class="stage-sent-en" id="st-en"></span>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg id="samasa-svg" viewBox="0 0 780 540" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn gold-btn" onclick="startSteps()">▶ Step-by-Step (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="setStep(3)">◉ Full Diagram</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--maroon);" id="step-counter">Step 3 / 3</span>
+        </div>
+
+        <div class="ex-caption" id="ex-caption"></div>
+        <div class="kb-hint">Tip: Use keyboard <strong>&larr;</strong> and <strong>&rarr;</strong> arrows in class!</div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: LIVE-CLASS GAMES -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Practice (12 Questions)</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">12</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">⚡ क्रीडा १: समासः भवति वा न वा? (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">🔍 क्रीडा २: पूर्व-उत्तर-क्रमः (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '3', this)">🛠️ क्रीडा ३: समस्तपद-निर्माणम् (4 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Test Rules 2 &amp; 4: Can the highlighted words form a valid Sanskrit compound?</p>
+        <div id="dr1-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-2">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Test Rules 3 &amp; 5: Identify <strong>पूर्वपदम्</strong>, <strong>उत्तरपदम्</strong>, and binary vs simultaneous compounding.</p>
+        <div id="dr2-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-3">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Test Rule 6: Drop internal case endings and pick the accurately formed compound!</p>
+        <div id="dr3-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HOMEWORK & NEXT LESSON PREVIEW -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Self-Study Assignment (Section 1.1)</h2>
+      </div>
+
+      <div class="hw-group">
+        <h3>एतेषां विभक्तिलोपं कृत्वा समस्तपदानि लिखत, पूर्वपदम् उत्तरपदं च निर्दिशत (Form Compounds &amp; Mark Pūrva/Uttara):</h3>
+        <ol class="hw-list">
+          <li>नगरस्य उद्यानम् &rarr; ______________________ (पूर्वपदम्: ________, उत्तरपदम्: ________)</li>
+          <li>सिंहात् भयम् &rarr; ______________________ (पूर्वपदम्: ________, उत्तरपदम्: ________)</li>
+          <li>सङ्गीते प्रवीणः &rarr; ______________________ (पूर्वपदम्: ________, उत्तरपदम्: ________)</li>
+          <li>फलं च पुष्पं च पत्रं च (युगपत् त्रयाणाम्) &rarr; ______________________</li>
+          <li><strong>चिन्तन-प्रश्नः:</strong> “नयति पत्रं <u>मित्रस्य</u>, <u>पुत्रः</u> कृषकस्य क्रीडति।” — अत्र ‘मित्रपुत्रः’ इति समासः किमर्थं न भवति?</li>
+        </ol>
+        <div class="next-teaser">
+          <strong>🔜 Next Lesson — <span class="skt" style="font-size:1.05rem;">१.२. विग्रहः</span> (Vigraha / Analysis of Compounds):</strong> Next, we will learn how to unpack any compound back into its explanatory phrase (<em>लौकिक-विग्रहः</em> &amp; <em>अलौकिक-विग्रहः</em>)!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: LEVEL RECAP / TAKEAWAYS BOX (ONE LINE PER POINT) -->
+    <section class="recap-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--maroon); color:#fde68a;">📌</span>
+        <h2><span class="skt">१.१. पाठस्य सार-सङ्ग्रहः</span> — Key Takeaways from This Level</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.65rem;">
+        Quick one-line revision checklist — ideal for notebook writing or saving via <strong>🖨️ Print / Save PDF</strong>:
+      </p>
+      <ul class="recap-list">
+        <li>
+          <span class="recap-num">1</span>
+          <div class="recap-line"><span class="recap-skt">समसनं समासः</span> — <span class="recap-en">Uniting multiple related words into one compact word (e.g., <strong class="skt">गङ्गाजलम्</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">2</span>
+          <div class="recap-line"><span class="recap-skt">सुबन्तानाम् एव समासः</span> — <span class="recap-en">Only declinables/indeclinables (<em>Subantas</em>) compound, never finite verbs (<em>Tiṅantas</em>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">3</span>
+          <div class="recap-line"><span class="recap-skt">द्वयोः द्वयोः समासः</span> — <span class="recap-en">Compounds build two words at a time (<strong class="skt">देवमन्दिरद्वारम्</strong>); only <em>Dvandva</em> joins 3+ at once (<strong class="skt">रामलक्ष्मणभरताः</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">4</span>
+          <div class="recap-line"><span class="recap-skt">परस्परान्वयः (सामर्थ्यम्)</span> — <span class="recap-en">Words must be directly connected in meaning, not merely sitting next to each other.</span></div>
+        </li>
+        <li>
+          <span class="recap-num">5</span>
+          <div class="recap-line"><span class="recap-skt">पूर्वपदम् + उत्तरपदम्</span> — <span class="recap-en">First member = <em>Pūrvapada</em> (<strong class="skt">व्याघ्र</strong>), second member = <em>Uttarapada</em> (<strong class="skt">भयम्</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">6</span>
+          <div class="recap-line"><span class="recap-skt">विभक्ति-लोपः → नूतन-विभक्तिः</span> — <span class="recap-en">Internal case endings drop (2.4.71) to form one stem (<strong class="skt">कार्यदक्ष</strong>), taking one fresh case ending at the end (<strong class="skt">कार्यदक्षः</strong>).</span></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // =========================================
+    // 1. UI HELPERS
+    // =========================================
+    function toggleNote(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('show');
+      if (open) {
+        btn.dataset.orig = btn.dataset.orig || btn.textContent;
+        btn.textContent = '➖ टिप्पणीं गोपयतु (Hide Note)';
+      } else {
+        btn.textContent = btn.dataset.orig;
+      }
+    }
+
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    // =========================================
+    // 2. VERTICAL TOP-TO-BOTTOM SVG SAMASA PROCESS
+    // =========================================
+    const EX_DATA = {
+      karya: {
+        sentHtml: '<span class="w c-purva">कार्ये</span> <span class="w c-uttara">दक्षः</span> &rarr; <span class="w c-samasta">कार्यदक्षः</span>',
+        en: '(Skilled in work — Saptamī Tatpuruṣa preview)',
+        mode: 'standard',
+        w1: 'कार्य', s1: 'ङि (सप्तमी)', s1Short: 'ङि',
+        w2: 'दक्ष', s2: 'सु (प्रथमा)', s2Short: 'सु',
+        stem: 'कार्यदक्ष',
+        finalWord: 'कार्यदक्षः', finalSuf: '+ सु (पुं. एक.)',
+        steps: [
+          { skt: 'सोपानम् १ (विभक्तियुक्तौ सुबन्तौ): पूर्वपदम् (कार्य + ङि = कार्ये) तथा उत्तरपदम् (दक्ष + सु = दक्षः) परस्परान्विते स्तः।', en: 'Step 1 (Connected Subantas): Both words start as complete inflected nouns with their own case endings (ङि and सु).' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): समासे जाते सुपो धातुप्रातिपदिकयोः (2.4.71) इति नियमेन ‘ङि’ तथा ‘सु’ इत्यनयोः लोपः भवति → ‘कार्यदक्ष’ इति प्रातिपदिकम्।', en: 'Step 2 (Internal Case Deletion): Both internal case endings (ङि, सु) drop cleanly, fusing the bare stems into one new Prātipadika: कार्यदक्ष.' },
+          { skt: 'सोपानम् ३ (नूतन-विभक्ति-योजनम्): समस्तात् प्रातिपदिकात् पुनः एका विभक्तिः (सु) योज्यते → कार्यदक्षः!', en: 'Step 3 (Final Case Ending): One fresh case ending is added to the end of the whole compound → कार्यदक्षः!' }
+        ]
+      },
+      vyaghra: {
+        sentHtml: '<span class="w c-purva">व्याघ्रात्</span> <span class="w c-uttara">भयम्</span> &rarr; <span class="w c-samasta">व्याघ्रभयम्</span>',
+        en: '(Fear of a tiger — Pañcamī Tatpuruṣa preview)',
+        mode: 'standard',
+        w1: 'व्याघ्र', s1: 'ङसि (पञ्चमी)', s1Short: 'ङसि',
+        w2: 'भय', s2: 'सु (प्रथमा)', s2Short: 'सु',
+        stem: 'व्याघ्रभय',
+        finalWord: 'व्याघ्रभयम्', finalSuf: '+ सु (नपुं. एक.)',
+        steps: [
+          { skt: 'सोपानम् १ (सुबन्त-द्वयम्): पूर्वपदम् (व्याघ्र + ङसि = व्याघ्रात्) तथा उत्तरपदम् (भय + सु = भयम्)।', en: 'Step 1 (Two Connected Words): “व्याघ्रात्” (from a tiger) and “भयम्” (fear) are directly linked in meaning.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): पञ्चम्याः (ङसि) तथा प्रथमायाः (सु) लोपः → ‘व्याघ्रभय’ इति एकं प्रातिपदिकम्।', en: 'Step 2 (Case Deletion): Both internal endings (ङसि, सु) vanish, leaving the unified bare stem: व्याघ्रभय.' },
+          { skt: 'सोपानम् ३ (समस्तपदम्): समस्तात् प्रातिपदिकात् नपुंसक-एकवचनविभक्तिः → व्याघ्रभयम्!', en: 'Step 3 (Final Compound): A single neuter ending attaches to the compound stem → व्याघ्रभयम्!' }
+        ]
+      },
+      ganga: {
+        sentHtml: '<span class="w c-purva">गङ्गायाः</span> <span class="w c-uttara">जलम्</span> &rarr; <span class="w c-samasta">गङ्गाजलम्</span>',
+        en: '(Water of the Gaṅgā — Ṣaṣṭhī Tatpuruṣa preview)',
+        mode: 'standard',
+        w1: 'गङ्गा', s1: 'ङस् (षष्ठी)', s1Short: 'ङस्',
+        w2: 'जल', s2: 'सु (प्रथमा)', s2Short: 'सु',
+        stem: 'गङ्गाजल',
+        finalWord: 'गङ्गाजलम्', finalSuf: '+ सु (नपुं. एक.)',
+        steps: [
+          { skt: 'सोपानम् १ (सुबन्त-द्वयम्): पूर्वपदम् (गङ्गा + ङस् = गङ्गायाः) तथा उत्तरपदम् (जल + सु = जलम्)।', en: 'Step 1 (Two Connected Words): “गङ्गायाः” (of the Gaṅgā) directly modifies “जलम्” (water).' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): षष्ठ्याः (ङस्) प्रथमायाश्च (सु) लोपः → ‘गङ्गाजल’ इति एकं प्रातिपदिकम्।', en: 'Step 2 (Case Deletion): Both internal case endings (ङस्, सु) drop, forming one clean stem: गङ्गाजल.' },
+          { skt: 'सोपानम् ३ (समस्तपदम्): समस्तात् प्रातिपदिकात् नूतना विभक्तिः → गङ्गाजलम् (अथवा गङ्गाजलेन, गङ्गाजलात्…)!', en: 'Step 3 (Final Compound): Attach any needed sentence ending to the unified stem → गङ्गाजलम्!' }
+        ]
+      },
+      deva: {
+        sentHtml: '<span class="w c-purva">देवस्य</span> <span class="w c-uttara">मन्दिरम्</span> + <span class="w c-uttara">द्वारम्</span> &rarr; <span class="w c-samasta">देवमन्दिरद्वारम्</span>',
+        en: '(Gate of God’s temple — Rule 3: Binary 2-by-2 Compounding!)',
+        mode: 'binary',
+        p1: 'देवस्य', p2: 'मन्दिरम्', mid: 'देवमन्दिरम्', mid6: 'देवमन्दिरस्य', p3: 'द्वारम्', finalWord: 'देवमन्दिरद्वारम्',
+        steps: [
+          { skt: 'सोपानम् १ (प्रथमं युगलम्): द्वयोः द्वयोः समासः! आदौ ‘देवस्य’ + ‘मन्दिरम्’ इति द्वयोः एव समासः भवति → देवमन्दिरम्।', en: 'Step 1 (First Pair Only): Because Tatpuruṣa is binary, first combine ONLY the first two words: देवस्य + मन्दिरम् → देवमन्दिरम्.' },
+          { skt: 'सोपानम् २ (द्वितीयं युगलम्): अधुना ‘देवमन्दिरम्’ एकं पदं जातम्! तस्य ‘द्वारम्’ इत्यनेन सह द्वितीयः समासः: देवमन्दिरस्य + द्वारम्।', en: 'Step 2 (Second Pair): Now देवमन्दिरम् acts as a single Pūrvapada, pairing with word 3 (द्वारम्): देवमन्दिरस्य + द्वारम्.' },
+          { skt: 'सोपानम् ३ (सम्पूर्णं समस्तपदम्): पुनः विभक्तिलोपात् परं नूतनविभक्तिः → देवमन्दिरद्वारम्! (एवमेव दीर्घसमासाः रच्यन्ते।)', en: 'Step 3 (Final 3-Word Compound): Drop internal endings again and add one final ending → देवमन्दिरद्वारम्!' }
+        ]
+      }
+    };
+
+    let currentEx = 'karya';
+    let currentStep = 3;
+
+    function selectEx(key, btn) {
+      currentEx = key;
+      document.querySelectorAll('#ex-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDiagram(3, false);
+    }
+    function startSteps() { renderDiagram(1, true); }
+    function setStep(n) { renderDiagram(n, n > currentStep); }
+    function moveStep(delta) {
+      const next = Math.max(1, Math.min(3, currentStep + delta));
+      renderDiagram(next, delta > 0);
+    }
+
+    function renderDiagram(step, animateNow) {
+      currentStep = step;
+      const d = EX_DATA[currentEx];
+      document.getElementById('st-skt').innerHTML = d.sentHtml;
+      document.getElementById('st-en').textContent = d.en;
+      document.getElementById('step-counter').textContent = `Step ${step} / 3`;
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 3);
+
+      const cap = d.steps[step - 1];
+      document.getElementById('ex-caption').innerHTML = `
+        <div class="simple-skt" style="font-weight:600; margin-bottom:0.18rem;">${cap.skt}</div>
+        <div class="simple-en">${cap.en}</div>
+      `;
+
+      const vis = (req) => currentStep >= req ? 'step-el step-visible' : 'step-el step-ghost';
+      const draw = (req) => (currentStep === req && animateNow) ? ' animate-draw' : '';
+      const svg = document.getElementById('samasa-svg');
+
+      if (d.mode === 'standard') {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#800000" />
+            </marker>
+            <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#d84315" />
+            </marker>
+            <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6a1b9a" />
+            </marker>
+          </defs>
+
+          <!-- STEP 1 (TOP): TWO CONNECTED SUBANTAS -->
+          <g class="${vis(1)}">
+            <rect x="40" y="12" width="700" height="122" rx="14" fill="#fffdf9" stroke="#d7c7b2" stroke-width="1.8" />
+            <rect x="40" y="12" width="700" height="32" rx="12" fill="#800000" />
+            <text x="390" y="33" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#fde68a">① विभक्तियुक्तौ सुबन्तौ (Step 1: Two Connected Words)</text>
+
+            <!-- Purvapada -->
+            <rect x="64" y="56" width="290" height="64" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" />
+            <text x="145" y="85" text-anchor="middle" class="skt" font-size="21" font-weight="700" fill="#1565c0">${d.w1}</text>
+            <text x="206" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+            <rect x="224" y="65" width="118" height="28" rx="7" fill="#fbe9e7" stroke="#e67e5e" stroke-width="1.4" stroke-dasharray="4,3" />
+            <text x="283" y="84" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#d84315">${d.s1}</text>
+            <text x="209" y="111" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c4e78">पूर्वपदम् (First Member)</text>
+
+            <!-- Plus Sign -->
+            <text x="390" y="95" text-anchor="middle" font-size="24" font-weight="700" fill="#800000">+</text>
+
+            <!-- Uttarapada -->
+            <rect x="426" y="56" width="290" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2" />
+            <text x="506" y="85" text-anchor="middle" class="skt" font-size="21" font-weight="700" fill="#2e7d32">${d.w2}</text>
+            <text x="568" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#5c4d45">+</text>
+            <rect x="586" y="65" width="118" height="28" rx="7" fill="#fbe9e7" stroke="#e67e5e" stroke-width="1.4" stroke-dasharray="4,3" />
+            <text x="645" y="84" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#d84315">${d.s2}</text>
+            <text x="571" y="111" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2e5932">उत्तरपदम् (Second Member)</text>
+          </g>
+
+          <!-- STEP 2 (MIDDLE): VIBHAKTI LOPA -> PRATIPADIKA -->
+          <g class="${vis(2)}">
+            <path class="${draw(2)}" d="M 390 136 L 390 176" fill="none" stroke="#d84315" stroke-width="3" marker-end="url(#arr-o)" />
+            <rect x="406" y="143" width="152" height="24" rx="12" fill="#fbe9e7" stroke="#d84315" stroke-width="1.3" />
+            <text x="482" y="159" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#d84315">विभक्ति-लोपः (2.4.71)</text>
+
+            <rect x="40" y="182" width="700" height="122" rx="14" fill="#fff7f3" stroke="#d84315" stroke-width="2.2" />
+            <rect x="40" y="182" width="700" height="32" rx="12" fill="#d84315" />
+            <text x="390" y="203" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">② विभक्ति-लोपः तथा प्रातिपदिकत्वम् (Step 2: Internal Endings Drop)</text>
+
+            <!-- Dropped Endings (Readable! NO line-through!) -->
+            <rect x="64" y="228" width="276" height="60" rx="10" fill="#ffffff" stroke="#e67e5e" stroke-width="1.6" stroke-dasharray="5,4" />
+            <text x="202" y="253" text-anchor="middle" class="skt" font-size="17" font-weight="700" fill="#bf360c">${d.s1Short}  ,  ${d.s2Short}</text>
+            <rect x="136" y="262" width="132" height="20" rx="10" fill="#d84315" />
+            <text x="202" y="276" text-anchor="middle" class="skt" font-size="11.5" font-weight="700" fill="#ffffff">लोपः (Both Dropped)</text>
+
+            <path d="M 344 258 L 392 258" fill="none" stroke="#800000" stroke-width="2.4" marker-end="url(#arr-m)" />
+
+            <!-- Resulting Bare Stem -->
+            <rect x="398" y="226" width="318" height="64" rx="11" fill="#ffffff" stroke="#800000" stroke-width="2.2" />
+            <text x="557" y="256" text-anchor="middle" class="skt" font-size="24" font-weight="700" fill="#5a0000">${d.stem}</text>
+            <text x="557" y="279" text-anchor="middle" class="skt" font-size="13" font-weight="600" fill="#5c4d45">नूतनं प्रातिपदिकम् (Unified Bare Stem)</text>
+          </g>
+
+          <!-- STEP 3 (BOTTOM): FINAL SAMASTAPADA -->
+          <g class="${vis(3)}">
+            <path class="${draw(3)}" d="M 390 306 L 390 346" fill="none" stroke="#6a1b9a" stroke-width="3.2" marker-end="url(#arr-p)" />
+            <rect x="406" y="313" width="184" height="24" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.3" />
+            <text x="498" y="329" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#6a1b9a">+ एका नूतना विभक्तिः</text>
+
+            <rect x="40" y="352" width="700" height="120" rx="16" fill="#f7effa" stroke="#6a1b9a" stroke-width="3" />
+            <rect x="40" y="352" width="700" height="34" rx="14" fill="#6a1b9a" />
+            <text x="390" y="374" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#ffffff">③ समस्तपदम् ✨ (Step 3: Complete Compound Word)</text>
+
+            <rect x="80" y="398" width="320" height="60" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.8" />
+            <text x="240" y="436" text-anchor="middle" class="skt" font-size="28" font-weight="700" fill="#4a148c">${d.finalWord}</text>
+
+            <text x="556" y="422" text-anchor="middle" class="skt" font-size="16" font-weight="700" fill="#6a1b9a">${d.finalSuf}</text>
+            <text x="556" y="446" text-anchor="middle" class="skt" font-size="14" font-weight="700" fill="#5a0000">अनेकपदस्य एकपदीभवनम्!</text>
+
+            <!-- Summary Rule Bar -->
+            <rect x="60" y="488" width="660" height="38" rx="10" fill="#fff8e7" stroke="#d4af37" stroke-width="1.6" />
+            <text x="390" y="512" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#5a0000">समासे जाते प्रातिपदिकरूपं तिष्ठति, ततः समस्तात् पदात् नूतना विभक्तिः योजनीया।</text>
+          </g>
+        `;
+      } else {
+        svg.innerHTML = `
+          <defs>
+            <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1565c0" />
+            </marker>
+            <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e7d32" />
+            </marker>
+            <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6a1b9a" />
+            </marker>
+          </defs>
+
+          <!-- STEP 1 (TOP): FIRST PAIR -->
+          <g class="${vis(1)}">
+            <rect x="40" y="12" width="700" height="122" rx="14" fill="#eef6fd" stroke="#1565c0" stroke-width="2.2" />
+            <rect x="40" y="12" width="700" height="32" rx="12" fill="#1565c0" />
+            <text x="390" y="33" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">① प्रथमं युगलम् (Step 1: Combine First Two Words Only)</text>
+
+            <rect x="64" y="58" width="160" height="58" rx="10" fill="#ffffff" stroke="#1565c0" stroke-width="1.8" />
+            <text x="144" y="94" text-anchor="middle" class="skt" font-size="20" font-weight="700" fill="#1565c0">${d.p1}</text>
+
+            <text x="246" y="94" text-anchor="middle" font-size="22" font-weight="700" fill="#5c4d45">+</text>
+
+            <rect x="268" y="58" width="160" height="58" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.8" />
+            <text x="348" y="94" text-anchor="middle" class="skt" font-size="20" font-weight="700" fill="#2e7d32">${d.p2}</text>
+
+            <path d="M 434 87 L 484 87" fill="none" stroke="#1565c0" stroke-width="2.6" marker-end="url(#arr-b)" />
+
+            <rect x="492" y="58" width="224" height="58" rx="10" fill="#ffffff" stroke="#1565c0" stroke-width="2.4" />
+            <text x="604" y="88" text-anchor="middle" class="skt" font-size="22" font-weight="700" fill="#0d47a1">${d.mid}</text>
+            <text x="604" y="108" text-anchor="middle" font-size="11.2" fill="#4a607a">Now treated as ONE word!</text>
+          </g>
+
+          <!-- STEP 2 (MIDDLE): SECOND PAIR -->
+          <g class="${vis(2)}">
+            <path class="${draw(2)}" d="M 390 136 L 390 176" fill="none" stroke="#2e7d32" stroke-width="3" marker-end="url(#arr-g)" />
+            <rect x="406" y="143" width="186" height="24" rx="12" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.3" />
+            <text x="499" y="159" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#2e7d32">द्वितीये चरणे तृतीयं पदम्</text>
+
+            <rect x="40" y="182" width="700" height="122" rx="14" fill="#f1faf2" stroke="#2e7d32" stroke-width="2.2" />
+            <rect x="40" y="182" width="700" height="32" rx="12" fill="#2e7d32" />
+            <text x="390" y="203" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">② द्वितीयं युगलम् (Step 2: Pair Compound 1 with Word 3)</text>
+
+            <rect x="70" y="228" width="286" height="60" rx="10" fill="#e3f2fd" stroke="#1565c0" stroke-width="2" />
+            <text x="213" y="256" text-anchor="middle" class="skt" font-size="21" font-weight="700" fill="#1565c0">${d.mid6}</text>
+            <text x="213" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2c4e78">पूर्वपदम् (First compound as base)</text>
+
+            <text x="390" y="265" text-anchor="middle" font-size="24" font-weight="700" fill="#5c4d45">+</text>
+
+            <rect x="424" y="228" width="286" height="60" rx="10" fill="#ffffff" stroke="#2e7d32" stroke-width="2" />
+            <text x="567" y="256" text-anchor="middle" class="skt" font-size="21" font-weight="700" fill="#2e7d32">${d.p3}</text>
+            <text x="567" y="278" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2e5932">उत्तरपदम् (Third word joins now)</text>
+          </g>
+
+          <!-- STEP 3 (BOTTOM): FINAL -->
+          <g class="${vis(3)}">
+            <path class="${draw(3)}" d="M 390 306 L 390 346" fill="none" stroke="#6a1b9a" stroke-width="3.2" marker-end="url(#arr-p)" />
+            <rect x="406" y="313" width="184" height="24" rx="12" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.3" />
+            <text x="498" y="329" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#6a1b9a">विभक्ति-लोपः + नूतन-विभक्तिः</text>
+
+            <rect x="40" y="352" width="700" height="120" rx="16" fill="#f7effa" stroke="#6a1b9a" stroke-width="3" />
+            <rect x="40" y="352" width="700" height="34" rx="14" fill="#6a1b9a" />
+            <text x="390" y="374" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#ffffff">③ सम्पूर्णं समस्तपदम् ✨ (Step 3: Final 3-Word Compound)</text>
+
+            <rect x="80" y="398" width="350" height="60" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.8" />
+            <text x="255" y="436" text-anchor="middle" class="skt" font-size="26" font-weight="700" fill="#4a148c">${d.finalWord}</text>
+
+            <text x="576" y="423" text-anchor="middle" class="skt" font-size="15.5" font-weight="700" fill="#5a0000">द्वयोः द्वयोः क्रमेण समासः!</text>
+            <text x="576" y="446" text-anchor="middle" font-size="12" fill="#5c4d45">Binary tree of compounds</text>
+
+            <rect x="60" y="488" width="660" height="38" rx="10" fill="#fff8e7" stroke="#d4af37" stroke-width="1.6" />
+            <text x="390" y="512" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#5a0000">समासः युगपत् द्वयोः द्वयोः सुबन्तयोः भवति। द्वन्द्वे तु युगपत् बहूनामपि।</text>
+          </g>
+        `;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') moveStep(1);
+      if (e.key === 'ArrowLeft') moveStep(-1);
+    });
+
+    // =========================================
+    // 3. LIVE-CLASS DRILLS (12 Qs)
+    // =========================================
+    const drills = {
+      dr1: [
+        { p: '१. “गङ्गायाः जलम्” — किम् अत्र समासः भवति?', opts: ['आम्, भवति (गङ्गाजलम्)', 'न भवति'], ans: 0, exp: 'उभे अपि सुबन्ते पदे परस्परान्विते च → गङ्गाजलम्।' },
+        { p: '२. “बालकः खादति पिबति।” — किम् ‘खादतिपिबति’ इति सामान्यः समासः भवति?', opts: ['आम्, भवति', 'न भवति (तिङन्तयोः समासः न)'], ans: 1, exp: 'नियमः २: समासः सुबन्तानां भवति, न तु तिङन्तानाम् (क्रियापदानाम्)!' },
+        { p: '३. “पठति पुस्तकं छात्रस्य, मित्रं गुरोः हसति।” — अत्र ‘छात्रस्य मित्रम्’ इति समासः भवति वा?', opts: ['आम् (छात्रमित्रम्)', 'न भवति (परस्परान्वयः नास्ति)'], ans: 1, exp: 'नियमः ४: छात्रस्य पुस्तके अन्वयः, मित्रस्य गुरौ अन्वयः — समीपस्थे अपि असम्बद्धे अतः न समासः!' },
+        { p: '४. “विद्यायाः आलयः” — अत्र समासः किमर्थं सम्भवति?', opts: ['उभे सुबन्ते परस्परान्विते च स्तः', 'अत्र क्रियापदम् अस्ति'], ans: 0, exp: 'उभे सुबन्ते पदे परस्परं सम्बद्धे च → विद्यालयः!' }
+      ],
+      dr2: [
+        { p: '१. “व्याघ्रभयम्” इत्यत्र उत्तरपदं किम्?', opts: ['व्याघ्र', 'भयम्'], ans: 1, exp: 'पूर्वत्र श्रूयमाणं ‘व्याघ्र’ पूर्वपदम्, उत्तरत्र श्रूयमाणं ‘भयम्’ उत्तरपदम्!' },
+        { p: '२. कस्मिन् समासे त्रयाणाम् अधिकानां वा पदानां युगपत् (एकदा एव) समासः भवति?', opts: ['द्वन्द्वसमासे (यथा रामलक्ष्मणभरताः)', 'केवलं षष्ठीतत्पुरुषे'], ans: 0, exp: 'नियमः ३: अन्यत्र द्वयोः द्वयोः समासः; द्वन्द्वे तु युगपत् बहूनामपि!' },
+        { p: '३. “देवमन्दिरद्वारम्” इत्यत्र प्रथमं कयोः पदयोः समासः क्रियते?', opts: ['देवस्य + मन्दिरम् (देवमन्दिरम्)', 'देवस्य + द्वारम्'], ans: 0, exp: 'आदौ ‘देवस्य मन्दिरम् = देवमन्दिरम्’, ततः ‘देवमन्दिरस्य द्वारम् = देवमन्दिरद्वारम्’!' },
+        { p: '४. “कार्यदक्षः” इत्यत्र पूर्वपदं किम्?', opts: ['कार्य', 'दक्षः'], ans: 0, exp: 'पूर्वत्र श्रूयमाणं ‘कार्य’ पूर्वपदम् अस्ति!' }
+      ],
+      dr3: [
+        { p: '१. समासे जाते पूर्वपदस्य विभक्तेः किं भवति?', opts: ['विभक्तिः तथैव तिष्ठति', 'विभक्तेः लोपः भवति (प्रातिपदिकरूपम्)'], ans: 1, exp: 'नियमः ६: आन्तरिक-विभक्तीनां लोपः भवति (सुपो धातुप्रातिपदिकयोः 2.4.71), ततः समस्तात् पदात् एका नूतना विभक्तिः योज्यते!' },
+        { p: '२. “मित्रस्य गृहम्” इत्यस्य शुद्धं समस्तपदं किम्?', opts: ['मित्रस्यगृहम्', 'मित्रगृहम्', 'मित्रेणगृहम्'], ans: 1, exp: 'षष्ठीविभक्तेः (स्य) लोपे सति ‘मित्रगृह’ प्रातिपदिकम् → मित्रगृहम्!' },
+        { p: '३. “कार्ये दक्षः” इत्यस्य तृतीया-एकवचने (with a skilled worker) रूपं किं भवति?', opts: ['कार्येदक्षेण', 'कार्यदक्षेण', 'कार्यदक्षः'], ans: 1, exp: 'समस्तं ‘कार्यदक्ष’ प्रातिपदिकम् अस्ति → तृतीयायां कार्यदक्षेण!' },
+        { p: '४. “अनेकस्य पदस्य एकपदीभवनम्” — इदं कस्य लक्षणम्?', opts: ['सन्धेः', 'समासस्य', 'कारकस्य'], ans: 1, exp: 'समसनं समासः — अनेकस्य पदस्य एकपदीभवनं समासः!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+      renderDrill('dr3', 'dr3-box');
+    }
+
+    // Init
+    renderDiagram(3, false);
+    resetDrills();
+  </script>
+</body>
+</html>
