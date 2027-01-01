@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>२.१.१. सामान्य-तत्पुरुषः (सप्तधा) | Sāmānya-Tatpuruṣaḥ — Samāsa-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+      --sutra-bg: #fff8e7;
+
+      /* Palette */
+      --purva: #1565c0;    --purva-bg: #e3f2fd;
+      --uttara: #2e7d32;   --uttara-bg: #e8f5e9;
+      --lopa: #d84315;     --lopa-bg: #fbe9e7;
+      --samasta: #6a1b9a;  --samasta-bg: #f3e5f5;
+      --special: #00695c;  --special-bg: #e0f2f1;
+
+      --ok: #1b5e20;       --ok-bg: #e8f5e9;
+      --err: #b71c1c;      --err-bg: #ffebee;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg-cream); color: var(--text-main); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.62; }
+    .skt, svg text.skt { font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif; letter-spacing: 0.01em; }
+
+    /* Top Nav */
+    .topbar { background: linear-gradient(135deg, var(--maroon-dark), var(--maroon)); color: #fff; padding: 0.9rem 1.25rem; border-bottom: 3px solid var(--gold); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-link { color: #fde68a; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .topbar-title { font-family: 'Inknut Antiqua', serif; font-size: 1.12rem; font-weight: 700; }
+    .btn-print { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(253, 230, 138, 0.65); padding: 0.42rem 0.9rem; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(6px); border-bottom: 1px solid var(--border); padding: 0.58rem 1rem; box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05); }
+    .legend-inner { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.48rem; }
+    .pill { display: inline-flex; align-items: center; gap: 0.28rem; padding: 0.2rem 0.66rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid transparent; }
+    .c-purva   { background: var(--purva-bg); color: var(--purva); border-color: #bbdefb; }
+    .c-uttara  { background: var(--uttara-bg); color: var(--uttara); border-color: #c8e6c9; }
+    .c-lopa    { background: var(--lopa-bg); color: var(--lopa); border-color: #ffccbc; }
+    .c-samasta { background: var(--samasta-bg); color: var(--samasta); border-color: #e1bee7; }
+    .c-special { background: var(--special-bg); color: var(--special); border-color: #b2dfdb; }
+
+    .w { display: inline-block; padding: 0.04rem 0.4rem; border-radius: 6px; font-weight: 700; margin: 0 0.04rem; }
+    .w-lopa { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.04rem 0.42rem; border-radius: 7px; background: var(--lopa-bg); color: var(--lopa); border: 1.4px dashed #e67e5e; font-weight: 700; margin: 0 0.06rem; }
+    .w-lopa .lopa-tag { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 0.65rem; font-weight: 700; background: var(--lopa); color: #fff; padding: 0.03rem 0.32rem; border-radius: 999px; line-height: 1.3; }
+    .w-invalid { display: inline-flex; align-items: center; gap: 0.22rem; padding: 0.04rem 0.45rem; border-radius: 7px; background: var(--err-bg); color: var(--err); border: 1.4px dashed #ef9a9a; font-weight: 700; }
+
+    /* Main Container */
+    main { max-width: 1040px; margin: 1.9rem auto 4rem; padding: 0 1.25rem; }
+    .hero-box { text-align: center; margin-bottom: 1.85rem; }
+    .hero-tag { display: inline-block; background: var(--gold-soft); color: var(--maroon); border: 1px solid var(--gold); font-size: 0.78rem; font-weight: 700; padding: 0.22rem 0.78rem; border-radius: 999px; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    .hero-box h1 { font-family: 'Inknut Antiqua', serif; color: var(--maroon); font-size: clamp(1.7rem, 4vw, 2.35rem); margin-bottom: 0.3rem; }
+    .hero-box p { color: var(--text-muted); font-size: 0.96rem; max-width: 760px; margin: 0 auto; }
+
+    /* Section Cards */
+    .section-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.65rem; margin-bottom: 1.75rem; box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04); }
+    .sec-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; padding-bottom: 0.62rem; border-bottom: 2px solid var(--gold-soft); }
+    .sec-num { width: 34px; height: 34px; border-radius: 50%; background: var(--maroon); color: #fde68a; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 0.92rem; flex-shrink: 0; }
+    .sec-header h2 { font-family: 'Inknut Antiqua', serif; color: var(--maroon); font-size: 1.22rem; line-height: 1.35; }
+
+    .simple-skt { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.07rem; color: var(--text-main); margin-bottom: 0.22rem; }
+    .simple-en { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* Naming Rule Banner & Master Table */
+    .rule-banner { background: var(--sutra-bg); border-left: 5px solid var(--maroon); border-radius: 10px; padding: 0.95rem 1.2rem; margin: 0.75rem 0 1rem; }
+    .rule-banner .r-head { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.22rem; font-weight: 700; color: var(--maroon-dark); margin-bottom: 0.25rem; }
+
+    .mini-4 { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.85rem; }
+    .mini-chip { background: var(--bg-cream); border: 1px solid var(--border); padding: 0.24rem 0.7rem; border-radius: 8px; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+    .mini-chip.active-branch { background: var(--uttara-bg); border-color: var(--uttara); color: var(--uttara); font-weight: 700; }
+
+    .table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.91rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.82rem; text-align: left; vertical-align: top; }
+    th { background: var(--maroon); color: #fff; font-weight: 600; }
+    tr:nth-child(even) td { background: var(--bg-cream); }
+
+    /* 7-Vibhakti Tabs */
+    .tab-row { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.85rem 0 1.1rem; }
+    .tab-btn { background: var(--bg-cream); border: 1.5px solid var(--border); color: var(--text-main); padding: 0.46rem 0.86rem; border-radius: 10px; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.16s; }
+    .tab-btn.active, .tab-btn:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Sutra Block Inside Tabs */
+    .vib-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; padding: 0.7rem 1rem; background: linear-gradient(135deg, #fffdf7 0%, #faf0d7 100%); border: 1.5px solid var(--gold); border-radius: 12px; }
+    .vib-header h3 { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.32rem; color: var(--maroon); }
+
+    .sutra-card { background: var(--bg-cream); border: 1px solid var(--border); border-left: 5px solid var(--uttara); border-radius: 12px; padding: 1.1rem 1.25rem; margin-bottom: 1rem; }
+    .sutra-card.sc-special { border-left-color: var(--special); }
+    .sutra-card.sc-maroon { border-left-color: var(--maroon); }
+    .sutra-top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.35rem; }
+    .s-badge { font-size: 0.73rem; font-weight: 700; padding: 0.12rem 0.55rem; border-radius: 999px; background: var(--maroon); color: #fde68a; }
+    .s-badge.vartika { background: var(--special); color: #fff; }
+    .s-text { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.24rem; font-weight: 700; color: var(--maroon-dark); }
+    .s-ref { font-size: 0.78rem; font-weight: 700; background: #fff; color: var(--maroon); border: 1px solid var(--gold); padding: 0.08rem 0.48rem; border-radius: 999px; }
+
+    .ex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)); gap: 0.6rem; margin-top: 0.7rem; }
+    .ex-item { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 0.58rem 0.82rem; }
+    .ex-skt { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.1rem; font-weight: 700; color: var(--text-main); display: block; }
+    .ex-en { font-size: 0.8rem; color: var(--text-muted); }
+
+    .caution-box { background: #fff5f5; border: 1.5px solid #f5c2c2; border-left: 5px solid var(--err); border-radius: 10px; padding: 0.85rem 1.05rem; margin-top: 0.8rem; }
+    .caution-box strong.c-head { color: var(--err); font-size: 0.9rem; display: block; margin-bottom: 0.22rem; }
+
+    .note-box { background: #f3faf9; border: 1.5px solid #b2dfdb; border-left: 5px solid var(--special); border-radius: 10px; padding: 0.85rem 1.05rem; margin-top: 0.8rem; }
+    .note-box strong.n-head { color: var(--special); font-size: 0.9rem; display: block; margin-bottom: 0.22rem; }
+
+    /* Vertical SVG Flowchart Stage */
+    .svg-stage { background: #fffdf9; border: 1.5px solid #ede2cf; border-radius: 14px; padding: 1.05rem; }
+    .stage-sent-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; padding-bottom: 0.65rem; margin-bottom: 0.85rem; border-bottom: 2px solid var(--gold-soft); }
+    .stage-sent-skt { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: clamp(1.26rem, 2.7vw, 1.62rem); font-weight: 700; color: var(--maroon); }
+    .stage-sent-en { font-size: 0.88rem; color: var(--text-muted); }
+    .diagram-wrap { width: 100%; display: flex; justify-content: center; overflow-x: auto; }
+    svg#prakriya-svg { display: block; width: 100%; max-width: 780px; min-width: 560px; height: auto; user-select: none; }
+    .step-el { transition: opacity 0.38s ease; }
+    .step-ghost { opacity: 0.13; }
+    .step-visible { opacity: 1; }
+    @keyframes dashDraw { from { stroke-dashoffset: 250; } to { stroke-dashoffset: 0; } }
+    .animate-draw { stroke-dasharray: 250; animation: dashDraw 0.55s ease-out forwards; }
+
+    .ctrl-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; padding: 0.62rem 0.88rem; background: var(--bg-cream); border: 1px solid var(--border); border-radius: 10px; }
+    .ctrl-group { display: flex; align-items: center; gap: 0.42rem; flex-wrap: wrap; }
+    .ctrl-btn { background: #fff; border: 1.5px solid #d7c7b2; color: var(--text-main); padding: 0.38rem 0.82rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .ctrl-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); color: var(--maroon); }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .ctrl-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .ctrl-btn.gold-btn { background: var(--gold-soft); border-color: var(--gold); color: var(--maroon-dark); }
+    .ex-caption { margin-top: 0.78rem; background: #fff8e7; border-left: 4px solid var(--maroon); border-radius: 9px; padding: 0.82rem 1.02rem; }
+    .kb-hint { text-align: right; font-size: 0.75rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+    /* Live Class Games */
+    .score-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 10px; padding: 0.7rem 1.05rem; margin-bottom: 1rem; }
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.96rem; }
+    .btn-reset { background: #fff; color: var(--maroon); border: 1px solid var(--maroon); padding: 0.34rem 0.82rem; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+    .q-card { background: var(--bg-cream); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1.08rem; margin-bottom: 0.72rem; }
+    .q-prompt { font-size: 1.04rem; font-weight: 600; margin-bottom: 0.52rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+    .opt-btn { background: #fff; border: 1.5px solid #d7c7b2; color: var(--text-main); padding: 0.36rem 0.84rem; border-radius: 8px; font-size: 0.89rem; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .fb { margin-top: 0.42rem; font-size: 0.85rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework & Recap */
+    .hw-card { background: #fffcf5; border: 2px dashed var(--maroon); border-radius: 16px; padding: 1.65rem; margin-bottom: 1.75rem; }
+    .hw-group { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 0.95rem 1.2rem; }
+    .hw-group h3 { font-size: 1.02rem; color: var(--maroon); margin-bottom: 0.45rem; }
+    .hw-list { padding-left: 1.35rem; font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.07rem; line-height: 1.88; }
+    .next-teaser { margin-top: 0.95rem; padding: 0.68rem 0.95rem; background: var(--gold-soft); border-left: 4px solid var(--gold); border-radius: 8px; font-size: 0.88rem; }
+
+    .recap-card { background: linear-gradient(135deg, #fffdf7 0%, #faf3dc 100%); border: 2px solid var(--gold); border-left: 6px solid var(--maroon); border-radius: 16px; padding: 1.55rem 1.7rem; margin-bottom: 2rem; box-shadow: 0 6px 18px rgba(128, 0, 0, 0.06); }
+    .recap-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem; }
+    .recap-list li { background: #fff; border: 1px solid #eadcc2; border-radius: 10px; padding: 0.58rem 0.95rem; display: flex; align-items: baseline; gap: 0.62rem; font-size: 0.92rem; }
+    .recap-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%; background: var(--maroon); color: #fde68a; font-size: 0.76rem; font-weight: 700; flex-shrink: 0; }
+    .recap-line { flex: 1; line-height: 1.52; }
+    .recap-skt { font-family: 'Tiro Devanagari Sanskrit', serif; font-size: 1.08rem; font-weight: 700; color: var(--maroon-dark); }
+    .recap-en { color: var(--text-muted); font-size: 0.86rem; }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .ctrl-bar, .tab-row, .kb-hint { display: none !important; }
+      .tab-panel { display: block !important; margin-bottom: 1.25rem; }
+      body { background: #fff; }
+      .section-card, .sutra-card, .hw-card, .recap-card { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 720px) {
+      .section-card, .hw-card, .recap-card { padding: 1.2rem; }
+      .ex-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a href="index.html" class="back-link">&larr; Samāsa-Setuḥ</a>
+        <a href="samasa-1-3.html" class="back-link">&larr; १.३. समासस्यार्थः</a>
+      </div>
+      <div class="topbar-title"><span class="skt">२.१.१. सामान्य-तत्पुरुषः</span> • सप्तधा</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-purva"><span class="skt">पूर्वपदम्</span> Case Decides Name</span>
+      <span class="pill c-uttara"><span class="skt">उत्तरपदम्</span> Primary Meaning</span>
+      <span class="pill c-lopa"><span class="skt">विभक्ति-लोपः</span> Case Dropped</span>
+      <span class="pill c-samasta"><span class="skt">समस्तपदम्</span> Compound</span>
+      <span class="pill c-special"><span class="skt">सूत्रम् / वार्तिकम्</span> Pāṇinian Rule</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Chapter 2 • Section 2.1.1 — Tatpuruṣa (उत्तरपदार्थप्रधानः)</span>
+      <h1><span class="skt">२.१.१. सामान्य-तत्पुरुषः (सप्तधा)</span></h1>
+      <p>Complete Pāṇinian Guide to All Seven Vibhakti-Tatpuruṣa Compounds — with Sūtras, Vārtikas, Usage Traps, Vertical Derivations &amp; Interactive Drills</p>
+    </div>
+
+    <!-- SECTION 1: OVERVIEW & NAMING PRINCIPLE -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">तत्पुरुष-परिचयः तथा नामकरण-नियमः</span> — Overview of the Seven Kinds</h2>
+      </div>
+
+      <p class="simple-skt" style="margin-bottom:0.45rem;"><strong>२.१. तत्पुरुषः (प्रायः उत्तरपदार्थप्रधानः) चतुर्धा:</strong></p>
+      <div class="mini-4">
+        <span class="mini-chip active-branch skt">★ १. सामान्यः (सप्तधा — This Lesson)</span>
+        <span class="mini-chip skt">२. कर्मधारयः</span>
+        <span class="mini-chip skt">३. द्विगुः</span>
+        <span class="mini-chip skt">४. नञ्प्रभृतयः</span>
+      </div>
+
+      <div class="rule-banner">
+        <div class="r-head">🔑 नामकरण-नियमः — How is a Tatpuruṣa Named?</div>
+        <p class="simple-skt"><strong>समासे श्रूयमाणं पूर्वपदं विग्रहावस्थायां यद्विभक्त्यन्तं भवति, तद्विभक्तिनाम्ना व्यवहारः।</strong></p>
+        <p class="simple-en"><strong>English:</strong> Look at the case-ending (<em>Vibhakti</em>) of the <strong>first word (पूर्वपदम्)</strong> when unpacked in its Vigraha! If it is 2nd case (<em class="skt">वनं गतः</em>), the compound is <strong>द्वितीयातत्पुरुषः</strong>; if 5th case (<em class="skt">व्याघ्रात् भयम्</em>), it is <strong>पञ्चमीतत्पुरुषः</strong>!</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>तत्पुरुष-नाम</th>
+              <th>विग्रहः (पूर्वपद-विभक्तिः)</th>
+              <th>समस्तपदम्</th>
+              <th>प्रमुखं सूत्रम्</th>
+            </tr>
+          </thead>
+          <tbody class="skt" style="font-size:1.05rem;">
+            <tr><td>१</td><td><strong>प्रथमातत्पुरुषः</strong></td><td><span class="w c-purva">अर्धं</span> <span class="w c-uttara">फलस्य</span></td><td><span class="w c-samasta">अर्धफलम्</span></td><td>पूर्वापराधरोत्तरम्... (2.2.1), अर्धं नपुंसकम् (2.2.2)</td></tr>
+            <tr><td>२</td><td><strong>द्वितीयातत्पुरुषः</strong></td><td><span class="w c-purva">वनं</span> <span class="w c-uttara">गतः</span></td><td><span class="w c-samasta">वनगतः</span></td><td>द्वितीया श्रितातीतपतित... (2.1.24)</td></tr>
+            <tr><td>३</td><td><strong>तृतीयातत्पुरुषः</strong></td><td><span class="w c-purva">बाणेन</span> <span class="w c-uttara">हतः</span></td><td><span class="w c-samasta">बाणहतः</span></td><td>पूर्वसदृश... (2.1.31), कर्तृकरणे कृता बहुलम् (2.1.32)</td></tr>
+            <tr><td>४</td><td><strong>चतुर्थीतत्पुरुषः</strong></td><td><span class="w c-purva">जनाय</span> <span class="w c-uttara">हितम्</span></td><td><span class="w c-samasta">जनहितम्</span></td><td>चतुर्थी तदर्थार्थबलिहितसुखरक्षितैः (2.1.36)</td></tr>
+            <tr><td>५</td><td><strong>पञ्चमीतत्पुरुषः</strong></td><td><span class="w c-purva">व्याघ्रात्</span> <span class="w c-uttara">भयम्</span></td><td><span class="w c-samasta">व्याघ्रभयम्</span></td><td>पञ्चमी भयेन (2.1.37), अपेतापोढ... (2.1.38)</td></tr>
+            <tr><td>६</td><td><strong>षष्ठीतत्पुरुषः</strong></td><td><span class="w c-purva">गङ्गायाः</span> <span class="w c-uttara">जलम्</span></td><td><span class="w c-samasta">गङ्गाजलम्</span></td><td>षष्ठी (2.2.8) — Most widespread!</td></tr>
+            <tr><td>७</td><td><strong>सप्तमीतत्पुरुषः</strong></td><td><span class="w c-purva">कार्ये</span> <span class="w c-uttara">कुशलः</span></td><td><span class="w c-samasta">कार्यकुशलः</span></td><td>सप्तमी शौण्डैः (2.1.40), सिद्धशुष्क... (2.1.41)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 7-TAB DEEP DIVE WITH ALL SUTRAS & VARTIKAS -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">सप्त-तत्पुरुष-विवरणम्</span> — All 7 Vibhaktis with Sūtras, Vārtikas &amp; Examples</h2>
+      </div>
+      <p class="simple-en">Click any of the 7 tabs below to study its exact Pāṇinian sūtras, vārtikas, fresh examples, and common mistakes to avoid. (When printed to PDF, all 7 tabs expand automatically!)</p>
+
+      <div class="tab-row" id="vib-tabs">
+        <button class="tab-btn active skt" onclick="switchTab('v', '1', this)">१. प्रथमा</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '2', this)">२. द्वितीया</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '3', this)">३. तृतीया</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '4', this)">४. चतुर्थी</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '5', this)">५. पञ्चमी</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '6', this)">६. षष्ठी</button>
+        <button class="tab-btn skt" onclick="switchTab('v', '7', this)">७. सप्तमी</button>
+      </div>
+
+      <!-- TAB 1: PRATHAMA -->
+      <div class="tab-panel active" id="v-1">
+        <div class="vib-header">
+          <h3>१. प्रथमातत्पुरुषः (एकदेशि-समासः)</h3>
+          <span class="pill c-special">Part-of-a-Whole Compounds (1st Case First!)</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् १</span>
+            <span class="s-text">पूर्वापराधरोत्तरमेकदेशिनैकाधिकरणे</span>
+            <span class="s-ref">अष्टाध्यायी 2.2.1</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् २</span>
+            <span class="s-text">अर्धं नपुंसकम्</span>
+            <span class="s-ref">अष्टाध्यायी 2.2.2</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> <em>पूर्व, अपर, अधर, उत्तर</em> तथा समांशवाची नपुंसकः <em>अर्ध</em> शब्दः एकवचनान्तेन अवयविवाचकेन (whole object) सह समस्यते। (अत्र पूर्वपदं प्रथमान्तम्!)</p>
+          <p class="simple-en"><strong>English:</strong> Words meaning <em>front/first (पूर्व), back/later (अपर), lower (अधर), upper/latter (उत्तर)</em>, and neuter <em>equal half (अर्धम्)</em> compound with a <strong>singular</strong> whole object (6th case), placing the part-word <em>first</em>!</p>
+
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">पूर्वं</span> मार्गस्य = <span class="w c-samasta">पूर्वमार्गः</span></span><span class="ex-en">The first part of the road</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">अपरं</span> नगरस्य = <span class="w c-samasta">अपरनगरम्</span></span><span class="ex-en">The rear/west part of the city</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">अधरं</span> वृक्षस्य = <span class="w c-samasta">अधरवृक्षः</span></span><span class="ex-en">The lower part of the tree</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">उत्तरं</span> मासस्य = <span class="w c-samasta">उत्तरमासः</span></span><span class="ex-en">The latter half of the month</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">अर्धं</span> फलस्य = <span class="w c-samasta">अर्धफलम्</span></span><span class="ex-en">Exact half of the fruit (also <em>अर्धपिप्पली</em>)</span></div>
+          </div>
+
+          <div class="caution-box">
+            <strong class="c-head">⚠️ Two Important Conditions!</strong>
+            <p class="simple-skt" style="font-size:1rem;">
+              १. <strong>अवयवी एकवचनान्तः स्यात् (Singular Whole Only):</strong> <em>पूर्वः बालकानाम्</em> → <span class="w-invalid">✗ पूर्वबालकाः</span> (Plural cannot form this compound!).<br>
+              २. <strong>पुल्लिङ्ग ‘अर्धः’ (Unequal Part) = षष्ठीतत्पुरुषः:</strong> <em>फलस्य अर्धः</em> → <strong>फलार्धः</strong> (6th Tatpuruṣa, NOT 1st!).
+            </p>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-special">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् ३</span>
+            <span class="s-text">अह्नः / रात्रेः कालवाचकेन एकदेशवाचकानां समासः</span>
+            <span class="s-ref">2.2.1–2.2.5 + 5.4.88</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> सर्वोऽपि एकदेशवाचकः शब्दः (<em>पूर्व, मध्य, अपर, सायम्, पश्चिम</em>) कालवाचकेन (<em>अहन्, रात्रि</em>) सह समस्यते। अत्र <strong>अहन् → अह्न</strong> (णत्वसहितम्) तथा <strong>रात्रि → रात्र</strong> (अच्-प्रत्ययात्) इति आदेशः भवति!</p>
+          <p class="simple-en"><strong>English:</strong> Any part-of-time word compounds with day (<em>अहन्</em>) or night (<em>रात्रि</em>). Notice the stem changes: <em>अहन् → अह्न/अह्ण</em> and <em>रात्रि → रात्र</em>!</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">पूर्वम् अह्नः = <span class="w c-samasta">पूर्वाह्णः</span></span><span class="ex-en">Forenoon (morning half of the day)</span></div>
+            <div class="ex-item"><span class="ex-skt">मध्यम् अह्नः = <span class="w c-samasta">मध्याह्नः</span></span><span class="ex-en">Midday / Noon</span></div>
+            <div class="ex-item"><span class="ex-skt">अपरम् अह्नः = <span class="w c-samasta">अपराह्णः</span></span><span class="ex-en">Afternoon</span></div>
+            <div class="ex-item"><span class="ex-skt">सायम् अह्नः = <span class="w c-samasta">सायाह्नः</span></span><span class="ex-en">Evening</span></div>
+            <div class="ex-item"><span class="ex-skt">मध्यं रात्रेः = <span class="w c-samasta">मध्यरात्रः</span></span><span class="ex-en">Midnight (also <em>उत्तररात्रः, पश्चिमरात्रः</em>)</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 2: DVITIYA -->
+      <div class="tab-panel" id="v-2">
+        <div class="vib-header">
+          <h3>२. द्वितीयातत्पुरुषः (Only 10 Specific Uttarapadas!)</h3>
+          <span class="pill c-purva">2nd Case + Specific Closed List</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम्</span>
+            <span class="s-text">द्वितीया श्रितातीतपतितगतात्यस्तप्राप्तापन्नैः</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.24</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge vartika">वार्तिकम्</span>
+            <span class="s-text">गम्यादीनाम् उपसंख्यानम्</span>
+            <span class="s-ref">वार्तिकम् (गमि, गामि, बुभुक्षु)</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> द्वितीयान्तं सुबन्तं केवलं एतैः <strong>दशभिः शब्दैः</strong> एव समस्यते — <em>श्रित, अतीत, पतित, गत, अत्यस्त, प्राप्त, आपन्न, गमि, गामि, बुभुक्षु</em>।</p>
+          <p class="simple-en"><strong>English:</strong> An accusative (2nd-case) noun compounds <em>only</em> with these <strong>10 exact second words</strong>: resorted to (<em>श्रित</em>), crossed (<em>अतीत</em>), fallen into (<em>पतित</em>), gone to (<em>गत</em>), gone past (<em>अत्यस्त</em>), reached (<em>प्राप्त</em>), attained (<em>आपन्न</em>), going (<em>गमी / गामी</em>), and eager to eat (<em>बुभुक्षु</em>).</p>
+
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">गुरुं</span> श्रितः = <span class="w c-samasta">गुरुश्रितः</span></span><span class="ex-en">Taken refuge in the teacher</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">शोकम्</span> अतीतः = <span class="w c-samasta">शोकातीतः</span></span><span class="ex-en">Gone beyond sorrow</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">गर्तं</span> पतितः = <span class="w c-samasta">गर्तपतितः</span></span><span class="ex-en">Fallen into a pit</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">वनं</span> गतः = <span class="w c-samasta">वनगतः</span></span><span class="ex-en">Gone to the forest (from 1.2!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">कालम्</span> अत्यस्तः = <span class="w c-samasta">कालात्यस्तः</span></span><span class="ex-en">Passed beyond time</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">नगरं</span> प्राप्तः = <span class="w c-samasta">नगरप्राप्तः</span></span><span class="ex-en">Reached the city</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सुखम्</span> आपन्नः = <span class="w c-samasta">सुखापन्नः</span></span><span class="ex-en">Attained happiness</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">विद्यालयं</span> गमी = <span class="w c-samasta">विद्यालयगमी</span></span><span class="ex-en">Going to school</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">मन्दिरं</span> गामी = <span class="w c-samasta">मन्दिरगामी</span></span><span class="ex-en">Heading to the temple</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">फलं</span> बुभुक्षुः = <span class="w c-samasta">फलबुभुक्षुः</span></span><span class="ex-en">Desirous of eating fruit</span></div>
+          </div>
+
+          <div class="caution-box">
+            <strong class="c-head">⚠️ Closed List Restriction!</strong>
+            <p class="simple-skt" style="font-size:1rem;">उत्तरपदं श्रितादिषु दशसु अन्यतमं भवेत्, नान्यत्। अतः <em>फलं खादितवान्</em> → <span class="w-invalid">✗ फलखादितवान्</span> (अन्नं भुक्तवान् → <span class="w-invalid">✗ अन्नभुक्तवान्</span>) इति समासः न भवति!</p>
+            <p class="simple-en">Do not randomly combine 2nd-case nouns with other participles outside these 10 words!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 3: TRITIYA -->
+      <div class="tab-panel" id="v-3">
+        <div class="vib-header">
+          <h3>३. तृतीयातत्पुरुषः (Three Main Sūtra Groups)</h3>
+          <span class="pill c-purva">3rd Case (By / With / Quality / Mixing)</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् १</span>
+            <span class="s-text">पूर्वसदृशसमोनार्थकलहनिपुणमिश्रश्लक्ष्णैः</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.31</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge vartika">वार्तिकम्</span>
+            <span class="s-text">अवरस्योपसंख्यानम्</span>
+            <span class="s-ref">+ सोपसर्गः ‘सम्मिश्रः’ अपि</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> तृतीयान्तं सुबन्तं <em>पूर्व, सदृश, सम, ऊनार्थ (ऊन/हीन/विकल), कलह, निपुण, मिश्र/सम्मिश्र, श्लक्ष्ण, अवर</em> शब्दैः समस्यते।</p>
+          <p class="simple-en"><strong>English:</strong> An instrumental noun compounds with <em>earlier by (पूर्व), similar (सदृश), equal (सम), less/lacking by (ऊनार्थ), quarrel (कलह), skilled (निपुण), mixed (मिश्र/सम्मिश्र), polished (श्लक्ष्ण),</em> and <em>later/younger by (अवर)</em>.</p>
+
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">वर्षेण पूर्वः = <span class="w c-samasta">वर्षपूर्वः</span></span><span class="ex-en">Earlier by a year</span></div>
+            <div class="ex-item"><span class="ex-skt">पित्रा सदृशः = <span class="w c-samasta">पितृसदृशः</span></span><span class="ex-en">Similar to father</span></div>
+            <div class="ex-item"><span class="ex-skt">मित्रेण समः = <span class="w c-samasta">मित्रसमः</span></span><span class="ex-en">Equal to a friend</span></div>
+            <div class="ex-item"><span class="ex-skt">पलेन ऊनम् / विकलम् = <span class="w c-samasta">पलोनम् / पलविकलम्</span></span><span class="ex-en">Less by a pala (ऊनार्थ = synonyms of ऊन)</span></div>
+            <div class="ex-item"><span class="ex-skt">वचनेन कलहः = <span class="w c-samasta">वचनकलहः</span></span><span class="ex-en">Verbal quarrel</span></div>
+            <div class="ex-item"><span class="ex-skt">धर्मेण निपुणः = <span class="w c-samasta">धर्मनिपुणः</span></span><span class="ex-en">Skilled in dharma</span></div>
+            <div class="ex-item"><span class="ex-skt">शर्करया मिश्रः / सम्मिश्रः = <span class="w c-samasta">शर्करामिश्रः / शर्करासम्मिश्रः</span></span><span class="ex-en">Mixed with sugar (prefixes allowed on मिश्र!)</span></div>
+            <div class="ex-item"><span class="ex-skt">शीलेन श्लक्ष्णः = <span class="w c-samasta">शीलश्लक्ष्णः</span></span><span class="ex-en">Gentle/polished in character</span></div>
+            <div class="ex-item"><span class="ex-skt">दिनेन अवरः = <span class="w c-samasta">दिनावरः</span></span><span class="ex-en">Later/younger by a day (वार्तिकम्)</span></div>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-special">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् २</span>
+            <span class="s-text">कर्तृकरणे कृता बहुलम्</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.32</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> <strong>कर्तृ-तृतीयान्तं</strong> वा <strong>करण-तृतीयान्तं</strong> वा कृदन्तेन (प्रायः क्त-प्रत्ययान्तेन) बहुलम् (प्रायः) समस्यते।</p>
+          <p class="simple-en"><strong>English:</strong> An agent (<em>Kartṛ</em>) or instrument (<em>Karaṇa</em>) in the 3rd case compounds diversely with a Kṛdanta (usually past passive participle <em>क्त</em>).</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">देवेन रक्षितः = <span class="w c-samasta">देवरक्षितः</span></span><span class="ex-en">Protected by God (कर्तृ-तृतीया)</span></div>
+            <div class="ex-item"><span class="ex-skt">व्यासेन रचितम् = <span class="w c-samasta">व्यासरचितम्</span></span><span class="ex-en">Composed by Vyāsa (कर्तृ-तृतीया)</span></div>
+            <div class="ex-item"><span class="ex-skt">बाणेन हतः = <span class="w c-samasta">बाणहतः</span></span><span class="ex-en">Struck by an arrow (करण-तृतीया)</span></div>
+            <div class="ex-item"><span class="ex-skt">असिना छिन्नः = <span class="w c-samasta">असिछिन्नः</span></span><span class="ex-en">Cut by a sword (करण-तृतीया)</span></div>
+          </div>
+          <div class="caution-box">
+            <strong class="c-head">⚠️ Why ‘बहुलम्’ (Mostly / Diversely)?</strong>
+            <p class="simple-skt" style="font-size:0.98rem;">प्रायः (बहुलम्) इति कथनात् क्तवतु-आदिभिः न सर्वत्र — यथा <em>हस्तेन ताडितवान्</em> → <span class="w-invalid">✗ हस्तताडितवान्</span> इति समासः न भवति!</p>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-maroon">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् ३</span>
+            <span class="s-text">अन्नेन व्यञ्जनम्</span>
+            <span class="s-ref">2.1.34</span>
+            <span class="s-badge">सूत्रम् ४</span>
+            <span class="s-text">भक्ष्येण मिश्रीकरणम्</span>
+            <span class="s-ref">2.1.35</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> अन्नस्य संस्कारद्रव्यं (<em>दधि-घृत-क्षीरादि</em>) अन्नवाचकेन समस्यते; भक्ष्यस्य मिश्रीकरणद्रव्यं (<em>गुड-शर्करादि</em>) भक्ष्यवाचकेन समस्यते। (अत्र ‘संस्कृतम् / मिश्रितम्’ इति मध्यपदस्य लोपः!)</p>
+          <p class="simple-en"><strong>English:</strong> Seasoning/flavoring mixed into cooked food (2.1.34) or a sweetener/mix-in blended into a snack (2.1.35) compounds directly with the food name!</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">घृतेन (संस्कृतः) ओदनः = <span class="w c-samasta">घृतोदनः</span></span><span class="ex-en">Rice dressed with ghee (also <em>दध्योदनः</em>)</span></div>
+            <div class="ex-item"><span class="ex-skt">दुग्धेन ओदनः = <span class="w c-samasta">दुग्धोदनः</span></span><span class="ex-en">Milk-rice (2.1.34)</span></div>
+            <div class="ex-item"><span class="ex-skt">शर्करया पृथुकाः = <span class="w c-samasta">शर्करापृथुकाः</span></span><span class="ex-en">Flattened rice mixed with sugar (2.1.35)</span></div>
+            <div class="ex-item"><span class="ex-skt">मधुना अपूपाः = <span class="w c-samasta">मध्वपूपाः</span></span><span class="ex-en">Sweet cakes blended with honey</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 4: CHATURTHI -->
+      <div class="tab-panel" id="v-4">
+        <div class="vib-header">
+          <h3>४. चतुर्थीतत्पुरुषः (Purpose, ‘अर्थ’ &amp; Five Specific Words)</h3>
+          <span class="pill c-purva">4th Case (For / Material-for-Product)</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम्</span>
+            <span class="s-text">चतुर्थी तदर्थार्थबलिहितसुखरक्षितैः</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.36</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge vartika">वार्तिकम्</span>
+            <span class="s-text">अर्थेन नित्यसमासो विशेष्यलिङ्गता चेति वक्तव्यम्</span>
+            <span class="s-ref">नित्यसमासः (अस्वपदविग्रहः!)</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> चतुर्थ्यन्तं सुबन्तं एतैः सह समस्यते — <strong>(i) तदर्थः</strong> (प्रकृति-विकृति-भावे — raw material meant for a product), <strong>(ii) अर्थ-शब्दः</strong> (नित्यसमासः, विशेष्यलिङ्गता च), तथा <strong>(iii) बलि, हित, सुख, रक्षित</strong> शब्दैः।</p>
+          <p class="simple-en"><strong>English:</strong> A dative (4th-case) noun compounds in three cases: (i) raw material meant to become that object (<em>प्रकृति-विकृति</em>), (ii) obligatorily with <em>अर्थ</em> (matching the gender of the qualified noun, with Asvapada-vigraha!), and (iii) with <em>बलि</em> (offering), <em>हित</em> (beneficial), <em>सुख</em> (pleasant), and <em>रक्षित</em> (saved for).</p>
+
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">घटाय</span> मृत्तिका = <span class="w c-samasta">घटमृत्तिका</span></span><span class="ex-en">Clay (प्रकृति) for a pot (विकृति) — तदर्थः</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">कण्ठहाराय</span> सुवर्णम् = <span class="w c-samasta">कण्ठहारसुवर्णम्</span></span><span class="ex-en">Gold meant for a necklace — तदर्थः</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">बालाय</span> अयम् (मोदकः) = <span class="w c-samasta">बालार्थः</span> (पुं.)</span><span class="ex-en">Sweet meant for the boy (अर्थ — masc.)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">बालाय</span> इयम् (कथा) = <span class="w c-samasta">बालार्था</span> (स्त्री.)</span><span class="ex-en">Story meant for the boy (अर्थ — fem.!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">बालाय</span> इदम् (फलम्) = <span class="w c-samasta">बालार्थम्</span> (नपुं.)</span><span class="ex-en">Fruit meant for the boy (अर्थ — neut.!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">देवेभ्यः</span> बलिः = <span class="w c-samasta">देवबलिः</span></span><span class="ex-en">Offering to the gods (बलि)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">जनाय</span> हितम् = <span class="w c-samasta">जनहितम्</span></span><span class="ex-en">Beneficial to people (हित)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">छात्राय</span> सुखम् = <span class="w c-samasta">छात्रसुखम्</span></span><span class="ex-en">Comfort for the student (सुख)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">शिशवे</span> रक्षितम् = <span class="w c-samasta">शिशुरक्षितम्</span></span><span class="ex-en">Kept/saved for the baby (रक्षित)</span></div>
+          </div>
+
+          <div class="caution-box">
+            <strong class="c-head">⚠️ Famous Exam Trap — ‘गुरुदक्षिणा’!</strong>
+            <p class="simple-skt" style="font-size:1rem;">अर्थादीन् पञ्च शब्दान् (तथा प्रकृति-विकृति-भावं) विहाय चतुर्थ्यन्तं अन्येन केनापि पदेन न समस्यते! अतः <strong>गुरुदक्षिणा</strong> इत्यत्र <span class="w-invalid">✗ गुरवे दक्षिणा</span> इति न विग्रहः, अपितु <strong>गुरोः दक्षिणा (षष्ठीतत्पुरुषः)</strong> एव शुद्धः विग्रहः!</p>
+            <p class="simple-en">Because <em>दक्षिणा</em> is neither in the 5-word list nor a raw-material/product pair, <strong>गुरुदक्षिणा</strong> must be analyzed as 6th-case Tatpuruṣa (<em>गुरोः दक्षिणा</em>)!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 5: PANCHAMI -->
+      <div class="tab-panel" id="v-5">
+        <div class="vib-header">
+          <h3>५. पञ्चमीतत्पुरुषः (Fear, Separation &amp; ‘More than 100/1000’)</h3>
+          <span class="pill c-purva">5th Case (From / Fear of / Freed from)</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् १</span>
+            <span class="s-text">पञ्चमी भयेन</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.37</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge vartika">वार्तिकम्</span>
+            <span class="s-text">भयभीतभीतिभीभिरिति वाच्यम्</span>
+            <span class="s-ref">4 Fear-Words</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> पञ्चम्यन्तं सुबन्तं <strong>भय, भीत, भीति, भी</strong> इति चतुर्भिः शब्दैः समस्यते।</p>
+          <p class="simple-en"><strong>English:</strong> An ablative (5th-case) noun compounds with the four fear-words: <em>भय</em> (fear), <em>भीत</em> (frightened), <em>भीति</em> (dread), and <em>भी</em> (terror).</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">व्याघ्रात्</span> भयम् = <span class="w c-samasta">व्याघ्रभयम्</span></span><span class="ex-en">Fear of a tiger (from 1.1 &amp; 1.2!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सर्पात्</span> भीतः = <span class="w c-samasta">सर्पभीतः</span></span><span class="ex-en">Frightened of a snake</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सिंहात्</span> भीतिः = <span class="w c-samasta">सिंहभीतिः</span></span><span class="ex-en">Dread of a lion</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">अग्नेः</span> भीः = <span class="w c-samasta">अग्निभीः</span></span><span class="ex-en">Fear of fire</span></div>
+          </div>
+          <div class="caution-box">
+            <strong class="c-head">⚠️ Watch Out (Bhāṣyakāra Nuance)!</strong>
+            <p class="simple-skt" style="font-size:0.98rem;">अन्यैः शब्दैः सामान्यतः न — अतः <em>चोरात् रक्षितः</em> → <span class="w-invalid">✗ चोररक्षितः</span>, <em>व्याघ्रात् त्रातः</em> → <span class="w-invalid">✗ व्याघ्रत्रातः</span> न भवति। (किन्तु भाष्यकार-सम्मत्या <strong>नगरात् निर्गतः = नगरनिर्गतः</strong> तथा <strong>पापात् जुगुप्सुः = पापजुगुप्सुः</strong> इति समासः साधुः!)</p>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-special">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् २</span>
+            <span class="s-text">अपेतापोढमुक्तपतितापत्रस्तैरल्पशः</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.38</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> कतिपयानि एव पञ्चम्यन्तानि <em>अपेत</em> (departed from), <em>अपोढ</em> (removed), <em>मुक्त</em> (freed), <em>पतित</em> (fallen), <em>अपत्रस्त</em> (terrified/fleeing) शब्दैः (अल्पशः — शिष्टप्रयोगानुसारेण) समस्यन्ते।</p>
+          <p class="simple-en"><strong>English:</strong> A limited set (<em>अल्पशः</em>) of 5th-case nouns compound with these 5 separation words in standard classical usage:</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">मोहात् अपेतः = <span class="w c-samasta">मोहापेतः</span></span><span class="ex-en">Free from delusion</span></div>
+            <div class="ex-item"><span class="ex-skt">दुःखात् अपोढः = <span class="w c-samasta">दुःखापोढः</span></span><span class="ex-en">Carried away from sorrow</span></div>
+            <div class="ex-item"><span class="ex-skt">बन्धनात् मुक्तः = <span class="w c-samasta">बन्धनमुक्तः</span></span><span class="ex-en">Freed from bondage</span></div>
+            <div class="ex-item"><span class="ex-skt">वृक्षात् पतितः = <span class="w c-samasta">वृक्षपतितः</span></span><span class="ex-en">Fallen from a tree (also <em>स्वर्गपतितः</em>)</span></div>
+            <div class="ex-item"><span class="ex-skt">मेघात् अपत्रस्तः = <span class="w c-samasta">मेघापत्रस्तः</span></span><span class="ex-en">Frightened away by a storm-cloud</span></div>
+          </div>
+          <p class="simple-en" style="margin-top:0.5rem;"><em>Note on अल्पशः:</em> Follow established usage; avoid inventing non-standard compounds like <span class="w-invalid skt">✗ भवनपतितः</span> for <em>भवनात् पतितः</em>.</p>
+        </article>
+
+        <article class="sutra-card sc-maroon">
+          <div class="sutra-top">
+            <span class="s-badge vartika">वार्तिकम्</span>
+            <span class="s-text">शतसहस्रौ परेणेति वक्तव्यम्</span>
+            <span class="s-ref">राजदन्तादिगणे परनिपातः + सुट्</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> पञ्चम्यन्तः <em>शत</em> वा <em>सहस्र</em> शब्दः <em>पर</em> शब्देन समस्यते। अत्र <em>शत/सहस्र</em> शब्दस्य परनिपातः (moves second!) तथा ‘स्’ (सुडागमः) भवति।</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">शतात् परे = <span class="w c-samasta">परश्शताः</span></span><span class="ex-en">More than a hundred</span></div>
+            <div class="ex-item"><span class="ex-skt">सहस्रात् परे = <span class="w c-samasta">परस्सहस्राः</span></span><span class="ex-en">More than a thousand</span></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 6: SHASHTHI -->
+      <div class="tab-panel" id="v-6">
+        <div class="vib-header">
+          <h3>६. षष्ठीतत्पुरुषः (The Most Productive Tatpuruṣa!)</h3>
+          <span class="pill c-purva">6th Case + Any Connected Noun</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">मूलसूत्रम्</span>
+            <span class="s-text">षष्ठी</span>
+            <span class="s-ref">अष्टाध्यायी 2.2.8</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> षष्ठीविभक्त्यन्तं सुबन्तं समर्थेन सुबन्तेन सह समस्यते। अयं सर्वत्र अत्यन्तं प्रसिद्धः समासः!</p>
+          <p class="simple-en"><strong>English:</strong> Any genitive (6th-case) noun freely compounds with its connected noun! (Exceptions: generally not with indeclinables like <em>बालस्य कृत्वा</em> ✗, though non-verbal indeclinables like <strong>तस्य उपरि = तदुपरि</strong> ✓ are valid!)</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">गङ्गायाः</span> जलम् = <span class="w c-samasta">गङ्गाजलम्</span></span><span class="ex-en">Water of the Gaṅgā (1.1!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सूर्यस्य</span> उदयः = <span class="w c-samasta">सूर्योदयः</span></span><span class="ex-en">Rising of the sun (1.2!)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">देशस्य</span> सेवकः = <span class="w c-samasta">देशसेवकः</span></span><span class="ex-en">Servant of the nation</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">शब्दस्य</span> गौरवम् = <span class="w c-samasta">शब्दगौरवम्</span></span><span class="ex-en">Weight/depth of words (also <em>मतिमान्द्यम्</em>)</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">तस्य</span> उपरि = <span class="w c-samasta">तदुपरि</span></span><span class="ex-en">Upon that (non-kṛt indeclinable ✓)</span></div>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-special">
+          <div class="sutra-top">
+            <span class="s-badge">विशेष-समासान्त-सूत्राणि</span>
+            <span class="s-text">षष्ठीतत्पुरुषे विशेष-रूपाणि (Samāsānta Suffixes &amp; Gender Rules)</span>
+          </div>
+          <p class="simple-en" style="margin-bottom:0.6rem;">Certain famous words change their ending or gender when they stand at the end of a Ṣaṣṭhī Tatpuruṣa — learn these key Pāṇinian sūtras:</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>सूत्रम् / वार्तिकम्</th><th>परिवर्तनम् (Rule)</th><th>उदाहरणम् (Examples)</th></tr>
+              </thead>
+              <tbody class="skt" style="font-size:1.02rem;">
+                <tr>
+                  <td><strong>राजाहःसखिभ्यष्टच्</strong> (5.4.91)</td>
+                  <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">Adds <em>टच् (-अ)</em> to <em>राजन्, अहन्, सखि</em></td>
+                  <td>वङ्गानां राजा = <strong>वङ्गराजः</strong><br>रामस्य सखा = <strong>रामसखः</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>ऋक्पूरब्धूःपथामानक्षे</strong> (5.4.74)</td>
+                  <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">Adds <em>अच् (-अ)</em> to <em>पूः, धूः, पथिन्</em></td>
+                  <td>देवस्य पूः = <strong>देवपुरम्</strong><br>रथस्य धूः = <strong>रथधुरा</strong> | त्रयाणां पन्थाः = <strong>त्रिपथम्</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>अचतुर...पुरुषायुष...</strong> (5.4.77)<br><strong>ब्रह्महस्तिभ्यां वर्चसः</strong> (5.4.78) + वा.</td>
+                  <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">Adds <em>अच्</em> to <em>आयुस्</em> &amp; <em>वर्चस्</em> (also after <em>राजन्</em>)</td>
+                  <td>पुरुषस्य आयुः = <strong>पुरुषायुषम्</strong><br>ब्रह्मणः वर्चः = <strong>ब्रह्मवर्चसम्</strong> | राज्ञः वर्चः = <strong>राजवर्चसम्</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>उपज्ञोपक्रमं तदाद्याचिख्यासायाम्</strong> (2.4.21)</td>
+                  <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">Neuter when expressing “first pioneered by”</td>
+                  <td>पाणिनेः उपज्ञा = <strong>पाणिन्युपज्ञम्</strong> (ग्रन्थः)</td>
+                </tr>
+                <tr>
+                  <td><strong>छाया बाहुल्ये</strong> (2.4.22)</td>
+                  <td style="font-family:'Inter',sans-serif; font-size:0.84rem;">Neuter ONLY when first word is plural/dense!</td>
+                  <td>तरूणां छाया = <strong>तरुच्छायम्</strong> (नपुं. — dense shade)<br><em>Compare:</em> तरोः छाया = <strong>तरुच्छाया</strong> (स्त्री. — single tree!)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- TAB 7: SAPTAMI -->
+      <div class="tab-panel" id="v-7">
+        <div class="vib-header">
+          <h3>७. सप्तमीतत्पुरुषः (Skill, Cooking/State &amp; Reproach)</h3>
+          <span class="pill c-purva">7th Case (Skilled in / Dried in / Reproach)</span>
+        </div>
+
+        <article class="sutra-card">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् १</span>
+            <span class="s-text">सप्तमी शौण्डैः</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.40</span>
+          </div>
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् २</span>
+            <span class="s-text">सिद्धशुष्कपक्वबन्धैश्च</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.41</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> सप्तम्यन्तं सुबन्तं शौण्डादिगणपठितैः (<em>शौण्ड, अधि, धूर्त, कितव, प्रवीण, पण्डित, कुशल, निपुण, चपल</em>) तथा <em>सिद्ध, शुष्क, पक्व, बन्ध</em> शब्दैः समस्यते।</p>
+          <p class="simple-en"><strong>English:</strong> A locative (7th-case) noun compounds with expertise/character words (<em>शौण्ड, प्रवीण, पण्डित, कुशल, निपुण, चपल, धूर्त, कितव, अधि</em>) and state/process words (<em>सिद्ध</em> famed/made in, <em>शुष्क</em> dried in, <em>पक्व</em> cooked in, <em>बन्ध</em> bound in).</p>
+
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">क्रीडायां</span> शौण्डः = <span class="w c-samasta">क्रीडाशौण्डः</span></span><span class="ex-en">Expert/passionate in sports</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">दैवे</span> अधि = <span class="w c-samasta">दैवाधीनः</span></span><span class="ex-en">Dependent on fate/providence</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">द्यूते</span> धूर्तः / कितवः = <span class="w c-samasta">द्यूतधूर्तः / द्यूतकितवः</span></span><span class="ex-en">Cunning/rogue in gambling</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सङ्गीते</span> प्रवीणः = <span class="w c-samasta">सङ्गीतप्रवीणः</span></span><span class="ex-en">Proficient in music</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">व्याकरणे</span> पण्डितः = <span class="w c-samasta">व्याकरणपण्डितः</span></span><span class="ex-en">Scholar in grammar</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">कार्ये</span> कुशलः / निपुणः = <span class="w c-samasta">कार्यकुशलः / कार्यनिपुणः</span></span><span class="ex-en">Skilled / adept in work</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">भाषणे</span> चपलः = <span class="w c-samasta">भाषणचपलः</span></span><span class="ex-en">Hasty/quick in speech</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">प्रयागे</span> सिद्धः = <span class="w c-samasta">प्रयागसिद्धः</span></span><span class="ex-en">Famous / accomplished in Prayāga</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">सूर्ये</span> शुष्कः = <span class="w c-samasta">सूर्यशुष्कः</span></span><span class="ex-en">Dried in the sun</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">पात्रे</span> पक्वः = <span class="w c-samasta">पात्रपक्वः</span></span><span class="ex-en">Cooked in a vessel</span></div>
+            <div class="ex-item"><span class="ex-skt"><span class="w c-purva">पाशे</span> बन्धः = <span class="w c-samasta">पाशबन्धः</span></span><span class="ex-en">Bound in a snare/noose</span></div>
+          </div>
+        </article>
+
+        <article class="sutra-card sc-special">
+          <div class="sutra-top">
+            <span class="s-badge">सूत्रम् ३</span>
+            <span class="s-text">ध्वाङ्क्षेण क्षेपे</span>
+            <span class="s-ref">अष्टाध्यायी 2.1.42</span>
+          </div>
+          <p class="simple-skt"><strong>अर्थः:</strong> सप्तम्यन्तं सुबन्तं <strong>निन्दायां (क्षेपे) गम्यमानायां</strong> ध्वाङ्क्षवाचिना (काकवाचिना) शब्देन समस्यते।</p>
+          <p class="simple-en"><strong>English:</strong> A locative noun compounds with words for “crow” (<em>ध्वाङ्क्ष / काक</em>) specifically to express <strong>reproach/censure (क्षेपः)</strong> — e.g., a fickle student who hops from teacher to teacher like a crow at a bathing-ghat!</p>
+          <div class="ex-grid">
+            <div class="ex-item"><span class="ex-skt">तीर्थे काक इव = <span class="w c-samasta">तीर्थकाकः</span></span><span class="ex-en">“Crow at a pilgrimage-place” (fickle student)</span></div>
+            <div class="ex-item"><span class="ex-skt">तीर्थे ध्वाङ्क्ष इव = <span class="w c-samasta">तीर्थध्वाङ्क्षः</span></span><span class="ex-en">Same idiomatic censure in classical Sanskrit</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VERTICAL STEP-BY-STEP PRAKRIYA SVG -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">तत्पुरुष-प्रक्रिया-चित्रम्</span> — Step-by-Step Derivations (Vertical PPT Chart)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.5rem;">
+        Watch one representative Pāṇinian derivation for <strong>all seven Vibhakti-Tatpuruṣas</strong> unfold from <strong>top to bottom</strong> — covering stem changes (<em>अहन् → अह्न</em>), Sandhi, <em>कृत्</em>, gender agreement (<em>अर्थ</em>), <em>पञ्चमी</em>, Samāsānta <em>टच्</em>, and <em>सप्तमी शौण्डैः</em>!
+      </p>
+
+      <div class="tab-row" id="ex-tabs">
+        <button class="tab-btn active skt" onclick="selectEx('purvahna', this)">१. पूर्वाह्णः (प्रथमा)</button>
+        <button class="tab-btn skt" onclick="selectEx('shokatita', this)">२. शोकातीतः (द्वितीया)</button>
+        <button class="tab-btn skt" onclick="selectEx('banahata', this)">३. बाणहतः (तृतीया)</button>
+        <button class="tab-btn skt" onclick="selectEx('balartha', this)">४. बालार्था (चतुर्थी)</button>
+        <button class="tab-btn skt" onclick="selectEx('vyaghra', this)">५. व्याघ्रभयम् (पञ्चमी)</button>
+        <button class="tab-btn skt" onclick="selectEx('vangaraja', this)">६. वङ्गराजः (षष्ठी)</button>
+        <button class="tab-btn skt" onclick="selectEx('kushala', this)">७. कार्यकुशलः (सप्तमी)</button>
+      </div>
+
+      <div class="svg-stage">
+        <div class="stage-sent-bar">
+          <span class="stage-sent-skt" id="st-skt"></span>
+          <span class="stage-sent-en" id="st-en"></span>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg id="prakriya-svg" viewBox="0 0 780 620" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn gold-btn" onclick="startSteps()">▶ Step-by-Step (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="setStep(4)">◉ Full Diagram</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--maroon);" id="step-counter">Step 4 / 4</span>
+        </div>
+
+        <div class="ex-caption" id="ex-caption"></div>
+        <div class="kb-hint">Tip: Use keyboard <strong>&larr;</strong> and <strong>&rarr;</strong> arrows in class!</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE-CLASS GAMES (14 Qs) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
+        <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Practice (14 Questions)</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">14</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">🔍 क्रीडा १: कः तत्पुरुषः? (5 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">🕵️ क्रीडा २: साधु वा असाधु? (5 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '3', this)">📜 क्रीडा ३: सूत्र-संयोजनम् (4 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1"><div id="dr1-box"></div></div>
+      <div class="tab-panel" id="dr-2"><div id="dr2-box"></div></div>
+      <div class="tab-panel" id="dr-3"><div id="dr3-box"></div></div>
+    </section>
+
+    <!-- SECTION 5: HOMEWORK -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Self-Study Assignment (Section 2.1.1)</h2>
+      </div>
+      <div class="hw-group">
+        <h3>एतेषां विग्रहवाक्यं, तत्पुरुष-नाम, प्रमुखं सूत्रं च लिखत (Write Vigraha, Tatpuruṣa Case &amp; Sūtra):</h3>
+        <ol class="hw-list">
+          <li>अपरनगरम् &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+          <li>शोकातीतः &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+          <li>व्यासरचितम् &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+          <li>छात्रार्था (पुस्तिका) &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+          <li>बन्धनमुक्तः &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+          <li>तरुच्छायम् vs तरुच्छाया — अनयोः लिङ्गभेदः किमर्थम्?</li>
+          <li>सङ्गीतप्रवीणः &rarr; ______________________ (तत्पुरुषः: ______________)</li>
+        </ol>
+        <div class="next-teaser">
+          <strong>🔜 Next Lesson — <span class="skt" style="font-size:1.05rem;">२.१.२. कर्मधारयः</span> (Karmadhāraya Samāsa):</strong> Next, we will explore the second major branch of Tatpuruṣa — where both members share the same grammatical case (<em>समानाधिकरण-तत्पुरुषः</em>)!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LEVEL RECAP BOX -->
+    <section class="recap-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--maroon); color:#fde68a;">📌</span>
+        <h2><span class="skt">२.१.१. पाठस्य सार-सङ्ग्रहः</span> — Key Takeaways (All 7 Vibhakti-Tatpuruṣas)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.6rem;">One-line revision checklist — ideal for notebook notes or saving via <strong>🖨️ Print / Save PDF</strong>:</p>
+      <ul class="recap-list">
+        <li><span class="recap-num">१</span><div class="recap-line"><span class="recap-skt">प्रथमातत्पुरुषः (2.2.1–2)</span> — <span class="recap-en">Part-of-a-singular-whole (<em>पूर्व, अपर, अधर, उत्तर, अर्धम्</em>) &amp; time-parts (<strong class="skt">पूर्वमार्गः, अर्धफलम्, पूर्वाह्णः</strong>).</span></div></li>
+        <li><span class="recap-num">२</span><div class="recap-line"><span class="recap-skt">द्वितीयातत्पुरुषः (2.1.24 + वा.)</span> — <span class="recap-en">Only with 10 words: <em>श्रित, अतीत, पतित, गत, अत्यस्त, प्राप्त, आपन्न, गमि, गामि, बुभुक्षु</em> (<strong class="skt">वनगतः, शोकातीतः</strong>).</span></div></li>
+        <li><span class="recap-num">३</span><div class="recap-line"><span class="recap-skt">तृतीयातत्पुरुषः (2.1.31–35)</span> — <span class="recap-en">With <em>पूर्व-सदृश-सम-ऊनार्थ...</em>, agent/instrument + <em>कृत्</em> (<strong class="skt">बाणहतः</strong>), and food mix-ins (<strong class="skt">घृतोदनः</strong>).</span></div></li>
+        <li><span class="recap-num">४</span><div class="recap-line"><span class="recap-skt">चतुर्थीतत्पुरुषः (2.1.36 + वा.)</span> — <span class="recap-en">Material-for-product (<strong class="skt">घटमृत्तिका</strong>), obligatory <em>अर्थ</em> matching noun gender (<strong class="skt">बालार्था</strong>), &amp; <em>बलि-हित-सुख-रक्षित</em> (<strong class="skt">जनहितम्</strong>; NOT <em>गुरुदक्षिणा</em>!).</span></div></li>
+        <li><span class="recap-num">५</span><div class="recap-line"><span class="recap-skt">पञ्चमीतत्पुरुषः (2.1.37–38 + वा.)</span> — <span class="recap-en">With 4 fear-words (<strong class="skt">व्याघ्रभयम्</strong>), 5 separation-words <em>अल्पशः</em> (<strong class="skt">बन्धनमुक्तः</strong>), &amp; <strong class="skt">परश्शताः / परस्सहस्राः</strong>.</span></div></li>
+        <li><span class="recap-num">६</span><div class="recap-line"><span class="recap-skt">षष्ठीतत्पुरुषः (2.2.8 + समासान्ताः)</span> — <span class="recap-en">Most productive (<strong class="skt">गङ्गाजलम्</strong>); watch <em>टच्/अच्</em> (<strong class="skt">वङ्गराजः, देवपुरम्</strong>) and plural neuter <strong class="skt">तरुच्छायम्</strong> vs singular <strong class="skt">तरुच्छाया</strong>.</span></div></li>
+        <li><span class="recap-num">७</span><div class="recap-line"><span class="recap-skt">सप्तमीतत्पुरुषः (2.1.40–42)</span> — <span class="recap-en">With skill words (<strong class="skt">कार्यकुशलः, सङ्गीतप्रवीणः</strong>), <em>सिद्ध-शुष्क-पक्व-बन्ध</em> (<strong class="skt">सूर्यशुष्कः</strong>), and crow-reproach (<strong class="skt">तीर्थकाकः</strong>).</span></div></li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    // =========================================
+    // VERTICAL 4-STEP PRAKRIYA FLOWCHART
+    // =========================================
+    const PRAKRIYA = {
+      purvahna: {
+        sentHtml: '<span class="w c-purva">पूर्वम्</span> <span class="w c-uttara">अह्नः</span> &rarr; <span class="w c-samasta">पूर्वाह्णः</span>',
+        en: '(Forenoon — Prathamā Tatpuruṣa with अहन् → अह्न + णत्वम्)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (2.2.1)',
+        s1Left: 'पूर्वम् अह्नः', s1Right: 'पूर्व + सु  +  अहन् + ङस्',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'सु , ङस्', s2Stem: 'पूर्व + अहन्',
+        s3Badge: 'अह्नः (5.4.88) + सन्धिः + णत्वम्',
+        s3Title: '③ विशेषकार्यम् — अहन् → अह्न + सवर्णदीर्घः + णत्वम्',
+        s3Rule: 'अहन् → अह्न  |  अ + अ → आ  |  र् → न् becomes ण्',
+        s3Mid: 'पूर्वाह्ण (प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'पूर्वाह्णः', s4Note: 'प्रथमातत्पुरुषः (पुं. एकवचनम्)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): लौकिकविग्रहः ‘पूर्वम् अह्नः’ (एकदेशि-समासः 2.2.1); अलौकिकविग्रहः ‘पूर्व + सु + अहन् + ङस्’।', en: 'Step 1 (Vigraha): Laukika “पूर्वम् अह्नः”; Alaukika exposes raw stems + endings: पूर्व + सु + अहन् + ङस्.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): 2.4.71 सूत्रात् ‘सु’ तथा ‘ङस्’ प्रत्यययोः लोपः → ‘पूर्व + अहन्’।', en: 'Step 2 (Case Deletion): Both internal suffixes (सु and ङस्) drop cleanly, leaving पूर्व + अहन्.' },
+          { skt: 'सोपानम् ३ (विशेषकार्यम्): ‘अहन्’ स्थाने ‘अह्न’ आदेशः → सवर्णदीर्घात् ‘पूर्वाह्न’ → ‘र्’-निमित्तात् णत्वम् (न → ण) → ‘पूर्वाह्ण’!', en: 'Step 3 (Stem Transformation): अहन् becomes अह्न, vowels merge (अ+अ→आ), and र् triggers retroflexion (न→ण) → पूर्वाह्ण!' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): समस्तात् ‘पूर्वाह्ण’ प्रातिपदिकात् सु-विभक्तिः → पूर्वाह्णः!', en: 'Step 4 (Final Compound): Attach masculine nominative ending सु → पूर्वाह्णः!' }
+        ]
+      },
+      shokatita: {
+        sentHtml: '<span class="w c-purva">शोकम्</span> <span class="w c-uttara">अतीतः</span> &rarr; <span class="w c-samasta">शोकातीतः</span>',
+        en: '(Gone beyond sorrow — Dvitīyā Tatpuruṣa by 2.1.24 + Savarṇadīrgha)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (द्वितीया श्रितातीत... 2.1.24)',
+        s1Left: 'शोकम् अतीतः', s1Right: 'शोक + अम्  +  अतीत + सु',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'अम् , सु', s2Stem: 'शोक + अतीत',
+        s3Badge: 'अकः सवर्णे दीर्घः (6.1.101)',
+        s3Title: '③ सन्धि-कार्यम् — सवर्णदीर्घः (अ + अ → आ)',
+        s3Rule: 'शोक(अ) + (अ)तीत  →  अ + अ = आ',
+        s3Mid: 'शोकातीत (प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'शोकातीतः', s4Note: 'द्वितीयातत्पुरुषः (श्रितादिषु १० शब्देषु अन्यतमः)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): ‘अतीत’ शब्दः श्रितादिषु पठितः (2.1.24) — लौकिकः ‘शोकम् अतीतः’, अलौकिकः ‘शोक + अम् + अतीत + सु’।', en: 'Step 1 (Vigraha): Because अतीत is in the 10-word Dvitīyā list (2.1.24), compounding applies; Alaukika: शोक + अम् + अतीत + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): 2.4.71 सूत्रात् ‘अम्’ (द्वितीया) तथा ‘सु’ प्रत्यययोः लोपः → ‘शोक + अतीत’।', en: 'Step 2 (Case Deletion): Both internal suffixes (अम् and सु) drop cleanly, leaving शोक + अतीत.' },
+          { skt: 'सोपानम् ३ (सवर्णदीर्घ-सन्धिः): ‘शोक’ अन्ते अकारः + ‘अतीत’ आदौ अकारः → सवर्णदीर्घः (आ) → ‘शोकातीत’ प्रातिपदिकम्!', en: 'Step 3 (Sandhi): Savarṇadīrgha merges अ + अ → आ, yielding the unified stem शोकातीत!' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): प्रातिपदिकात् नूतना सु-विभक्तिः → शोकातीतः!', en: 'Step 4 (Final Compound): Attach masculine nominative ending सु → शोकातीतः!' }
+        ]
+      },
+      banahata: {
+        sentHtml: '<span class="w c-purva">बाणेन</span> <span class="w c-uttara">हतः</span> &rarr; <span class="w c-samasta">बाणहतः</span>',
+        en: '(Struck by an arrow — Tṛtīyā Tatpuruṣa by कर्तृकरणे कृता बहुलम् 2.1.32)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (कर्तृकरणे कृता बहुलम् 2.1.32)',
+        s1Left: 'बाणेन हतः', s1Right: 'बाण + टा  +  हत + सु',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'टा , सु', s2Stem: 'बाण + हत',
+        s3Badge: 'प्रातिपदिक-संज्ञा (1.2.46)',
+        s3Title: '③ एकपदीभवनम् (करण-तृतीया + क्त-कृदन्तः)',
+        s3Rule: 'सन्धि-परिवर्तनं नास्ति  |  करण-तृतीयान्तं ‘हत’ कृदन्तेन युक्तम्',
+        s3Mid: 'बाणहत (प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'बाणहतः', s4Note: 'तृतीयातत्पुरुषः (करण-तृतीया + कृत्)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): करण-तृतीयान्तं ‘बाणेन’ क्त-प्रत्ययान्तेन ‘हतः’ शब्देन समस्यते (2.1.32); अलौकिकः ‘बाण + टा + हत + सु’।', en: 'Step 1 (Vigraha): Instrumental Karaṇa (बाणेन) compounds with past participle हतः (2.1.32); Alaukika: बाण + टा + हत + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): ‘टा’ (तृतीया) तथा ‘सु’ प्रत्यययोः लोपः → ‘बाण + हत’।', en: 'Step 2 (Case Deletion): Internal suffixes (टा and सु) drop cleanly, leaving बाण + हत.' },
+          { skt: 'सोपानम् ३ (प्रातिपदिकम्): उभयं मिलित्वा ‘बाणहत’ इति एकं नूतनं प्रातिपदिकं सिद्धम् (एवं देवरक्षितः, व्यासरचितम्)।', en: 'Step 3 (Unified Stem): The stems unite directly without sound change into बाणहत.' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): समस्तात् प्रातिपदिकात् सु-विभक्तिः → बाणहतः!', en: 'Step 4 (Final Compound): Add one fresh case ending at the end → बाणहतः!' }
+        ]
+      },
+      balartha: {
+        sentHtml: '<span class="w c-purva">बालाय</span> इयम् (कथा) &rarr; <span class="w c-samasta">बालार्था</span> कथा',
+        en: '(Story meant for the boy — Caturthī Nitya-Samāsa with अर्थ)',
+        s1Title: '① अस्वपद-लौकिक + अलौकिक विग्रहः (2.1.36 + वा.)',
+        s1Left: 'बालाय इयम् (कथा)', s1Right: 'बाल + ङे  +  अर्थ + सु',
+        s2Badge: 'अर्थेन नित्यसमासः + 2.4.71 लोपः',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'ङे , सु', s2Stem: 'बाल + अर्थ',
+        s3Badge: 'सवर्णदीर्घः + विशेष्यलिङ्गता (वा.)',
+        s3Title: '③ सन्धिः तथा विशेष्य-लिङ्ग-योजनम् (Matches कथा!)',
+        s3Rule: 'अ + अ → आ (बालार्थ)  |  ‘कथा’ स्त्रीलिङ्गा → टाप् (-आ)',
+        s3Mid: 'बालार्था (स्त्री. प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'बालार्था (कथा)', s4Note: 'चतुर्थीतत्पुरुषः (नित्यसमासः)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): नित्यसमासत्वात् अस्वपदविग्रहः ‘बालाय इयम् (कथा)’; अलौकिकविग्रहः ‘बाल + ङे + अर्थ + सु’।', en: 'Step 1 (Vigraha): Because अर्थ forms an obligatory compound, Laukika is Asvapada (“बालाय इयम्”); Alaukika is बाल + ङे + अर्थ + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): ‘ङे’ (चतुर्थी) तथा ‘सु’ प्रत्यययोः लोपः → ‘बाल + अर्थ’।', en: 'Step 2 (Case Deletion): Both internal endings (ङे, सु) drop, leaving बाल + अर्थ.' },
+          { skt: 'सोपानम् ३ (सन्धिः + विशेष्यलिङ्गता): सवर्णदीर्घात् ‘बालार्थ’; विशेष्यं ‘कथा’ स्त्रीलिङ्गम् अस्ति, अतः टाप् (-आ) → ‘बालार्था’!', en: 'Step 3 (Sandhi & Gender Match): Merge अ+अ→आ (बालार्थ); because it qualifies feminine कथा, it takes feminine -आ → बालार्था!' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): स्त्रीलिङ्ग-प्रथमा-एकवचने → बालार्था कथा! (मोदकः चेत् बालार्थः; फलं चेत् बालार्थम्!)', en: 'Step 4 (Final Compound): Complete feminine form: बालार्था कथा!' }
+        ]
+      },
+      vyaghra: {
+        sentHtml: '<span class="w c-purva">व्याघ्रात्</span> <span class="w c-uttara">भयम्</span> &rarr; <span class="w c-samasta">व्याघ्रभयम्</span>',
+        en: '(Fear of a tiger — Pañcamī Tatpuruṣa by पञ्चमी भयेन 2.1.37)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (पञ्चमी भयेन 2.1.37)',
+        s1Left: 'व्याघ्रात् भयम्', s1Right: 'व्याघ्र + ङसि  +  भय + सु',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'ङसि , सु', s2Stem: 'व्याघ्र + भय',
+        s3Badge: 'परवल्लिङ्गं द्वन्द्वतत्पुरुषयोः (2.4.26)',
+        s3Title: '③ प्रातिपदिकम् तथा उत्तरपद-लिङ्गम् (Neuter like भयम्!)',
+        s3Rule: 'उत्तरपदं ‘भय’ नपुंसकम्  →  समस्तपदम् अपि नपुंसकम्!',
+        s3Mid: 'व्याघ्रभय (नपुं. प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु → अम्)',
+        s4Final: 'व्याघ्रभयम्', s4Note: 'पञ्चमीतत्पुरुषः (नपुं. एकवचनम्)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): ‘पञ्चमी भयेन’ (2.1.37) सूत्रात् समासः — लौकिकः ‘व्याघ्रात् भयम्’, अलौकिकः ‘व्याघ्र + ङसि + भय + सु’।', en: 'Step 1 (Vigraha): Ablative (5th case) compounds with भय (2.1.37); Alaukika: व्याघ्र + ङसि + भय + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): ‘ङसि’ (पञ्चमी) तथा ‘सु’ प्रत्यययोः लोपः → ‘व्याघ्र + भय’।', en: 'Step 2 (Case Deletion): Internal suffixes (ङसि and सु) drop cleanly, leaving व्याघ्र + भय.' },
+          { skt: 'सोपानम् ३ (लिङ्गनिर्णयः 2.4.26): ‘परवल्लिङ्गं द्वन्द्वतत्पुरुषयोः’ इति नियमेन उत्तरपदस्य (‘भय’) नपुंसकलिङ्गं समस्तपदे भवति!', en: 'Step 3 (Gender Rule): In Tatpuruṣa, the compound takes the gender of the second word — since भय is neuter, व्याघ्रभय is neuter!' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): नपुंसक-प्रथमा-एकवचने सु → अम् (अतोऽम् 7.1.24) → व्याघ्रभयम्!', en: 'Step 4 (Final Compound): Attach neuter nominative ending → व्याघ्रभयम्!' }
+        ]
+      },
+      vangaraja: {
+        sentHtml: '<span class="w c-purva">वङ्गानां</span> <span class="w c-uttara">राजा</span> &rarr; <span class="w c-samasta">वङ्गराजः</span>',
+        en: '(King of the Vaṅgas — Ṣaṣṭhī Tatpuruṣa + Samāsānta टच्)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (षष्ठी 2.2.8)',
+        s1Left: 'वङ्गानां राजा', s1Right: 'वङ्ग + आम्  +  राजन् + सु',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'आम् , सु', s2Stem: 'वङ्गराजन्',
+        s3Badge: 'राजाहःसखिभ्यष्टच् (5.4.91)',
+        s3Title: '③ समासान्त-प्रत्ययः — टच् (-अ) + टिलोपः (अन् लोपः)',
+        s3Rule: 'वङ्गराजन् + अ (टच्)  →  ‘अन्’ लोपः (नस्तद्धिते 6.4.144)',
+        s3Mid: 'वङ्गराज (अकारान्त-प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'वङ्गराजः', s4Note: 'षष्ठीतत्पुरुषः (रामवत् रूपाणि!)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): ‘वङ्गानां राजा’ (षष्ठी 2.2.8); अलौकिकविग्रहः ‘वङ्ग + आम् + राजन् + सु’।', en: 'Step 1 (Vigraha): Ṣaṣṭhī plural “वङ्गानां राजा”; Alaukika exposes stem राजन्: वङ्ग + आम् + राजन् + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): ‘आम्’ तथा ‘सु’ लोपात् नकारान्तं ‘वङ्गराजन्’ इति तिष्ठति।', en: 'Step 2 (Case Deletion): Internal suffixes (आम्, सु) drop, leaving consonant-ending वङ्गराजन्.' },
+          { skt: 'सोपानम् ३ (समासान्त-टच् 5.4.91): ‘राजाहःसखिभ्यष्टच्’ इति टच् (-अ) प्रत्ययः; ‘अन्’ भागस्य लोपः → अकारान्तं ‘वङ्गराज’!', en: 'Step 3 (Samāsānta टच्): Rule 5.4.91 adds -अ and drops -अन् from राजन्, converting it into an a-ending stem: वङ्गराज!' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): अकारान्तात् सु-विभक्तिः → वङ्गराजः (न तु वङ्गराजा)!', en: 'Step 4 (Final Compound): Now it declines just like रामः → वङ्गराजः!' }
+        ]
+      },
+      kushala: {
+        sentHtml: '<span class="w c-purva">कार्ये</span> <span class="w c-uttara">कुशलः</span> &rarr; <span class="w c-samasta">कार्यकुशलः</span>',
+        en: '(Skilled in work — Saptamī Tatpuruṣa by सप्तमी शौण्डैः 2.1.40)',
+        s1Title: '① लौकिक + अलौकिक विग्रहः (सप्तमी शौण्डैः 2.1.40)',
+        s1Left: 'कार्ये कुशलः', s1Right: 'कार्य + ङि  +  कुशल + सु',
+        s2Badge: 'सुपो धातुप्रातिपदिकयोः (2.4.71)',
+        s2Title: '② विभक्ति-लोपः (Internal Endings Drop)',
+        s2Drop: 'ङि , सु', s2Stem: 'कार्य + कुशल',
+        s3Badge: 'प्रातिपदिक-संज्ञा (1.2.46)',
+        s3Title: '③ एकपदीभवनम् (Unified Bare Stem)',
+        s3Rule: 'सन्धि-परिवर्तनं नास्ति  |  उभयं मिलित्वा एकं प्रातिपदिकम्',
+        s3Mid: 'कार्यकुशल (प्रातिपदिकम्)',
+        s4Title: '④ समस्तपदम् ✨ (नूतन-विभक्तिः + सु)',
+        s4Final: 'कार्यकुशलः', s4Note: 'सप्तमीतत्पुरुषः (कुशलः = उत्तरपदार्थप्रधानः)',
+        steps: [
+          { skt: 'सोपानम् १ (विग्रहः): ‘कार्ये कुशलः’ — अत्र ‘कुशल’ शब्दः शौण्डादिगणे पठितः (2.1.40); अलौकिकः ‘कार्य + ङि + कुशल + सु’।', en: 'Step 1 (Vigraha): Because कुशल is in the Śauṇḍādi list (2.1.40), Saptamī Tatpuruṣa applies; Alaukika: कार्य + ङि + कुशल + सु.' },
+          { skt: 'सोपानम् २ (विभक्ति-लोपः): ‘ङि’ (सप्तमी) तथा ‘सु’ प्रत्यययोः लोपः → ‘कार्य + कुशल’।', en: 'Step 2 (Case Deletion): Both internal suffixes (ङि and सु) drop cleanly.' },
+          { skt: 'सोपानम् ३ (प्रातिपदिकम्): उभयं मिलित्वा ‘कार्यकुशल’ इति एकं नूतनं प्रातिपदिकं सिद्धम्।', en: 'Step 3 (Unified Stem): The stems fuse directly without sound change into कार्यकुशल.' },
+          { skt: 'सोपानम् ४ (समस्तपदम्): नूतना प्रथमा-विभक्तिः (सु) योज्यते → कार्यकुशलः!', en: 'Step 4 (Final Compound): Add one fresh case ending at the end → कार्यकुशलः!' }
+        ]
+      }
+    };
+
+    let currentEx = 'purvahna';
+    let currentStep = 4;
+
+    function selectEx(key, btn) {
+      currentEx = key;
+      document.querySelectorAll('#ex-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDiagram(4, false);
+    }
+    function startSteps() { renderDiagram(1, true); }
+    function setStep(n) { renderDiagram(n, n > currentStep); }
+    function moveStep(delta) {
+      const next = Math.max(1, Math.min(4, currentStep + delta));
+      renderDiagram(next, delta > 0);
+    }
+
+    function renderDiagram(step, animateNow) {
+      currentStep = step;
+      const d = PRAKRIYA[currentEx];
+      document.getElementById('st-skt').innerHTML = d.sentHtml;
+      document.getElementById('st-en').textContent = d.en;
+      document.getElementById('step-counter').textContent = `Step ${step} / 4`;
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 4);
+
+      const cap = d.steps[step - 1];
+      document.getElementById('ex-caption').innerHTML = `
+        <div class="simple-skt" style="font-weight:600; margin-bottom:0.15rem;">${cap.skt}</div>
+        <div class="simple-en">${cap.en}</div>
+      `;
+
+      const vis = (req) => currentStep >= req ? 'step-el step-visible' : 'step-el step-ghost';
+      const draw = (req) => (currentStep === req && animateNow) ? ' animate-draw' : '';
+
+      document.getElementById('prakriya-svg').innerHTML = `
+        <defs>
+          <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#d84315" /></marker>
+          <marker id="at" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#00695c" /></marker>
+          <marker id="ap" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#6a1b9a" /></marker>
+          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#800000" /></marker>
+        </defs>
+
+        <!-- STEP 1: VIGRAHA -->
+        <g class="${vis(1)}">
+          <rect x="40" y="10" width="700" height="106" rx="13" fill="#fffdf9" stroke="#d7c7b2" stroke-width="1.8" />
+          <rect x="40" y="10" width="700" height="30" rx="11" fill="#800000" />
+          <text x="390" y="30" text-anchor="middle" class="skt" font-size="14" font-weight="700" fill="#fde68a">${d.s1Title}</text>
+          <rect x="64" y="50" width="276" height="54" rx="9" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.8" />
+          <text x="202" y="74" text-anchor="middle" class="skt" font-size="19" font-weight="700" fill="#0d47a1">${d.s1Left}</text>
+          <text x="202" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#2c4e78">लौकिकविग्रहः (Everyday)</text>
+          <text x="366" y="83" text-anchor="middle" font-size="20" font-weight="700" fill="#800000">&rarr;</text>
+          <rect x="392" y="50" width="324" height="54" rx="9" fill="#e0f2f1" stroke="#00695c" stroke-width="1.8" />
+          <text x="554" y="74" text-anchor="middle" class="skt" font-size="18.5" font-weight="700" fill="#004d40">${d.s1Right}</text>
+          <text x="554" y="95" text-anchor="middle" font-size="11" font-weight="600" fill="#2e5954">अलौकिकविग्रहः (Process Split)</text>
+        </g>
+
+        <!-- STEP 2: LOPA -->
+        <g class="${vis(2)}">
+          <path class="${draw(2)}" d="M 390 118 L 390 156" fill="none" stroke="#d84315" stroke-width="2.8" marker-end="url(#ao)" />
+          <rect x="406" y="124" width="210" height="22" rx="11" fill="#fbe9e7" stroke="#d84315" stroke-width="1.2" />
+          <text x="511" y="139" text-anchor="middle" class="skt" font-size="12.2" font-weight="700" fill="#d84315">${d.s2Badge}</text>
+
+          <rect x="40" y="162" width="700" height="106" rx="13" fill="#fff7f3" stroke="#d84315" stroke-width="2" />
+          <rect x="40" y="162" width="700" height="30" rx="11" fill="#d84315" />
+          <text x="390" y="182" text-anchor="middle" class="skt" font-size="14" font-weight="700" fill="#ffffff">${d.s2Title}</text>
+
+          <rect x="64" y="202" width="268" height="54" rx="9" fill="#ffffff" stroke="#e67e5e" stroke-width="1.5" stroke-dasharray="5,4" />
+          <text x="198" y="225" text-anchor="middle" class="skt" font-size="17" font-weight="700" fill="#bf360c">${d.s2Drop}</text>
+          <rect x="136" y="232" width="124" height="18" rx="9" fill="#d84315" />
+          <text x="198" y="245" text-anchor="middle" class="skt" font-size="11" font-weight="700" fill="#ffffff">लोपः (Dropped)</text>
+
+          <path d="M 338 229 L 386 229" fill="none" stroke="#800000" stroke-width="2.2" marker-end="url(#am)" />
+
+          <rect x="392" y="202" width="324" height="54" rx="9" fill="#ffffff" stroke="#800000" stroke-width="2" />
+          <text x="554" y="235" text-anchor="middle" class="skt" font-size="22" font-weight="700" fill="#5a0000">${d.s2Stem}</text>
+        </g>
+
+        <!-- STEP 3: SPECIAL TRANSFORMATION -->
+        <g class="${vis(3)}">
+          <path class="${draw(3)}" d="M 390 270 L 390 308" fill="none" stroke="#00695c" stroke-width="2.8" marker-end="url(#at)" />
+          <rect x="406" y="276" width="236" height="22" rx="11" fill="#e0f2f1" stroke="#00695c" stroke-width="1.2" />
+          <text x="524" y="291" text-anchor="middle" class="skt" font-size="12.2" font-weight="700" fill="#004d40">${d.s3Badge}</text>
+
+          <rect x="40" y="314" width="700" height="114" rx="13" fill="#f2faf9" stroke="#00695c" stroke-width="2" />
+          <rect x="40" y="314" width="700" height="30" rx="11" fill="#00695c" />
+          <text x="390" y="334" text-anchor="middle" class="skt" font-size="14" font-weight="700" fill="#ffffff">${d.s3Title}</text>
+
+          <text x="390" y="366" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#004d40">${d.s3Rule}</text>
+          <rect x="190" y="376" width="400" height="40" rx="9" fill="#ffffff" stroke="#00695c" stroke-width="1.8" />
+          <text x="390" y="402" text-anchor="middle" class="skt" font-size="19.5" font-weight="700" fill="#004d40">${d.s3Mid}</text>
+        </g>
+
+        <!-- STEP 4: FINAL COMPOUND -->
+        <g class="${vis(4)}">
+          <path class="${draw(4)}" d="M 390 430 L 390 468" fill="none" stroke="#6a1b9a" stroke-width="3.2" marker-end="url(#ap)" />
+          <rect x="406" y="436" width="166" height="22" rx="11" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.2" />
+          <text x="489" y="451" text-anchor="middle" class="skt" font-size="12.2" font-weight="700" fill="#6a1b9a">+ नूतना विभक्तिः (सु)</text>
+
+          <rect x="40" y="474" width="700" height="126" rx="16" fill="#f7effa" stroke="#6a1b9a" stroke-width="3" />
+          <rect x="40" y="474" width="700" height="32" rx="14" fill="#6a1b9a" />
+          <text x="390" y="495" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">${d.s4Title}</text>
+
+          <rect x="78" y="520" width="300" height="62" rx="12" fill="#ffffff" stroke="#ce93d8" stroke-width="1.8" />
+          <text x="228" y="560" text-anchor="middle" class="skt" font-size="27" font-weight="700" fill="#4a148c">${d.s4Final}</text>
+
+          <text x="556" y="547" text-anchor="middle" class="skt" font-size="16" font-weight="700" fill="#5a0000">${d.s4Note}</text>
+          <text x="556" y="570" text-anchor="middle" font-size="12" fill="#5c4d45">Ready for sentence usage!</text>
+        </g>
+      `;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') moveStep(1);
+      if (e.key === 'ArrowLeft') moveStep(-1);
+    });
+
+    // =========================================
+    // LIVE-CLASS DRILLS (14 Qs)
+    // =========================================
+    const drills = {
+      dr1: [
+        { p: '१. “पूर्वाह्णः” (पूर्वम् अह्नः) — कः तत्पुरुषः?', opts: ['प्रथमातत्पुरुषः', 'षष्ठीतत्पुरुषः', 'सप्तमीतत्पुरुषः'], ans: 0, exp: 'पूर्वपदं ‘पूर्वम्’ प्रथमान्तम् → प्रथमातत्पुरुषः (2.2.1)!' },
+        { p: '२. “शोकातीतः” (शोकम् अतीतः) — कः तत्पुरुषः?', opts: ['द्वितीयातत्पुरुषः', 'पञ्चमीतत्पुरुषः', 'तृतीयातत्पुरुषः'], ans: 0, exp: 'द्वितीया श्रितातीतपतित... (2.1.24) → शोकम् अतीतः = द्वितीयातत्पुरुषः!' },
+        { p: '३. “घृतोदनः” (घृतेन संस्कृतः ओदनः) — कः तत्पुरुषः?', opts: ['चतुर्थीतत्पुरुषः', 'तृतीयातत्पुरुषः', 'षष्ठीतत्पुरुषः'], ans: 1, exp: 'अन्नेन व्यञ्जनम् (2.1.34) → तृतीयातत्पुरुषः!' },
+        { p: '४. “घटमृत्तिका” (घटाय मृत्तिका) — कः तत्पुरुषः?', opts: ['पञ्चमीतत्पुरुषः', 'चतुर्थीतत्पुरुषः', 'सप्तमीतत्पुरुषः'], ans: 1, exp: 'प्रकृति-विकृति-भावे ‘चतुर्थी तदर्थ...’ (2.1.36) → चतुर्थीतत्पुरुषः!' },
+        { p: '५. “सूर्यशुष्कः” (सूर्ये शुष्कः) — कः तत्पुरुषः?', opts: ['तृतीयातत्पुरुषः', 'सप्तमीतत्पुरुषः', 'पञ्चमीतत्पुरुषः'], ans: 1, exp: 'सिद्धशुष्कपक्वबन्धैश्च (2.1.41) → सप्तमीतत्पुरुषः!' }
+      ],
+      dr2: [
+        { p: '१. “फलं खादितवान् = फलखादितवान्” — किं द्वितीयातत्पुरुषे साधु?', opts: ['साधु', 'असाधु (श्रितादिषु १० शब्देषु नास्ति)'], ans: 1, exp: 'असाधु! द्वितीयातत्पुरुषे उत्तरपदं श्रितादिषु दशसु अन्यतमम् एव भवेत्!' },
+        { p: '२. “गुरुदक्षिणा” इत्यस्य शुद्धः विग्रहः कः?', opts: ['गुरवे दक्षिणा (चतुर्थी)', 'गुरोः दक्षिणा (षष्ठी)'], ans: 1, exp: 'अर्थादीन् पञ्च शब्दान् विहाय चतुर्थ्यन्तं न समस्यते → गुरोः दक्षिणा (षष्ठीतत्पुरुषः)!' },
+        { p: '३. “पूर्वः बालकानाम् = पूर्वबालकाः” — किं प्रथमातत्पुरुषे साधु?', opts: ['साधु', 'असाधु (अवयवी एकवचनान्तः स्यात्)'], ans: 1, exp: 'असाधु! ‘एकाधिकरणे’ (2.2.1) इति अवयवी एकवचनान्तः एव भवेत्!' },
+        { p: '४. “चोरात् रक्षितः = चोररक्षितः” — किं पञ्चमीतत्पुरुषे साधु?', opts: ['साधु', 'असाधु (भयादिषु ४ शब्देषु नास्ति)'], ans: 1, exp: 'असाधु! पञ्चमी भयेन (2.1.37) केवलं भय-भीत-भीति-भी शब्दैः भवति!' },
+        { p: '५. “तरूणां छाया = तरुच्छायम्” (नपुं.) vs “तरोः छाया = तरुच्छाया” (स्त्री.) — किम् उभयमपि साधु?', opts: ['आम्! उभयमपि साधु (छाया बाहुल्ये 2.4.22)', 'न, केवलं तरुच्छाया साधु'], ans: 0, exp: 'समीचीनम्! पूर्वपदबाहुल्ये (plural trees) नपुंसकत्वं ‘तरुच्छायम्’; एकवचने ‘तरुच्छाया’!' }
+      ],
+      dr3: [
+        { p: '१. “बालाय इयं कथा = बालार्था” — अत्र विशेष्यलिङ्गता केन विधीयते?', opts: ['अर्थेन नित्यसमासो विशेष्यलिङ्गता चेति वक्तव्यम् (वा.)', 'पञ्चमी भयेन (2.1.37)'], ans: 0, exp: 'अर्थ-शब्देन नित्यसमासः विशेष्यलिङ्गता च वार्तिकेन विधीयते!' },
+        { p: '२. “वङ्गराजः / रामसखः” इत्यत्र अकारान्तत्वं (टच्) केन सूत्रेण?', opts: ['षष्ठी (2.2.8) मात्रेण', 'राजाहःसखिभ्यष्टच् (5.4.91)'], ans: 1, exp: 'राजाहःसखिभ्यष्टच् (5.4.91) इत्यनेन समासान्तः टच् (-अ) भवति!' },
+        { p: '३. “तीर्थकाकः / तीर्थध्वाङ्क्षः” — अत्र किं सूत्रं प्रवर्तते?', opts: ['ध्वाङ्क्षेण क्षेपे (2.1.42)', 'सप्तमी शौण्डैः (2.1.40)'], ans: 0, exp: 'निन्दायां (क्षेपे) गम्यमानायां सप्तम्यन्तं काकवाचिना समस्यते — 2.1.42!' },
+        { p: '४. “व्यासरचितम् / बाणहतः” — अत्र किं सूत्रं प्रवर्तते?', opts: ['कर्तृकरणे कृता बहुलम् (2.1.32)', 'अन्नेन व्यञ्जनम् (2.1.34)'], ans: 0, exp: 'कर्तृ-तृतीयान्तं (व्यासेन) करण-तृतीयान्तं (बाणेन) च कृदन्तेन समस्यते — 2.1.32!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+      renderDrill('dr3', 'dr3-box');
+    }
+
+    renderDiagram(4, false);
+    resetDrills();
+  </script>
+</body>
+</html>
