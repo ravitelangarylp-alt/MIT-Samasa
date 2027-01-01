@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>१.३. समासस्यार्थः | Samāsasyārthaḥ — Samāsa-Setuḥ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inknut+Antiqua:wght@500;700&family=Laila:wght@400;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FDFBF7;
+      --surface: #FFFFFF;
+      --maroon: #800000;
+      --maroon-dark: #5a0000;
+      --gold: #d4af37;
+      --gold-soft: #faf3dc;
+      --text-main: #2c1e18;
+      --text-muted: #5c4d45;
+      --border: #e8dcc8;
+
+      /* Samasa Pradhanya Palette (Synced with index.html) */
+      --kriya: #800000;      --kriya-bg: #fceaea;
+      --avyaya: #1565c0;     --avyaya-bg: #e3f2fd;
+      --tatpurusha: #2e7d32; --tatpurusha-bg: #e8f5e9;
+      --bahuvrihi: #6a1b9a;  --bahuvrihi-bg: #f3e5f5;
+      --dvandva: #d84315;    --dvandva-bg: #fbe9e7;
+      --sutra-bg: #fff8e7;
+
+      --ok: #1b5e20;         --ok-bg: #e8f5e9;
+      --err: #b71c1c;        --err-bg: #ffebee;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+    .skt, svg text.skt {
+      font-family: 'Tiro Devanagari Sanskrit', 'Laila', serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Top Nav */
+    .topbar {
+      background: linear-gradient(135deg, var(--maroon-dark), var(--maroon));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      border-bottom: 3px solid var(--gold);
+    }
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .back-link { color: #fde68a; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    .back-link:hover { text-decoration: underline; }
+    .topbar-title { font-family: 'Inknut Antiqua', serif; font-size: 1.15rem; font-weight: 700; }
+    .btn-print {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.65);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: rgba(255,255,255,0.24); }
+
+    /* Sticky Legend */
+    .sticky-legend {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 1rem;
+      box-shadow: 0 2px 10px rgba(44, 30, 24, 0.05);
+    }
+    .legend-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.48rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      padding: 0.22rem 0.66rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .c-kriya      { background: var(--kriya-bg); color: var(--kriya); border-color: #f5c2c2; }
+    .c-tatpurusha { background: var(--tatpurusha-bg); color: var(--tatpurusha); border-color: #c8e6c9; }
+    .c-bahuvrihi  { background: var(--bahuvrihi-bg); color: var(--bahuvrihi); border-color: #e1bee7; }
+    .c-dvandva    { background: var(--dvandva-bg); color: var(--dvandva); border-color: #ffccbc; }
+    .c-avyaya     { background: var(--avyaya-bg); color: var(--avyaya); border-color: #bbdefb; }
+
+    .w {
+      display: inline-block;
+      padding: 0.05rem 0.42rem;
+      border-radius: 6px;
+      font-weight: 700;
+      margin: 0 0.05rem;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1020px;
+      margin: 2rem auto 4rem;
+      padding: 0 1.25rem;
+    }
+    .hero-box { text-align: center; margin-bottom: 2rem; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--maroon);
+      border: 1px solid var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.22rem 0.78rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hero-box h1 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: clamp(1.75rem, 4vw, 2.4rem);
+      margin-bottom: 0.3rem;
+    }
+    .hero-box p { color: var(--text-muted); font-size: 0.97rem; max-width: 740px; margin: 0 auto; }
+
+    /* Section Cards */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 4px 14px rgba(44, 30, 24, 0.04);
+    }
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      flex-shrink: 0;
+    }
+    .sec-header h2 {
+      font-family: 'Inknut Antiqua', serif;
+      color: var(--maroon);
+      font-size: 1.24rem;
+      line-height: 1.35;
+    }
+
+    /* Sutra & Callout Boxes */
+    .sutra-box {
+      background: var(--sutra-bg);
+      border-left: 5px solid var(--maroon);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      margin: 0.8rem 0 1.1rem;
+    }
+    .sutra-line {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 0.3rem;
+    }
+    .simple-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      color: var(--text-main);
+      margin-bottom: 0.25rem;
+    }
+    .simple-en { font-size: 0.91rem; color: var(--text-muted); }
+
+    /* Golden Trick Banner */
+    .trick-box {
+      background: linear-gradient(135deg, #fffaf0 0%, #f9ecd2 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 12px;
+      padding: 1.05rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .trick-title {
+      font-weight: 700;
+      color: var(--maroon);
+      font-size: 0.96rem;
+      margin-bottom: 0.35rem;
+    }
+
+    /* Walk-through Demo Box */
+    .demo-box {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      margin-top: 0.85rem;
+    }
+    .demo-big {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    /* 4 Pradhanya Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.05rem;
+      margin-top: 0.85rem;
+    }
+    .p-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--tatpurusha);
+      border-radius: 14px;
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .p-card.pc-bahu   { border-top-color: var(--bahuvrihi); }
+    .p-card.pc-dvand  { border-top-color: var(--dvandva); }
+    .p-card.pc-avyaya { border-top-color: var(--avyaya); }
+
+    .p-card h3 {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.25rem;
+      color: var(--maroon-dark);
+      margin: 0.35rem 0 0.3rem;
+    }
+    .ex-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+      margin-top: 0.65rem;
+    }
+    .ex-big {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    /* Collapsible Scholarly Puzzles */
+    .puzzle-card {
+      background: linear-gradient(135deg, #fffaf0 0%, #fcf4e3 100%);
+      border: 2px dashed var(--gold);
+      border-radius: 13px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 1.1rem;
+    }
+    .puzzle-badge {
+      display: inline-block;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.14rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .puzzle-q {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 0.25rem;
+    }
+    .btn-reveal {
+      background: var(--maroon);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.98rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.45rem;
+    }
+    .btn-reveal:hover { background: var(--maroon-dark); }
+    .reveal-body {
+      display: none;
+      margin-top: 0.8rem;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--maroon);
+      border-radius: 9px;
+      padding: 0.85rem 1.05rem;
+    }
+    .reveal-body.show { display: block; }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 0.9rem 0;
+    }
+    .tab-btn {
+      background: var(--bg-cream);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+      padding: 0.48rem 0.95rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--maroon);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Vertical SVG Flowchart Stage */
+    .svg-stage {
+      background: #fffdf9;
+      border: 1.5px solid #ede2cf;
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+    .stage-sent-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      padding-bottom: 0.68rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 2px solid var(--gold-soft);
+    }
+    .stage-sent-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: clamp(1.28rem, 2.7vw, 1.65rem);
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .stage-sent-en { font-size: 0.89rem; color: var(--text-muted); }
+    .diagram-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    svg#pradhanya-svg {
+      display: block;
+      width: 100%;
+      max-width: 780px;
+      min-width: 560px;
+      height: auto;
+      user-select: none;
+    }
+    .step-el { transition: opacity 0.4s ease; }
+    .step-ghost { opacity: 0.13; }
+    .step-visible { opacity: 1; }
+    @keyframes dashDraw {
+      from { stroke-dashoffset: 300; }
+      to   { stroke-dashoffset: 0; }
+    }
+    .animate-draw {
+      stroke-dasharray: 300;
+      animation: dashDraw 0.6s ease-out forwards;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+      padding: 0.65rem 0.9rem;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+    .ctrl-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ctrl-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); color: var(--maroon); }
+    .ctrl-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+    .ctrl-btn.primary { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+    .ctrl-btn.primary:hover:not(:disabled) { background: var(--maroon-dark); color: #fff; }
+    .ctrl-btn.gold-btn { background: var(--gold-soft); border-color: var(--gold); color: var(--maroon-dark); }
+
+    .ex-caption {
+      margin-top: 0.8rem;
+      background: #fff8e7;
+      border-left: 4px solid var(--maroon);
+      border-radius: 9px;
+      padding: 0.85rem 1.05rem;
+    }
+    .kb-hint { text-align: right; font-size: 0.76rem; color: var(--text-muted); margin-top: 0.45rem; }
+
+    /* Live Class Games */
+    .score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 0.72rem 1.1rem;
+      margin-bottom: 1rem;
+    }
+    .score-text { font-weight: 700; color: var(--maroon); font-size: 0.98rem; }
+    .btn-reset {
+      background: #fff;
+      color: var(--maroon);
+      border: 1px solid var(--maroon);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: var(--maroon); color: #fff; }
+
+    .q-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .q-prompt { font-size: 1.06rem; font-weight: 600; margin-bottom: 0.55rem; }
+    .opt-row { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #d7c7b2;
+      color: var(--text-main);
+      padding: 0.38rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--maroon); background: var(--gold-soft); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+    .fb { margin-top: 0.45rem; font-size: 0.86rem; display: none; }
+    .fb.show { display: block; }
+    .fb.ok { color: var(--ok); }
+    .fb.err { color: var(--err); }
+
+    /* Homework Card */
+    .hw-card {
+      background: #fffcf5;
+      border: 2px dashed var(--maroon);
+      border-radius: 16px;
+      padding: 1.7rem;
+      margin-bottom: 1.8rem;
+    }
+    .hw-group {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .hw-group h3 { font-size: 1.02rem; color: var(--maroon); margin-bottom: 0.5rem; }
+    .hw-list {
+      padding-left: 1.35rem;
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.08rem;
+      line-height: 1.9;
+    }
+    .next-teaser {
+      margin-top: 1rem;
+      padding: 0.7rem 1rem;
+      background: var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.89rem;
+    }
+
+    /* Level Recap Box */
+    .recap-card {
+      background: linear-gradient(135deg, #fffdf7 0%, #faf3dc 100%);
+      border: 2px solid var(--gold);
+      border-left: 6px solid var(--maroon);
+      border-radius: 16px;
+      padding: 1.6rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 6px 18px rgba(128, 0, 0, 0.06);
+    }
+    .recap-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.4rem;
+    }
+    .recap-list li {
+      background: #ffffff;
+      border: 1px solid #eadcc2;
+      border-radius: 10px;
+      padding: 0.62rem 1rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      font-size: 0.94rem;
+    }
+    .recap-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--maroon);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .recap-line { flex: 1; line-height: 1.55; }
+    .recap-skt {
+      font-family: 'Tiro Devanagari Sanskrit', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+    }
+    .recap-en { color: var(--text-muted); font-size: 0.88rem; }
+
+    @media print {
+      .topbar, .sticky-legend, .btn-print, .btn-reset, .btn-reveal, .ctrl-bar, .tab-row, .kb-hint { display: none !important; }
+      .tab-panel, .reveal-body { display: block !important; }
+      body { background: #fff; }
+      .section-card, .hw-card, .recap-card { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .section-card, .hw-card, .recap-card { padding: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-links">
+        <a href="index.html" class="back-link">&larr; Samāsa-Setuḥ</a>
+        <a href="samasa-1-2.html" class="back-link">&larr; १.२. विग्रहः</a>
+      </div>
+      <div class="topbar-title"><span class="skt">१.३. समासस्यार्थः</span> • उपक्रमः</div>
+      <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <div class="sticky-legend">
+    <div class="legend-inner">
+      <span class="pill c-kriya"><span class="skt">क्रिया</span> Verb (Test Key)</span>
+      <span class="pill c-tatpurusha"><span class="skt">उत्तरपदार्थः</span> तत्पुरुषः</span>
+      <span class="pill c-bahuvrihi"><span class="skt">अन्यपदार्थः</span> बहुव्रीहिः</span>
+      <span class="pill c-dvandva"><span class="skt">उभयपदार्थः</span> द्वन्द्वः</span>
+      <span class="pill c-avyaya"><span class="skt">पूर्वपदार्थः</span> अव्ययीभावः</span>
+    </div>
+  </div>
+
+  <main>
+    <div class="hero-box">
+      <span class="hero-tag">Chapter 1 • Section 1.3 — Completing the Foundations</span>
+      <h1><span class="skt">१.३. समासस्यार्थः</span> (Meaning Dominance in Samāsa)</h1>
+      <p>The Golden Verb-Test (<em>Kriyānvaya-Parīkṣā</em>) to Instantly Identify Which Word Holds the Primary Meaning in All Four <em>Viśeṣa-Samāsas</em></p>
+    </div>
+
+    <!-- SECTION 1: THE VERB TEST (KRIYANVAYA) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2><span class="skt">प्रधानार्थः कथं ज्ञायते?</span> — The Golden Verb-Test</h2>
+      </div>
+
+      <div class="sutra-box">
+        <div class="sutra-line">यस्य पदस्यार्थः प्रायः क्रियया अन्वितो भवति, सः अर्थः प्रधानम् इति उच्यते।</div>
+        <p class="simple-skt">
+          समासे पूर्वपदम् उत्तरपदं च भवतः — उभयोः अपि अर्थः अस्ति। किन्तु कदाचित् <strong>पूर्वपदार्थस्य</strong>, कदाचित् <strong>उत्तरपदार्थस्य</strong>, कदाचित् <strong>अन्यपदार्थस्य</strong>, कदाचित् <strong>उभयपदार्थस्य</strong> च प्राधान्यं भवति।
+        </p>
+        <p class="simple-en">
+          <strong>English:</strong> Every compound contains two words, each with its own meaning. The meaning that connects directly to the <strong>verb (क्रिया)</strong> is called the <strong>primary meaning (प्रधानार्थः)</strong>!
+        </p>
+      </div>
+
+      <div class="trick-box">
+        <div class="trick-title">🔑 <span class="skt" style="font-size:1.1rem;">सद्यः-परीक्षण-उपायः</span> (The 3-Second Classroom Trick!)</div>
+        <p class="simple-skt">
+          समस्ते पदे श्रुते “अत्र कः अर्थः प्रधानः?” इति सन्देहे, <strong>यत्किञ्चित् क्रियापदम् उच्चारणीयम्</strong> (Add any simple verb like <em>गच्छति / पश्यति / आह्वयतु</em>)। ततः कतरः पदार्थः क्रियया अन्वितः इति परिशील्य प्रधानाप्रधानयोः निर्णयः कर्तव्यः!
+        </p>
+        <p class="simple-en">
+          <strong>How to use it:</strong> Whenever you meet a compound and wonder which word is dominant, simply place a verb right after it and ask: <em>“Who/What is actually doing or receiving that verb?”</em>
+        </p>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-big">
+          <span class="w c-avyaya">गुरु</span><span class="w c-tatpurusha">सेवकः</span> <span class="w c-kriya">गच्छति</span>।
+          <span class="simple-en" style="font-weight:500;">(विग्रहः — गुरोः सेवकः = The teacher’s servant goes.)</span>
+        </div>
+        <p class="simple-skt">
+          • अत्र <strong>गुरु</strong> इति पूर्वपदम्, <strong>सेवक</strong> इति उत्तरपदम्, <span class="w c-kriya">गच्छति</span> इति क्रियापदम्।<br>
+          • <strong>कः गच्छति?</strong> किं गुरुः गच्छति? <strong>न!</strong> <span class="w c-tatpurusha">सेवकः (उत्तरपदार्थः)</span> गच्छति!<br>
+          • अतः ‘गुरुसम्बन्धी सेवकः गच्छति’ इति अर्थः सिध्यति — अत्र <strong>उत्तरपदार्थः प्रधानः</strong>!
+        </p>
+      </div>
+
+      <!-- FOOTNOTE 1 PUZZLE -->
+      <div class="puzzle-card">
+        <span class="puzzle-badge">★ Sharp Student Doubt • Footnote 1</span>
+        <div class="puzzle-q">🤔 प्रश्नः: “गुरुसेवकस्य मित्रं गच्छति।” — अत्र तु ‘सेवकः’ गमनक्रियया न अन्वेति! तर्हि नियमः कथं सङ्गच्छते?</div>
+        <p class="simple-en">
+          In <em>“The teacher’s servant’s <strong>friend</strong> goes,”</em> the verb <em>goes</em> connects to <strong>friend</strong>, not to <em>servant</em>! Doesn’t that break our Verb-Test rule?
+        </p>
+        <button class="btn-reveal" onclick="toggleReveal('fn-1', this)">उत्तरं पश्यतु (Reveal Answer)</button>
+        <div class="reveal-body" id="fn-1">
+          <p class="simple-skt">
+            <strong>समाधानम्:</strong> सत्यम्! ‘गुरुसेवकस्य मित्रं गच्छति’ इत्यादौ सेवकस्य मित्रे एव अन्वयः, न तु गमनक्रियायाम्। किन्तु <strong>यदा वाक्यात् पृथक्कृत्य समस्तपदं केवलं परिशीलयामः</strong> (when testing a compound in isolation), तदा एव क्रियापदं योजयित्वा अयं परीक्षणोपायः आश्रयणीयः!
+          </p>
+          <p class="simple-en">
+            <strong>English:</strong> Great catch! The Verb-Test is a <em>standalone diagnostic tool</em>: pull the compound out of the sentence by itself (<em>गुरुसेवकः</em>), pair it directly with a test verb (<em>गुरुसेवकः गच्छति</em>), and check which part connects to the verb!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE FOUR PRADHANYA LAWS -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2><span class="skt">चत्वारः प्राधान्य-नियमाः</span> — Four Meaning-Dominance Rules</h2>
+      </div>
+      <p class="simple-en">
+        Applying the Verb-Test gives us the four famous semantic signatures of Sanskrit’s four specialized Samāsas (remembering the word <strong class="skt">प्रायः</strong> — “generally”):
+      </p>
+
+      <div class="grid-2">
+        <!-- 1. TATPURUSHA -->
+        <article class="p-card">
+          <div>
+            <span class="pill c-tatpurusha">① Second Word Wins</span>
+            <h3>१. प्रायः उत्तरपदार्थप्रधानः तत्पुरुषः।</h3>
+            <p class="simple-skt">उत्तरपदस्य अर्थः यदि क्रियया अन्वितो भवति, तर्हि <strong>तत्पुरुषः</strong>।</p>
+            <p class="simple-en">When the verb connects to the <strong>second word (Uttarapada)</strong>, it is Tatpuruṣa.</p>
+          </div>
+          <div class="ex-box">
+            <div class="ex-big"><span class="w c-tatpurusha">कार्यदक्षम्</span> <span class="w c-kriya">आह्वयतु</span>।</div>
+            <p class="simple-skt" style="font-size:0.98rem;"><strong>कम् आह्वयतु?</strong> न ‘कार्यम्’, अपितु <span class="w c-tatpurusha">दक्षम् (उत्तरपदार्थम्)</span> आह्वयतु!</p>
+            <p class="simple-en">“Call the work-expert!” — You call the <em>expert</em>, not the <em>work</em>.</p>
+          </div>
+        </article>
+
+        <!-- 2. BAHUVRIHI -->
+        <article class="p-card pc-bahu">
+          <div>
+            <span class="pill c-bahuvrihi">② Outside Word Wins</span>
+            <h3>२. प्रायः अन्यपदार्थप्रधानः बहुव्रीहिः।</h3>
+            <p class="simple-skt"><strong>अन्यपदम् = समासाघटकं पदम्</strong> (a word outside the compound)। यदि अन्यपदस्य अर्थः क्रियया अन्वेति, तर्हि <strong>बहुव्रीहिः</strong>।</p>
+            <p class="simple-en">When the verb connects to an <strong>external entity</strong> not listed inside the compound, it is Bahuvrīhi.</p>
+          </div>
+          <div class="ex-box">
+            <div class="ex-big"><span class="w c-bahuvrihi">कृतपाठः (बालः)</span> <span class="w c-kriya">क्रीडति</span>।</div>
+            <p class="simple-skt" style="font-size:0.96rem;"><em>विग्रहः:</em> कृतः पाठः येन सः। <strong>कः क्रीडति?</strong> न ‘कृतः’, न ‘पाठः’, अपितु <span class="w c-bahuvrihi">बालः (अन्यपदम्)</span> क्रीडति!</p>
+            <p class="simple-en">“The boy who finished his lesson plays.” (Also: <em>पीताम्बरः हरिः</em>!)</p>
+          </div>
+        </article>
+
+        <!-- 3. DVANDVA -->
+        <article class="p-card pc-dvand">
+          <div>
+            <span class="pill c-dvandva">③ Both / All Words Win</span>
+            <h3>३. प्रायः उभयपदार्थप्रधानः द्वन्द्वः।</h3>
+            <p class="simple-skt">उभयोः (अथवा <strong>सर्वेषां</strong>) पदार्थयोः यदि क्रियया अन्वयः भवति, तर्हि <strong>द्वन्द्वः</strong>। (‘उभय’ इत्यस्य <strong>सर्वपदार्थप्रधानः</strong> इति तात्पर्यम् — तेन बहुपदद्वन्द्वेऽपि समन्वयः!)</p>
+            <p class="simple-en">When the verb applies equally to <strong>both (or all)</strong> members, it is Dvandva.</p>
+          </div>
+          <div class="ex-box">
+            <div class="ex-big"><span class="w c-dvandva">सीतारामौ</span> <span class="w c-kriya">आगच्छतः</span>।</div>
+            <p class="simple-skt" style="font-size:0.96rem;"><strong>कौ आगच्छतः?</strong> सीता अपि, रामः अपि — <span class="w c-dvandva">उभौ अपि</span> आगच्छतः! (एवं <em>रामलक्ष्मणभरताः गच्छन्ति</em>।)</p>
+            <p class="simple-en">“Sītā and Rāma arrive.” Both equally perform the action!</p>
+          </div>
+        </article>
+
+        <!-- 4. AVYAYIBHAVA -->
+        <article class="p-card pc-avyaya">
+          <div>
+            <span class="pill c-avyaya">④ First Word (Prefix) Wins</span>
+            <h3>४. प्रायः पूर्वपदार्थप्रधानः अव्ययीभावः।</h3>
+            <p class="simple-skt">पूर्वपदस्य (अव्ययस्य) अर्थस्य प्राधान्ये सति <strong>अव्ययीभावः</strong>।</p>
+            <p class="simple-en">When the meaning of the <strong>first word (indeclinable prefix)</strong> dominates the action, it is Avyayībhāva.</p>
+          </div>
+          <div class="ex-box">
+            <div class="ex-big"><span class="w c-avyaya">उपनगरं</span> <span class="w c-kriya">वसति</span>।</div>
+            <p class="simple-skt" style="font-size:0.96rem;"><em>विग्रहः:</em> नगरस्य समीपम्। अत्र <span class="w c-avyaya">‘उप’ (सामीप्यम्)</span> इति पूर्वपदार्थः वसतिक्रियया अन्वेति (न नगरमध्यम्)!</p>
+            <p class="simple-en">“Lives near the city.” The prefix <em>उप</em> (“nearness”) defines where he lives!</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- FOOTNOTE 2 PUZZLE: WHY PRAYAH? -->
+      <div class="puzzle-card">
+        <span class="puzzle-badge">★ Pāṇinian Precision • Footnote 2</span>
+        <div class="puzzle-q">🤔 कुतूहलम्: चतुर्षु अपि लक्षणेषु ‘प्रायः’ (Generally / Usually) इति पदं किमर्थम् उक्तम्?</div>
+        <p class="simple-en">
+          Why didn’t grammarians simply say “Tatpuruṣa <em>always</em> has second-word dominance”? Why carefully add <strong>प्रायः</strong> (“mostly / generally”) before all four definitions?
+        </p>
+        <button class="btn-reveal" onclick="toggleReveal('fn-2', this)">उत्तरं पश्यतु (Reveal Answer)</button>
+        <div class="reveal-body" id="fn-2">
+          <p class="simple-skt">
+            <strong>समाधानम्:</strong> क्वचित् (केषुचित् अपवादेषु) एतत् प्राधान्यलक्षणं न समन्वितं भवति — एवम् अन्यानि त्रीणि अपि लक्षणानि। अतः सर्वत्र <strong>‘प्रायः’</strong> इति उक्तम्!
+          </p>
+          <p class="simple-en" style="margin-top:0.3rem;">
+            <strong>Quick Preview of Famous Exceptions:</strong><br>
+            • In Tatpuruṣa: <strong class="skt">अर्धपिप्पली</strong> (“half a pepper”) — here the <em>first</em> word (<em>अर्ध</em> = half) is dominant, not the second!<br>
+            • In Avyayībhāva: <strong class="skt">उन्मत्तगङ्गम्</strong> (“a region where the Gaṅgā flows wildly”) — points to an <em>outside</em> region (like a Bahuvrīhi)!<br>
+            Because a few rare exceptions exist in every class, Patañjali wisely prefixes all four definitions with <strong>प्रायः</strong>!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VERTICAL STEP-BY-STEP VERB-TEST FLOWCHART -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2><span class="skt">क्रियान्वय-परीक्षा-चित्रम्</span> — The Verb-Test in Action (Vertical PPT Chart)</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.5rem;">
+        Test all four Samāsas from top to bottom using the exact same diagnostic method. Click <strong>▶ Step-by-Step</strong> in class!
+      </p>
+
+      <div class="tab-row" id="ex-tabs">
+        <button class="tab-btn active skt" onclick="selectEx('tp', this)">१. कार्यदक्षः (तत्पुरुषः)</button>
+        <button class="tab-btn skt" onclick="selectEx('bv', this)">२. कृतपाठः (बहुव्रीहिः)</button>
+        <button class="tab-btn skt" onclick="selectEx('dv', this)">३. सीतारामौ (द्वन्द्वः)</button>
+        <button class="tab-btn skt" onclick="selectEx('av', this)">४. उपनगरम् (अव्ययीभावः)</button>
+      </div>
+
+      <div class="svg-stage">
+        <div class="stage-sent-bar">
+          <span class="stage-sent-skt" id="st-skt"></span>
+          <span class="stage-sent-en" id="st-en"></span>
+        </div>
+
+        <div class="diagram-wrap">
+          <svg id="pradhanya-svg" viewBox="0 0 780 545" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="ctrl-bar">
+          <div class="ctrl-group">
+            <button class="ctrl-btn gold-btn" onclick="startSteps()">▶ Step-by-Step (Step 1)</button>
+            <button class="ctrl-btn" id="btn-prev" onclick="moveStep(-1)">&larr; Prev</button>
+            <button class="ctrl-btn primary" id="btn-next" onclick="moveStep(1)">Next Step &rarr;</button>
+            <button class="ctrl-btn" onclick="setStep(3)">◉ Full Diagram</button>
+          </div>
+          <span style="font-size:0.84rem; font-weight:700; color:var(--maroon);" id="step-counter">Step 3 / 3</span>
+        </div>
+
+        <div class="ex-caption" id="ex-caption"></div>
+        <div class="kb-hint">Tip: Use keyboard <strong>&larr;</strong> and <strong>&rarr;</strong> arrows in class!</div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: LIVE-CLASS GAMES (12 Qs) -->
+    <section class="section-card">
+      <div class="sec-header">
+        <span class="sec-num">4</span>
+        <h2><span class="skt">कक्षा-क्रीडाः</span> — Live-Class &amp; Self-Study Practice (12 Questions)</h2>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-text">Class / Self Score: <span id="score-val">0</span> / <span id="score-total">12</span></div>
+        <button class="btn-reset" onclick="resetDrills()">↺ Reset Practice</button>
+      </div>
+
+      <div class="tab-row">
+        <button class="tab-btn active" onclick="switchTab('dr', '1', this)">🎯 क्रीडा १: क्रियान्वय-परीक्षा (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '2', this)">🏷️ क्रीडा २: कः समासः? (4 Qs)</button>
+        <button class="tab-btn" onclick="switchTab('dr', '3', this)">🧠 क्रीडा ३: शास्त्रीय-विवेकः (4 Qs)</button>
+      </div>
+
+      <div class="tab-panel active" id="dr-1">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Use the Verb-Test! Which meaning connects directly to the verb in each sentence?</p>
+        <div id="dr1-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-2">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Based on which meaning is dominant, name the Samāsa!</p>
+        <div id="dr2-box"></div>
+      </div>
+
+      <div class="tab-panel" id="dr-3">
+        <p class="simple-en" style="margin-bottom:0.8rem;">Check your conceptual clarity on <em>अन्यपदम्</em>, <em>उभय = सर्व</em>, <em>प्रायः</em>, and Footnote 1!</p>
+        <div id="dr3-box"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: HOMEWORK & NEXT LESSON PREVIEW -->
+    <section class="hw-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--gold); color:var(--maroon-dark);">📝</span>
+        <h2><span class="skt">अग्रिमकक्षायाः गृहकार्यम्</span> — Self-Study Assignment (Section 1.3)</h2>
+      </div>
+
+      <div class="hw-group">
+        <h3>एतेषु समस्तेषु पदेषु एकं क्रियापदं योजयित्वा कः पदार्थः प्रधानः, कश्च समासः इति लिखत (Add a Verb, Find Dominant Word &amp; Samāsa):</h3>
+        <ol class="hw-list">
+          <li>गङ्गाजलम् (उदा. गङ्गाजलं पिबति) &rarr; प्रधानार्थः: ______________ | समासः: ______________</li>
+          <li>मातापितरौ (उदा. मातापितरौ नमस्करोति) &rarr; प्रधानार्थः: ______________ | समासः: ______________</li>
+          <li>पीताम्बरः (पीतम् अम्बरं यस्य सः — विष्णुः) &rarr; प्रधानार्थः: ______________ | समासः: ______________</li>
+          <li>यथाशक्ति (शक्तिम् अनतिक्रम्य ददाति) &rarr; प्रधानार्थः: ______________ | समासः: ______________</li>
+          <li><strong>चिन्तन-प्रश्नः:</strong> “वनगतस्य मित्रं वदति” — अत्र ‘गतः’ इति उत्तरपदार्थः ‘वदति’ इति क्रियया न अन्वेति; तर्हि ‘वनगतः’ कथं तत्पुरुषः?</li>
+        </ol>
+        <div class="next-teaser">
+          <strong>🎉 Chapter 1 (उपक्रमः) Complete! Next Up — <span class="skt" style="font-size:1.05rem;">२.१. सामान्य-तत्पुरुषः</span>:</strong> With Foundations (1.1, 1.2, 1.3) mastered, we are ready to launch into Chapter 2 — Tatpuruṣa Samāsa!
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: LEVEL RECAP / TAKEAWAYS BOX -->
+    <section class="recap-card">
+      <div class="sec-header" style="border-bottom-color: var(--gold);">
+        <span class="sec-num" style="background:var(--maroon); color:#fde68a;">📌</span>
+        <h2><span class="skt">१.३. पाठस्य सार-सङ्ग्रहः</span> — Key Takeaways from This Level</h2>
+      </div>
+      <p class="simple-en" style="margin-bottom:0.65rem;">
+        Quick one-line revision checklist — ideal for notebook writing or saving via <strong>🖨️ Print / Save PDF</strong>:
+      </p>
+      <ul class="recap-list">
+        <li>
+          <span class="recap-num">1</span>
+          <div class="recap-line"><span class="recap-skt">क्रियान्वय-परीक्षा (The Verb-Test)</span> — <span class="recap-en">Pair the compound alone with any verb; whichever word connects directly to the verb is <strong>प्रधानार्थः</strong> (<strong class="skt">गुरुसेवकः गच्छति → सेवकः</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">2</span>
+          <div class="recap-line"><span class="recap-skt">प्रायः उत्तरपदार्थप्रधानः तत्पुरुषः</span> — <span class="recap-en">Second word connects to the verb (<strong class="skt">कार्यदक्षम् आह्वयतु → दक्षम्</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">3</span>
+          <div class="recap-line"><span class="recap-skt">प्रायः अन्यपदार्थप्रधानः बहुव्रीहिः</span> — <span class="recap-en">An outside word (<em>समासाघटकपदम्</em>) connects to the verb (<strong class="skt">कृतपाठः बालः क्रीडति → बालः</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">4</span>
+          <div class="recap-line"><span class="recap-skt">प्रायः उभयपदार्थप्रधानः द्वन्द्वः</span> — <span class="recap-en">Both/all members connect equally to the verb (<strong class="skt">सीतारामौ आगच्छतः</strong>; <em>उभय = सर्व</em>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">5</span>
+          <div class="recap-line"><span class="recap-skt">प्रायः पूर्वपदार्थप्रधानः अव्ययीभावः</span> — <span class="recap-en">First indeclinable prefix dominates the action (<strong class="skt">उपनगरं वसति → सामीप्यम्</strong>).</span></div>
+        </li>
+        <li>
+          <span class="recap-num">6</span>
+          <div class="recap-line"><span class="recap-skt">सर्वत्र ‘प्रायः’ इति पदस्य तात्पर्यम्</span> — <span class="recap-en">“Generally” is added because rare exceptions exist in every class (e.g., <strong class="skt">अर्धपिप्पली</strong>, <strong class="skt">उन्मत्तगङ्गम्</strong>).</span></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    // =========================================
+    // 1. UI HELPERS
+    // =========================================
+    function toggleReveal(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle('show');
+      if (open) {
+        btn.dataset.orig = btn.dataset.orig || btn.textContent;
+        btn.textContent = 'गोपयतु (Hide Answer)';
+      } else {
+        btn.textContent = btn.dataset.orig;
+      }
+    }
+
+    function switchTab(prefix, key, btn) {
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`[id^="${prefix}-"]`).forEach(p => p.classList.remove('active'));
+      document.getElementById(`${prefix}-${key}`).classList.add('active');
+    }
+
+    // =========================================
+    // 2. VERTICAL TOP-TO-BOTTOM VERB-TEST SVG
+    // =========================================
+    const EX_DATA = {
+      tp: {
+        sentHtml: '<span class="w c-tatpurusha">कार्यदक्षम्</span> <span class="w c-kriya">आह्वयतु</span>।',
+        en: '(Call the person skilled in work — Tatpuruṣa)',
+        color: '#2e7d32', bg: '#e8f5e9', dark: '#1b5e20',
+        compound: 'कार्यदक्षः', vigraha: 'कार्ये दक्षः',
+        p1: 'कार्य', p2: 'दक्ष',
+        verb: 'आह्वयतु (Call!)', verbQ: 'कम् आह्वयतु? (Whom do we call?)',
+        c1Text: 'कार्यम् (पूर्वपदम्)', c1Verdict: '✗ न कार्यम्', c1Win: false,
+        c2Text: 'दक्षम् (उत्तरपदम्)', c2Verdict: '✓ दक्षम् आह्वयतु!', c2Win: true,
+        c3Text: 'अन्यपदम्', c3Verdict: '— नापेक्षितम्', c3Win: false,
+        winnerLabel: 'उत्तरपदार्थप्रधानः',
+        samasaName: 'तत्पुरुष-समासः',
+        ruleBar: 'प्रायः उत्तरपदार्थप्रधानः तत्पुरुषः। (Verb connects to Uttarapada)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम् + क्रिया): ‘कार्यदक्षः’ (कार्ये दक्षः) इत्यस्य अग्रे ‘आह्वयतु’ इति क्रियापदं योजयामः → कार्यदक्षम् आह्वयतु।', en: 'Step 1 (Attach Test Verb): Take कार्यदक्षः in isolation and pair it with a verb: “कार्यदक्षम् आह्वयतु” (Call the work-expert).' },
+          { skt: 'सोपानम् २ (क्रियान्वय-परीक्षा): कम् आह्वयतु? ‘कार्यम्’ न आह्वयति, अपितु ‘दक्षम्’ (उत्तरपदार्थम्) आह्वयति!', en: 'Step 2 (Check the Verb Link): Does “call” connect to work (कार्य)? No! It connects directly to the skilled person (दक्ष — Uttarapada)!' },
+          { skt: 'सोपानम् ३ (समास-निर्णयः): उत्तरपदस्य अर्थः क्रियया अन्वितः → अतः ‘कार्यदक्षः’ उत्तरपदार्थप्रधानः तत्पुरुष-समासः!', en: 'Step 3 (Verdict): Second-word meaning connects to the verb → Tatpuruṣa Samāsa!' }
+        ]
+      },
+      bv: {
+        sentHtml: '<span class="w c-bahuvrihi">कृतपाठः (बालः)</span> <span class="w c-kriya">क्रीडति</span>।',
+        en: '(The boy who finished his lesson plays — Bahuvrīhi)',
+        color: '#6a1b9a', bg: '#f3e5f5', dark: '#4a148c',
+        compound: 'कृतपाठः', vigraha: 'कृतः पाठः येन सः (बालः)',
+        p1: 'कृत', p2: 'पाठ',
+        verb: 'क्रीडति (Plays)', verbQ: 'कः क्रीडति? (Who is playing?)',
+        c1Text: 'कृतः (पूर्वपदम्)', c1Verdict: '✗ न कृतः', c1Win: false,
+        c2Text: 'पाठः (उत्तरपदम्)', c2Verdict: '✗ न पाठः', c2Win: false,
+        c3Text: 'बालः (अन्यपदम्!)', c3Verdict: '✓ बालः क्रीडति!', c3Win: true,
+        winnerLabel: 'अन्यपदार्थप्रधानः',
+        samasaName: 'बहुव्रीहि-समासः',
+        ruleBar: 'प्रायः अन्यपदार्थप्रधानः बहुव्रीहिः। (Verb connects to Outside Word)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम् + क्रिया): ‘कृतपाठः’ (कृतः पाठः येन सः) इत्यस्य अग्रे ‘क्रीडति’ इति क्रियापदं योजयामः → कृतपाठः क्रीडति।', en: 'Step 1 (Attach Test Verb): Pair कृतपाठः (“one whose lesson is done”) with a verb: “कृतपाठः क्रीडति”.' },
+          { skt: 'सोपानम् २ (क्रियान्वय-परीक्षा): कः क्रीडति? न ‘कृतः’ क्रीडति, न ‘पाठः’ क्रीडति — अपितु समासाघटकः ‘बालः’ (अन्यपदम्) क्रीडति!', en: 'Step 2 (Check the Verb Link): Neither “done” nor “lesson” is playing! An outside entity — the boy (बालः) — is playing!' },
+          { skt: 'सोपानम् ३ (समास-निर्णयः): समासाघटकस्य अन्यपदस्य अर्थः क्रियया अन्वितः → अतः ‘कृतपाठः’ बहुव्रीहि-समासः!', en: 'Step 3 (Verdict): External noun connects to the verb → Bahuvrīhi Samāsa!' }
+        ]
+      },
+      dv: {
+        sentHtml: '<span class="w c-dvandva">सीतारामौ</span> <span class="w c-kriya">आगच्छतः</span>।',
+        en: '(Sītā and Rāma arrive — Dvandva)',
+        color: '#d84315', bg: '#fbe9e7', dark: '#bf360c',
+        compound: 'सीतारामौ', vigraha: 'सीता च रामश्च',
+        p1: 'सीता', p2: 'राम',
+        verb: 'आगच्छतः (Arrive)', verbQ: 'कौ आगच्छतः? (Who arrives?)',
+        c1Text: 'सीता (पूर्वपदम्)', c1Verdict: '✓ सीता आगच्छति!', c1Win: true,
+        c2Text: 'रामः (उत्तरपदम्)', c2Verdict: '✓ रामः आगच्छति!', c2Win: true,
+        c3Text: 'अन्यपदम्', c3Verdict: '— नापेक्षितम्', c3Win: false,
+        winnerLabel: 'उभयपदार्थप्रधानः',
+        samasaName: 'द्वन्द्व-समासः',
+        ruleBar: 'प्रायः उभयपदार्थप्रधानः (सर्वपदार्थप्रधानः) द्वन्द्वः। (Both/All win)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम् + क्रिया): ‘सीतारामौ’ (सीता च रामश्च) इत्यस्य अग्रे ‘आगच्छतः’ इति क्रियापदं योजयामः।', en: 'Step 1 (Attach Test Verb): Pair सीतारामौ with the dual verb आगच्छतः (“arrive”).' },
+          { skt: 'सोपानम् २ (क्रियान्वय-परीक्षा): कौ आगच्छतः? सीता अपि आगच्छति, रामः अपि आगच्छति — उभौ अपि पदार्थौ क्रियया अन्वितौ!', en: 'Step 2 (Check the Verb Link): Both Sītā AND Rāma equally perform the action of arriving!' },
+          { skt: 'सोपानम् ३ (समास-निर्णयः): उभयोः (बहुपदे सर्वेषां) पदार्थयोः क्रियया अन्वयः → अतः ‘सीतारामौ’ द्वन्द्व-समासः!', en: 'Step 3 (Verdict): Both/all members connect equally to the verb → Dvandva Samāsa!' }
+        ]
+      },
+      av: {
+        sentHtml: '<span class="w c-avyaya">उपनगरं</span> <span class="w c-kriya">वसति</span>।',
+        en: '(Lives near the city — Avyayībhāva)',
+        color: '#1565c0', bg: '#e3f2fd', dark: '#0d47a1',
+        compound: 'उपनगरम्', vigraha: 'नगरस्य समीपम्',
+        p1: 'उप (समीपम्)', p2: 'नगर',
+        verb: 'वसति (Lives)', verbQ: 'कुत्र वसति? (Where does he live?)',
+        c1Text: 'उप = समीपम् (पूर्वम्)', c1Verdict: '✓ समीपे वसति!', c1Win: true,
+        c2Text: 'नगरम् (उत्तरपदम्)', c2Verdict: '✗ न नगरमध्ये', c2Win: false,
+        c3Text: 'अन्यपदम्', c3Verdict: '— नापेक्षितम्', c3Win: false,
+        winnerLabel: 'पूर्वपदार्थप्रधानः',
+        samasaName: 'अव्ययीभाव-समासः',
+        ruleBar: 'प्रायः पूर्वपदार्थप्रधानः अव्ययीभावः। (First prefix dominates)',
+        steps: [
+          { skt: 'सोपानम् १ (समस्तपदम् + क्रिया): ‘उपनगरम्’ (नगरस्य समीपम्) इत्यस्य अग्रे ‘वसति’ इति क्रियापदं योजयामः → उपनगरं वसति।', en: 'Step 1 (Attach Test Verb): Pair उपनगरम् (from Lesson 1.2!) with a verb: “उपनगरं वसति” (Lives near the city).' },
+          { skt: 'सोपानम् २ (क्रियान्वय-परीक्षा): कुत्र वसति? न नगरस्य मध्ये, अपितु नगरस्य ‘समीपे’ (‘उप’ इति पूर्वपदार्थे) वसति!', en: 'Step 2 (Check the Verb Link): Does he live inside the city? No — he lives in the “nearness” expressed by the prefix उप (Pūrvapada)!' },
+          { skt: 'सोपानम् ३ (समास-निर्णयः): पूर्वपदस्य (‘उप’ = सामीप्यम्) अर्थस्य प्राधान्यम् → अतः ‘उपनगरम्’ अव्ययीभाव-समासः!', en: 'Step 3 (Verdict): First indeclinable word’s meaning dominates → Avyayībhāva Samāsa!' }
+        ]
+      }
+    };
+
+    let currentEx = 'tp';
+    let currentStep = 3;
+
+    function selectEx(key, btn) {
+      currentEx = key;
+      document.querySelectorAll('#ex-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderDiagram(3, false);
+    }
+    function startSteps() { renderDiagram(1, true); }
+    function setStep(n) { renderDiagram(n, n > currentStep); }
+    function moveStep(delta) {
+      const next = Math.max(1, Math.min(3, currentStep + delta));
+      renderDiagram(next, delta > 0);
+    }
+
+    function candidateBox(x, title, verdict, isWin, winColor, winBg) {
+      const fill = isWin ? winBg : '#f7f4ee';
+      const stroke = isWin ? winColor : '#cfc3b2';
+      const sw = isWin ? '2.4' : '1.4';
+      const dash = isWin ? '' : 'stroke-dasharray="4,3"';
+      const tFill = isWin ? winColor : '#7a6c63';
+      const vFill = isWin ? '#1b5e20' : '#8b7d72';
+      return `
+        <rect x="${x}" y="232" width="206" height="58" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" ${dash} />
+        <text x="${x + 103}" y="256" text-anchor="middle" class="skt" font-size="16" font-weight="700" fill="${tFill}">${title}</text>
+        <text x="${x + 103}" y="278" text-anchor="middle" class="skt" font-size="13.5" font-weight="700" fill="${vFill}">${verdict}</text>
+      `;
+    }
+
+    function renderDiagram(step, animateNow) {
+      currentStep = step;
+      const d = EX_DATA[currentEx];
+      document.getElementById('st-skt').innerHTML = d.sentHtml;
+      document.getElementById('st-en').textContent = d.en;
+      document.getElementById('step-counter').textContent = `Step ${step} / 3`;
+      document.getElementById('btn-prev').disabled = (step === 1);
+      document.getElementById('btn-next').disabled = (step === 3);
+
+      const cap = d.steps[step - 1];
+      document.getElementById('ex-caption').innerHTML = `
+        <div class="simple-skt" style="font-weight:600; margin-bottom:0.18rem;">${cap.skt}</div>
+        <div class="simple-en">${cap.en}</div>
+      `;
+
+      const vis = (req) => currentStep >= req ? 'step-el step-visible' : 'step-el step-ghost';
+      const draw = (req) => (currentStep === req && animateNow) ? ' animate-draw' : '';
+
+      const svg = document.getElementById('pradhanya-svg');
+      svg.innerHTML = `
+        <defs>
+          <marker id="arr-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#800000" />
+          </marker>
+          <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${d.color}" />
+          </marker>
+        </defs>
+
+        <!-- STEP 1 (TOP): COMPOUND + TEST VERB -->
+        <g class="${vis(1)}">
+          <rect x="40" y="10" width="700" height="116" rx="14" fill="#fffdf9" stroke="#d7c7b2" stroke-width="1.8" />
+          <rect x="40" y="10" width="700" height="32" rx="12" fill="#800000" />
+          <text x="390" y="31" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#fde68a">① समस्तपदं + क्रियापदम् (Step 1: Add a Test Verb)</text>
+
+          <rect x="64" y="54" width="330" height="58" rx="10" fill="${d.bg}" stroke="${d.color}" stroke-width="2" />
+          <text x="229" y="82" text-anchor="middle" class="skt" font-size="22" font-weight="700" fill="${d.dark}">${d.compound}</text>
+          <text x="229" y="103" text-anchor="middle" class="skt" font-size="13" fill="#4a3a30">विग्रहः : ${d.vigraha}</text>
+
+          <text x="424" y="89" text-anchor="middle" font-size="22" font-weight="700" fill="#800000">+</text>
+
+          <rect x="454" y="54" width="262" height="58" rx="10" fill="#fceaea" stroke="#800000" stroke-width="2" />
+          <text x="585" y="82" text-anchor="middle" class="skt" font-size="20" font-weight="700" fill="#800000">${d.verb}</text>
+          <text x="585" y="103" text-anchor="middle" font-size="11.5" font-weight="600" fill="#6b3e3e">परीक्षण-क्रियापदम् (Test Verb)</text>
+        </g>
+
+        <!-- STEP 2 (MIDDLE): VERB-CONNECTION CHECK (3 CANDIDATES) -->
+        <g class="${vis(2)}">
+          <path class="${draw(2)}" d="M 390 128 L 390 166" fill="none" stroke="#800000" stroke-width="2.8" marker-end="url(#arr-k)" />
+          <rect x="406" y="134" width="166" height="24" rx="12" fill="#fff8e7" stroke="#d4af37" stroke-width="1.3" />
+          <text x="489" y="150" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="#800000">क्रियान्वय-परीक्षा</text>
+
+          <rect x="40" y="172" width="700" height="132" rx="14" fill="#ffffff" stroke="${d.color}" stroke-width="2.2" />
+          <rect x="40" y="172" width="700" height="32" rx="12" fill="${d.color}" />
+          <text x="390" y="193" text-anchor="middle" class="skt" font-size="14.5" font-weight="700" fill="#ffffff">② कतरः अर्थः क्रियया अन्वेति? — ${d.verbQ}</text>
+
+          ${candidateBox(60, d.c1Text, d.c1Verdict, d.c1Win, d.color, d.bg)}
+          ${candidateBox(287, d.c2Text, d.c2Verdict, d.c2Win, d.color, d.bg)}
+          ${candidateBox(514, d.c3Text, d.c3Verdict, d.c3Win, d.color, d.bg)}
+        </g>
+
+        <!-- STEP 3 (BOTTOM): FINAL SAMASA VERDICT -->
+        <g class="${vis(3)}">
+          <path class="${draw(3)}" d="M 390 306 L 390 344" fill="none" stroke="${d.color}" stroke-width="3.2" marker-end="url(#arr-c)" />
+          <rect x="406" y="312" width="144" height="24" rx="12" fill="${d.bg}" stroke="${d.color}" stroke-width="1.3" />
+          <text x="478" y="328" text-anchor="middle" class="skt" font-size="13" font-weight="700" fill="${d.dark}">समास-निर्णयः</text>
+
+          <rect x="40" y="350" width="700" height="124" rx="16" fill="${d.bg}" stroke="${d.color}" stroke-width="3" />
+          <rect x="40" y="350" width="700" height="34" rx="14" fill="#800000" />
+          <text x="390" y="372" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#fde68a">③ निष्कर्षः ✨ (Step 3: Identified Samāsa)</text>
+
+          <rect x="74" y="398" width="290" height="60" rx="11" fill="#ffffff" stroke="${d.color}" stroke-width="1.8" />
+          <text x="219" y="423" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5c4d45">प्राधान्यम् (Dominant Meaning)</text>
+          <text x="219" y="447" text-anchor="middle" class="skt" font-size="19" font-weight="700" fill="${d.dark}">${d.winnerLabel}</text>
+
+          <text x="390" y="435" text-anchor="middle" font-size="22" font-weight="700" fill="${d.dark}">&rarr;</text>
+
+          <rect x="416" y="398" width="290" height="60" rx="11" fill="#ffffff" stroke="${d.color}" stroke-width="2.2" />
+          <text x="561" y="423" text-anchor="middle" font-size="11.2" font-weight="700" fill="#5c4d45">समास-नाम (Compound Class)</text>
+          <text x="561" y="447" text-anchor="middle" class="skt" font-size="21" font-weight="700" fill="${d.dark}">${d.samasaName}</text>
+
+          <!-- Footer Rule -->
+          <rect x="60" y="490" width="660" height="38" rx="10" fill="#fff8e7" stroke="#d4af37" stroke-width="1.6" />
+          <text x="390" y="514" text-anchor="middle" class="skt" font-size="15" font-weight="700" fill="#5a0000">${d.ruleBar}</text>
+        </g>
+      `;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') moveStep(1);
+      if (e.key === 'ArrowLeft') moveStep(-1);
+    });
+
+    // =========================================
+    // 3. LIVE-CLASS DRILLS (12 Qs)
+    // =========================================
+    const drills = {
+      dr1: [
+        { p: '१. “गुरुसेवकः गच्छति।” — अत्र गमनक्रियया कः अर्थः अन्वेति?', opts: ['गुरुः (पूर्वपदार्थः)', 'सेवकः (उत्तरपदार्थः)', 'कोऽपि अन्यः'], ans: 1, exp: 'कः गच्छति? गुरुसम्बन्धी सेवकः (उत्तरपदार्थः) गच्छति → तत्पुरुषः!' },
+        { p: '२. “कृतपाठः (बालः) क्रीडति।” — अत्र क्रीडनक्रियया कः अर्थः अन्वेति?', opts: ['कृतः (पूर्वपदम्)', 'पाठः (उत्तरपदम्)', 'बालः (समासाघटकम् अन्यपदम्)'], ans: 2, exp: 'न कृतः, न पाठः, अपितु बालः (अन्यपदम्) क्रीडति → बहुव्रीहिः!' },
+        { p: '३. “सीतारामौ आगच्छतः।” — अत्र आगमनक्रियया कः अर्थः अन्वेति?', opts: ['केवलं सीता', 'केवलं रामः', 'उभौ अपि (सीता रामश्च)'], ans: 2, exp: 'उभौ अपि आगच्छतः → उभयपदार्थप्रधानः द्वन्द्वः!' },
+        { p: '४. “उपनगरं वसति।” (नगरस्य समीपम्) — अत्र वसतिक्रियया कः अर्थः मुख्यतया अन्वेति?', opts: ['उप = सामीप्यम् (पूर्वपदार्थः)', 'केवलं नगरमध्यम् (उत्तरपदार्थः)'], ans: 0, exp: 'नगरस्य समीपे वसति → पूर्वपदार्थस्य (सामीप्यस्य) प्राधान्यम् → अव्ययीभावः!' }
+      ],
+      dr2: [
+        { p: '१. “गङ्गाजलं पिबति।” (गङ्गायाः जलम्) — अत्र उत्तरपदार्थः (जलम्) प्रधानः। कः समासः?', opts: ['तत्पुरुषः', 'बहुव्रीहिः', 'अव्ययीभावः'], ans: 0, exp: 'उत्तरपदार्थः (जलम्) पानक्रियया अन्वेति → प्रायः उत्तरपदार्थप्रधानः तत्पुरुषः!' },
+        { p: '२. “पीताम्बरः (विष्णुः) रक्षति।” (पीतम् अम्बरं यस्य सः) — कः समासः?', opts: ['तत्पुरुषः', 'बहुव्रीहिः', 'द्वन्द्वः'], ans: 1, exp: 'न पीतः, न अम्बरम्, अपितु विष्णुः (अन्यपदम्) रक्षति → बहुव्रीहिः!' },
+        { p: '३. “रामलक्ष्मणभरताः गच्छन्ति।” — अत्र सर्वेषां पदानां क्रियया अन्वयः। कः समासः?', opts: ['तत्पुरुषः', 'द्वन्द्वः', 'अव्ययीभावः'], ans: 1, exp: 'उभयपदार्थप्रधानः (सर्वपदार्थप्रधानः) द्वन्द्वः!' },
+        { p: '४. “यथाशक्ति ददाति।” (शक्तिम् अनतिक्रम्य) — पूर्वपदार्थः प्रधानः। कः समासः?', opts: ['अव्ययीभावः', 'द्वन्द्वः', 'बहुव्रीहिः'], ans: 0, exp: '‘यथा’ (अनतिक्रमः) इति पूर्वपदार्थस्य प्राधान्यम् → अव्ययीभावः!' }
+      ],
+      dr3: [
+        { p: '१. बहुव्रीहौ ‘अन्यपदम्’ इत्यस्य कः अर्थः?', opts: ['उत्तरपदम् एव', 'समासाघटकं पदम् (A word outside the compound)', 'क्रियापदम्'], ans: 1, exp: 'अन्यपदम् = यत् पदं समासस्य घटकं न अस्ति, किन्तु समस्तपदेन लक्ष्यते!' },
+        { p: '२. द्वन्द्वलक्षणे ‘उभयपदार्थप्रधानः’ इत्यस्य बहुपदद्वन्द्वे किं तात्पर्यम्?', opts: ['केवलं द्वे एव पदे स्याताम्', 'सर्वपदार्थप्रधानः (All members are equally primary)'], ans: 1, exp: 'उभयपदार्थप्रधानः = सर्वपदार्थप्रधानः, तेन त्रिपद-चतुष्पद-द्वन्द्वेऽपि लक्षणसमन्वयः भवति!' },
+        { p: '३. चतुर्षु अपि समासलक्षणेषु ‘प्रायः’ इति पदं किमर्थम् उक्तम्?', opts: ['क्वचित् अपवादेषु एतत् लक्षणं न समन्वितं भवति', 'केवलं शोभार्थम्'], ans: 0, exp: 'यथा ‘अर्धपिप्पली’ (तत्पुरुषे पूर्वपदार्थप्राधान्यम्) इत्यादीनाम् अपवादानां सत्त्वात् ‘प्रायः’ उक्तम्!' },
+        { p: '४. समस्ते पदे प्राधान्यसन्देहे सति प्रथमं किं कर्तव्यम्?', opts: ['वाक्यात् पृथक्कृत्य एकं क्रियापदं योजनीयम्', 'सन्धिविच्छेदः करणीयः'], ans: 0, exp: 'समस्तपदं पृथक्कृत्य यत्किञ्चित् क्रियापदम् उच्चार्य कतरः अर्थः क्रियया अन्वेति इति परीक्षणीयम्!' }
+      ]
+    };
+
+    let score = 0;
+    const answered = new Set();
+
+    function renderDrill(key, boxId) {
+      const box = document.getElementById(boxId);
+      box.innerHTML = '';
+      drills[key].forEach((item, idx) => {
+        const qId = `${key}-${idx}`;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+          <div class="q-prompt skt">${item.p}</div>
+          <div class="opt-row" id="opts-${qId}"></div>
+          <div class="fb" id="fb-${qId}"></div>
+        `;
+        const optRow = card.querySelector(`#opts-${qId}`);
+        item.opts.forEach((txt, oIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt-btn skt';
+          btn.textContent = txt;
+          btn.onclick = () => checkAns(qId, oIdx, item.ans, item.exp, optRow, btn);
+          optRow.appendChild(btn);
+        });
+        box.appendChild(card);
+      });
+    }
+
+    function checkAns(qId, chosen, correct, exp, optRow, clickedBtn) {
+      if (answered.has(qId)) return;
+      answered.add(qId);
+      const btns = optRow.querySelectorAll('button');
+      btns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === correct) b.classList.add('correct');
+      });
+      const fb = document.getElementById(`fb-${qId}`);
+      fb.classList.add('show');
+      if (chosen === correct) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        fb.classList.add('ok');
+        fb.innerHTML = `✓ <strong>समीचीनम्!</strong> ${exp}`;
+      } else {
+        clickedBtn.classList.add('wrong');
+        fb.classList.add('err');
+        fb.innerHTML = `✗ <strong>पुनः चिन्तयतु।</strong> ${exp}`;
+      }
+    }
+
+    function resetDrills() {
+      score = 0;
+      answered.clear();
+      document.getElementById('score-val').textContent = '0';
+      renderDrill('dr1', 'dr1-box');
+      renderDrill('dr2', 'dr2-box');
+      renderDrill('dr3', 'dr3-box');
+    }
+
+    // Init
+    renderDiagram(3, false);
+    resetDrills();
+  </script>
+</body>
+</html>
